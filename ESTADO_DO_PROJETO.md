@@ -31,12 +31,12 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
 | Status de comerciante | **Declarado** (concluído pelo Evandro até 17/11/2026). |
-| Produção (loja aberta) | **Ainda não.** Requisitos 1 e 2 cumpridos (versão publicada e ≥12 testadores). Falta o 3: **14 dias seguidos**, previsto para por volta de **29/11/2026**. |
+| Produção (loja aberta) | **Pedido de acesso enviado em 28/11/2026, às 10h40.** Os 3 requisitos foram cumpridos (versão publicada, ≥12 testadores, 14 dias). O Google analisa em **até 7 dias** e avisa o dono da conta por e-mail. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
 
 ### Próximos passos (em ordem)
 1. ~~Religar a "Proteção automática"~~: **feito em 17/11/2026** ("Proteção boa", 1 de 1 serviço ativo). Ela só vale para versões **enviadas depois** de ligada: ao preparar a produção, confira se a versão precisa ser reenviada para ficar protegida. A "API Play Integrity" (0 de 7) exige integração no código e é opcional, não está planejada.
-2. **Manter ≥12 testadores inscritos** até completar os 14 dias. Se alguém sair do teste, a contagem pode ser afetada. O andamento aparece em Painel → Produção.
-3. Por volta de **29/11/2026**: **pedir acesso à produção** (Painel → Produção → "Solicitar a produção"). O Google faz perguntas sobre o teste fechado, e a análise leva alguns dias.
+2. ~~Manter ≥12 testadores por 14 dias~~: cumprido.
+3. ~~Pedir acesso à produção~~: **enviado em 28/11/2026**. **Aguardando o Google** (até cerca de 05/12/2026). **Quando aprovar:** em Testar e lançar → Produção, criar a versão **promovendo a 4 (1.3.0)** do teste fechado (ou enviando um build novo). Conferir os países (hoje o teste é só Brasil) e o preço (R$ 1,49), e enviar para revisão. A versão 4 foi enviada **antes** de religar a proteção automática, então promovê-la deixa o app sem essa proteção até a próxima versão (aceitável). O teste fechado pode continuar existindo para testar versões novas.
 4. **Reembolso dos R$ 1,49** aos testadores, quando o Evandro quiser (Play Console → Monetizar → Pedidos).
 5. Antes da produção, revisar as **pendências de segurança/LGPD** (seção 9).
 6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. A análise de 28/11 mostrou uso muito baixo (menos de 1% do limite gratuito), então o Workers Paid **não é urgente**. **Decisão do Evandro:** assinar só depois, quando o uso subir (gatilho na seção 9A).
@@ -162,6 +162,9 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - A web ainda baixa as categorias inteiras a cada consulta (cerca de 16 linhas, é barato).
 - Restam 5 alertas de dependências do build, que exigem uma versão maior do Expo.
 
+**Pedidos dos testadores (próxima versão):**
+- **Escolher como o app chama o usuário** (nome de exibição/apelido na saudação, editável). Sugestão recebida em 15/11/2026 no teste fechado e citada ao Google no pedido de produção como "anotada para a próxima versão".
+
 **Ideias de melhoria:** ver `AVALIACAO_E_MELHORIAS.md`.
 
 ---
@@ -251,6 +254,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | 12/11/2026 | Redução de leituras no D1 (migração 0022, cache na web). |
 | 13/11/2026 | Tudo juntado no `master`. Política atualizada. Versão **1.3.0 (4)** aprovada no teste fechado. |
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
+| 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
 
 ---
 
