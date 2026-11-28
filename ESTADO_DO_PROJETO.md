@@ -39,7 +39,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 3. Por volta de **29/11/2026**: **pedir acesso à produção** (Painel → Produção → "Solicitar a produção"). O Google faz perguntas sobre o teste fechado, e a análise leva alguns dias.
 4. **Reembolso dos R$ 1,49** aos testadores, quando o Evandro quiser (Play Console → Monetizar → Pedidos).
 5. Antes da produção, revisar as **pendências de segurança/LGPD** (seção 9).
-6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. O mínimo antes de abrir a loja é **assinar o Workers Paid**.
+6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. A análise de 28/11 mostrou uso muito baixo (menos de 1% do limite gratuito), então o Workers Paid **não é urgente**. Assinar quando o uso subir: veja o gatilho na seção 9A.
 7. **Depois do lançamento:** projeto **Freemium** (seção 9B).
 
 ---
@@ -171,6 +171,13 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 **Meta do Evandro:** pelo menos **10.000 downloads em 1 ano**, sem deixar ninguém na mão (sem queda e sem perda de dados). Análise feita em 17/11/2026.
 
 **Retrato em 17/11/2026 (últimas 24h):** banco com 1,75 MB e cerca de 40 contas; 54 mil linhas lidas por dia (o limite gratuito é 5 milhões); cerca de 13 mil consultas por dia. O backup semanal rodou em 16/11 às 20h, sem erro; o próximo é em 23/11.
+
+**Retrato em 28/11/2026 (média dos últimos 7 dias):**
+- **Uso dos limites gratuitos:** cerca de 38 mil linhas lidas por dia (**0,8%** do limite) e cerca de 190 escritas por dia (**0,2%**). O banco tem 1,93 MB (0,4% dos 500 MB).
+- **Contas e conteúdo:** 54 contas (13 criadas desde 13/11), 1.719 tarefas (685 excluídas, 40%), 17 pensamentos e nenhuma transferência ainda.
+- **Atividade:** contas que mexeram em tarefas por dia: pico de 11 a 12 em 17–18/11, depois de 2 a 7 por dia. O engajamento dos testadores está caindo.
+- **Leituras:** cerca de 20% das leituras da semana vieram de uma consulta manual de conferência dos testadores (lista de e-mails), não do app.
+- **Conclusão:** o plano gratuito está **longe de esgotar**. Pela média de cerca de 3.600 linhas por usuário ativo por dia, o limite só seria atingido com cerca de **1.300 usuários ativos por dia**. O Workers Paid é um seguro barato contra um pico depois do lançamento, e não uma urgência.
 
 **Projeção** (estimativa de cerca de 3 mil usuários ativos por dia no fim do ano): cerca de 11 milhões de leituras por dia e cerca de 450 MB de banco. Isso **passa do plano gratuito**, que tem limite de 5 milhões de leituras por dia e banco de até 500 MB. No **Workers Paid (US$ 5 por mês)**, cabe com folga: 25 bilhões de leituras por mês, banco de até 10 GB e Time Travel de 30 dias.
 
