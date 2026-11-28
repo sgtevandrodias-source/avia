@@ -39,7 +39,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 3. Por volta de **29/11/2026**: **pedir acesso à produção** (Painel → Produção → "Solicitar a produção"). O Google faz perguntas sobre o teste fechado, e a análise leva alguns dias.
 4. **Reembolso dos R$ 1,49** aos testadores, quando o Evandro quiser (Play Console → Monetizar → Pedidos).
 5. Antes da produção, revisar as **pendências de segurança/LGPD** (seção 9).
-6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. A análise de 28/11 mostrou uso muito baixo (menos de 1% do limite gratuito), então o Workers Paid **não é urgente**. Assinar quando o uso subir: veja o gatilho na seção 9A.
+6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. A análise de 28/11 mostrou uso muito baixo (menos de 1% do limite gratuito), então o Workers Paid **não é urgente**. **Decisão do Evandro:** assinar só depois, quando o uso subir (gatilho na seção 9A).
 7. **Depois do lançamento:** projeto **Freemium** (seção 9B).
 
 ---
@@ -203,6 +203,8 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - **C. Acima de cerca de 2 mil usuários ativos por dia:** revisar a frequência da sincronização, o tempo de resposta para o Brasil (o banco fica na região ENAM, nos EUA; avaliar a réplica de leitura do D1) e o volume de suporte.
 
 **Status:** fase A **não iniciada** (confirmado em 28/11/2026).
+
+**Decisão do Evandro (28/11/2026):** lançar na produção **sem** o Workers Paid e assinar **depois**. **Gatilho para assinar:** cerca de **300 usuários ativos por dia**, ou qualquer aviso de uso da Cloudflare (como o de 78% em 10/11). Ao trabalhar no projeto depois do lançamento, confira o uso com `npx wrangler d1 info avia-db`, dentro de `worker/`, e lembre o Evandro quando chegar perto do gatilho.
 
 ---
 
