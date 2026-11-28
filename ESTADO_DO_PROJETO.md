@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 17/11/2026.
+> **Última atualização:** 28/11/2026.
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -39,7 +39,8 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 3. Por volta de **29/11/2026**: **pedir acesso à produção** (Painel → Produção → "Solicitar a produção"). O Google faz perguntas sobre o teste fechado, e a análise leva alguns dias.
 4. **Reembolso dos R$ 1,49** aos testadores, quando o Evandro quiser (Play Console → Monetizar → Pedidos).
 5. Antes da produção, revisar as **pendências de segurança/LGPD** (seção 9).
-6. **Fim de semana de 21–22/11/2026:** fazer a fase A do **Plano de confiabilidade e escala** (seção 9A). Começar pela assinatura do Workers Paid.
+6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. O mínimo antes de abrir a loja é **assinar o Workers Paid**.
+7. **Depois do lançamento:** projeto **Freemium** (seção 9B).
 
 ---
 
@@ -194,7 +195,35 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - **B. Primeiros meses depois do lançamento:** itens 4 e 6, a limpeza das tarefas excluídas (cerca de 590 linhas) e o backup automático fora do PC. Hoje o backup depende do computador ligado; se ele estiver desligado às 20h de segunda, roda assim que o computador ligar.
 - **C. Acima de cerca de 2 mil usuários ativos por dia:** revisar a frequência da sincronização, o tempo de resposta para o Brasil (o banco fica na região ENAM, nos EUA; avaliar a réplica de leitura do D1) e o volume de suporte.
 
-**Status:** fase A **não iniciada**.
+**Status:** fase A **não iniciada** (confirmado em 28/11/2026).
+
+---
+
+## 9B. Próximo projeto (depois do lançamento): Freemium
+
+**Ideia do Evandro (28/11/2026):** o app passa a ser **gratuito para baixar**, com uma assinatura **Premium de R$ 4,80 por mês** que libera tudo.
+
+**Regra que não tem volta:** o Google permite mudar um app **pago → gratuito**, mas **nunca gratuito → pago**. Ordem obrigatória:
+1. Lançar na produção **como está** (pago, R$ 1,49).
+2. Construir a assinatura e testá-la no teste fechado, com compras de teste.
+3. **Só então** mudar o preço do app para gratuito.
+
+**O que precisa ser feito:**
+- **Play Console:** criar o produto de assinatura (ex.: "Avia Premium", R$ 4,80 por mês). Opcionalmente, teste grátis e plano anual.
+- **App:** integrar o Google Play Billing, que é obrigatório para recursos digitais no Android. Usar uma biblioteca compatível com o Expo SDK 57 e ler a documentação v57 antes. Criar a tela de assinatura (paywall) e bloquear os recursos Premium.
+- **Servidor:** conferir a assinatura com a API do Google Play (e, de preferência, receber as notificações em tempo real do Google). Guardar o status Premium na conta, para valer também na **web**.
+- **Documentos:** atualizar os termos de uso e a política de privacidade (assinatura, cancelamento, arrependimento) e a ficha da loja.
+
+**Taxa do Google:** entre 10% e 15% das assinaturas. As taxas mudaram em 30/06/2026; confirmar a porcentagem do Brasil no Play Console. Sobra em torno de R$ 4,10 por assinatura, antes de impostos.
+
+**Esforço estimado:** de 1 a 2 semanas, mais os testes.
+
+**Decisões pendentes do Evandro:**
+1. O que fica **grátis** e o que fica **Premium**. Sugestão inicial: grátis para tarefas, lembretes e categorias; Premium para voz, compartilhar, transferir, Google Agenda, "Avia que alivia!" e web.
+2. **Quem já pagou os R$ 1,49:** sugestão de **Premium vitalício**, marcando no servidor as contas criadas antes da mudança.
+3. Teste grátis (ex.: 7 dias)? Plano anual com desconto (ex.: R$ 39,90)?
+
+**Status:** só a ideia. **Nada começado.**
 
 ---
 
