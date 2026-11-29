@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 29/11/2026 (versão de produção enviada para revisão).
+> **Última atualização:** 29/11/2026 (**Avia publicado na Play Store**).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -31,12 +31,12 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
 | Status de comerciante | **Declarado** (concluído pelo Evandro até 17/11/2026). |
-| Produção (loja aberta) | Acesso concedido em 29/11/2026. **Versão 4 (1.3.0) enviada para revisão em 29/11/2026**: lançamento completo (100%), só Brasil, preço **R$ 4,90**, declaração de comerciante do app feita (Termos: edsavia.com.br/termos). Publicação gerenciada desligada: entra na loja sozinha ao ser aprovada. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
+| Produção (loja aberta) | 🎉 **PUBLICADO na Play Store em 29/11/2026, às 17h53** (envio 3, aprovado 9 minutos depois do envio das 17h44). Página pública: `https://play.google.com/store/apps/details?id=com.avia.app`. Versão 4 (1.3.0): lançamento completo (100%), só Brasil, preço **R$ 4,90**, declaração de comerciante do app feita (Termos: edsavia.com.br/termos). Publicação gerenciada desligada: as próximas versões entram na loja sozinhas ao serem aprovadas. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
 
 ### Próximos passos (em ordem)
 1. ~~Religar a "Proteção automática"~~: **feito em 17/11/2026** ("Proteção boa", 1 de 1 serviço ativo). Ela só vale para versões **enviadas depois** de ligada: ao preparar a produção, confira se a versão precisa ser reenviada para ficar protegida. A "API Play Integrity" (0 de 7) exige integração no código e é opcional, não está planejada.
 2. ~~Manter ≥12 testadores por 14 dias~~: cumprido.
-3. ~~Pedir acesso à produção~~: enviado em 28/11/2026 e **concedido em 29/11/2026**. **Versão de produção enviada para revisão em 29/11/2026** (promoção da 4 (1.3.0), só Brasil, 100%, preço R$ 4,90). **Aguardando a aprovação do Google**; depois, conferir o app na loja e atualizar este arquivo. A versão 4 foi enviada **antes** de religar a proteção automática, então promovê-la deixa o app sem essa proteção até a próxima versão (aceitável). O teste fechado pode continuar existindo para testar versões novas.
+3. ~~Pedir acesso à produção~~: enviado em 28/11/2026 e **concedido em 29/11/2026**. **Versão de produção publicada em 29/11/2026 às 17h53** (promoção da 4 (1.3.0), só Brasil, 100%, preço R$ 4,90). Página pública conferida sem login. A busca por "Avia" dentro da loja pode levar alguns dias; divulgar pelo link direto. A versão 4 foi enviada **antes** de religar a proteção automática, então promovê-la deixa o app sem essa proteção até a próxima versão (aceitável). O teste fechado pode continuar existindo para testar versões novas.
 4. **Reembolso dos R$ 1,49** pagos pelos testadores, quando o Evandro quiser (Play Console → Monetizar → Pedidos).
 5. Antes da produção, revisar as **pendências de segurança/LGPD** (seção 9).
 6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. A análise de 28/11 mostrou uso muito baixo (menos de 1% do limite gratuito), então o Workers Paid **não é urgente**. **Decisão do Evandro:** assinar só depois, quando o uso subir (gatilho na seção 9A).
@@ -260,7 +260,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | 13/11/2026 | Tudo juntado no `master`. Política atualizada. Versão **1.3.0 (4)** aprovada no teste fechado. |
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
-| 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **enviada para revisão na produção** (Brasil, 100%). Aviso de conta nova (push para o Evandro) publicado no servidor. |
+| 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **publicada na Play Store** (Brasil, 100%), às 17h53. Aviso de conta nova (push para o Evandro) publicado no servidor. |
 
 ---
 
