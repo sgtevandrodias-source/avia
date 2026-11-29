@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 29/11/2026.
+> **Última atualização:** 29/11/2026 (versão de produção enviada para revisão).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -14,7 +14,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 
 - **Dono e desenvolvedor:** Evandro Dias, conta pessoal "EDS IDEAS FACTORY" no Google Play. Evandro **não é programador**: fale com ele em português simples e explique o passo a passo de tudo que for feito fora do VS Code.
 - **Plataformas:** app Android (Google Play) e versão web (PWA) em **edsavia.com.br**.
-- **Modelo de negócio:** app **pago, R$ 1,49**, sem anúncios e sem rastreamento.
+- **Modelo de negócio:** app **pago, R$ 4,90** (era R$ 1,49 no teste fechado; mudou em 29/11/2026), sem anúncios e sem rastreamento.
 - **Usuários reais:** cerca de 40 contas em produção (amigos e família). **Nunca altere dados de produção sem autorização.**
 
 ---
@@ -31,13 +31,13 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
 | Status de comerciante | **Declarado** (concluído pelo Evandro até 17/11/2026). |
-| Produção (loja aberta) | **Acesso à produção CONCEDIDO em 29/11/2026** (pedido enviado em 28/11, às 10h40). Próximo passo: criar a versão de produção (passo 3 abaixo). Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
+| Produção (loja aberta) | Acesso concedido em 29/11/2026. **Versão 4 (1.3.0) enviada para revisão em 29/11/2026**: lançamento completo (100%), só Brasil, preço **R$ 4,90**, declaração de comerciante do app feita (Termos: edsavia.com.br/termos). Publicação gerenciada desligada: entra na loja sozinha ao ser aprovada. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
 
 ### Próximos passos (em ordem)
 1. ~~Religar a "Proteção automática"~~: **feito em 17/11/2026** ("Proteção boa", 1 de 1 serviço ativo). Ela só vale para versões **enviadas depois** de ligada: ao preparar a produção, confira se a versão precisa ser reenviada para ficar protegida. A "API Play Integrity" (0 de 7) exige integração no código e é opcional, não está planejada.
 2. ~~Manter ≥12 testadores por 14 dias~~: cumprido.
-3. ~~Pedir acesso à produção~~: enviado em 28/11/2026 e **concedido em 29/11/2026**. **Em andamento:** em Testar e lançar → Produção, criar a versão **promovendo a 4 (1.3.0)** do teste fechado (ou enviando um build novo). Conferir os países (hoje o teste é só Brasil) e o preço (R$ 1,49), e enviar para revisão. A versão 4 foi enviada **antes** de religar a proteção automática, então promovê-la deixa o app sem essa proteção até a próxima versão (aceitável). O teste fechado pode continuar existindo para testar versões novas.
-4. **Reembolso dos R$ 1,49** aos testadores, quando o Evandro quiser (Play Console → Monetizar → Pedidos).
+3. ~~Pedir acesso à produção~~: enviado em 28/11/2026 e **concedido em 29/11/2026**. **Versão de produção enviada para revisão em 29/11/2026** (promoção da 4 (1.3.0), só Brasil, 100%, preço R$ 4,90). **Aguardando a aprovação do Google**; depois, conferir o app na loja e atualizar este arquivo. A versão 4 foi enviada **antes** de religar a proteção automática, então promovê-la deixa o app sem essa proteção até a próxima versão (aceitável). O teste fechado pode continuar existindo para testar versões novas.
+4. **Reembolso dos R$ 1,49** pagos pelos testadores, quando o Evandro quiser (Play Console → Monetizar → Pedidos).
 5. Antes da produção, revisar as **pendências de segurança/LGPD** (seção 9).
 6. ⚠️ **Fase A do Plano de confiabilidade e escala (seção 9A): ainda não feita** (era para 21–22/11; em 28/11 continuava pendente). O Evandro pretende pedir a produção em **29/11/2026**. A análise de 28/11 mostrou uso muito baixo (menos de 1% do limite gratuito), então o Workers Paid **não é urgente**. **Decisão do Evandro:** assinar só depois, quando o uso subir (gatilho na seção 9A).
 7. **Depois do lançamento:** projeto **Freemium** (seção 9B).
@@ -216,7 +216,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 **Ideia do Evandro (28/11/2026):** o app passa a ser **gratuito para baixar**, com uma assinatura **Premium de R$ 4,80 por mês** que libera tudo.
 
 **Regra que não tem volta:** o Google permite mudar um app **pago → gratuito**, mas **nunca gratuito → pago**. Ordem obrigatória:
-1. Lançar na produção **como está** (pago, R$ 1,49).
+1. Lançar na produção **como está** (pago, R$ 4,90). Feito: enviado para revisão em 29/11/2026.
 2. Construir a assinatura e testá-la no teste fechado, com compras de teste.
 3. **Só então** mudar o preço do app para gratuito.
 
@@ -232,7 +232,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 
 **Decisões pendentes do Evandro:**
 1. O que fica **grátis** e o que fica **Premium**. Sugestão inicial: grátis para tarefas, lembretes e categorias; Premium para voz, compartilhar, transferir, Google Agenda, "Avia que alivia!" e web.
-2. **Quem já pagou os R$ 1,49:** sugestão de **Premium vitalício**, marcando no servidor as contas criadas antes da mudança.
+2. **Quem já comprou o app** (R$ 1,49 no teste, R$ 4,90 na loja): sugestão de **Premium vitalício**, marcando no servidor as contas criadas antes da mudança.
 3. Teste grátis (ex.: 7 dias)? Plano anual com desconto (ex.: R$ 39,90)?
 
 **Status:** só a ideia. **Nada começado.**
@@ -255,7 +255,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | 13/11/2026 | Tudo juntado no `master`. Política atualizada. Versão **1.3.0 (4)** aprovada no teste fechado. |
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
-| 29/11/2026 | **Google concede o acesso à produção.** |
+| 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **enviada para revisão na produção** (Brasil, 100%). |
 
 ---
 
