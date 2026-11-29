@@ -24,7 +24,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Área | Situação |
 |---|---|
 | Código | `master` = `origin/master` (commit `5b08c1d`, versão **1.3.0**). Tudo juntado no `master`. |
-| Servidor (Worker `avia-api`) | Publicado a partir do `master` em 13/11/2026. Em dia. |
+| Servidor (Worker `avia-api`) | Publicado a partir do `master` em 29/11/2026 (aviso de conta nova). Em dia. |
 | Banco (D1 `avia-db`) | Migrações até a **0022** aplicadas e registradas. Nenhuma pendente. |
 | Site (Cloudflare Pages, projeto `avia`) | Publicado em 13/11/2026, com a política de privacidade atualizada (Google Agenda e transferência). |
 | Build Android | AAB de produção **1.3.0 (versionCode 4)**, build EAS `4514342f`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). |
@@ -144,6 +144,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - **Segredos fora do Git:** `src/sync/secrets.ts` (sobra antiga, que o app não usa mais), `*firebase-adminsdk*.json`, `google-services.json`, `.dev.vars`, `aviatoken.txt`. Nunca mostre o conteúdo deles. Alguns ainda estão na pasta do projeto, e a recomendação é movê-los para fora.
 - **Backup:** semanal e cifrado (`scripts/backup/`, ver `LEIAME.md`), com cópia local e no Google Drive, guardado por 30 dias.
 - **Plano de incidentes:** `PLANO_DE_INCIDENTES.md`.
+- **Aviso de conta nova (desde 29/11/2026):** a cada conta criada (e-mail e senha ou Google), o servidor manda um push para o celular do Evandro: "Nova conta no Avia 🎉 – Total de contas: N", sem nome nem e-mail. Serve de alerta de venda, já que o Google não avisa cada compra (conta nova ≈ compra, mas não é igual: dá para criar conta pela web sem comprar). A conta que recebe o aviso fica no segredo do Worker `AVISO_NOVA_CONTA_USUARIO_ID` (`wrangler secret put`); sem o segredo, nada é enviado. Código: `avisarNovaConta()` em `worker/src/index.ts`.
 - **Documentos legais:** `POLITICA_DE_PRIVACIDADE.md` + `public/privacidade.html` (mantenha os dois iguais), `TERMOS_DE_USO.md` + `public/termos.html`, `public/excluir-conta.html`. A licença é "todos os direitos reservados".
 - **Rodada de segurança de 09–10/11/2026 (6 etapas):** feita e publicada. Inclui limites de tentativas, cabeçalhos no site, revogação de sessões, troca de senha exigindo a atual, fim da chave antiga e dependências atualizadas.
 
@@ -255,7 +256,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | 13/11/2026 | Tudo juntado no `master`. Política atualizada. Versão **1.3.0 (4)** aprovada no teste fechado. |
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
-| 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **enviada para revisão na produção** (Brasil, 100%). |
+| 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **enviada para revisão na produção** (Brasil, 100%). Aviso de conta nova (push para o Evandro) publicado no servidor. |
 
 ---
 

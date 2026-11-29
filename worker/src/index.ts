@@ -21,6 +21,9 @@ export interface Env {
   LIMITE_LOGIN?: Limitador;
   LIMITE_IP?: Limitador;
   LIMITE_USUARIO?: Limitador;
+  // Conta do dono do app que recebe o aviso "nova conta" (ver avisarNovaConta).
+  // É um segredo do Worker (wrangler secret put), fora do Git. Sem ele, nada é enviado.
+  AVISO_NOVA_CONTA_USUARIO_ID?: string;
 }
 
 interface ItemApi {
@@ -574,6 +577,7 @@ async function tratarAuth(request: Request, env: Env, rota: string): Promise<Res
       .bind(id, email, nome, senhaHash, new Date().toISOString())
       .run();
     await semearCategoriasPadrao(env.DB, id);
+    await avisarNovaConta(env);
 
     const token = await criarJwt({ sub: id, email, nome }, env.JWT_SECRET);
     return json({ token, usuario: { id, email, nome, fotoUrl: null } });
@@ -645,6 +649,7 @@ async function tratarAuth(request: Request, env: Env, rota: string): Promise<Res
           .bind(id, payload.email, payload.name, payload.sub, payload.picture ?? null, new Date().toISOString())
           .run();
         await semearCategoriasPadrao(env.DB, id);
+        await avisarNovaConta(env);
         usuario = {
           id,
           email: payload.email,
@@ -894,6 +899,25 @@ async function enviarPush(
     });
   } catch {
     // best-effort — quem disparou a ação já recebeu uma resposta ok de qualquer forma.
+  }
+}
+
+/**
+ * Avisa o dono do app (push no celular dele) que uma conta nova foi criada,
+ * por e-mail+senha ou pelo Google. Serve de "alguém comprou o app", já que o
+ * Google não avisa cada venda. Privacidade: diz só o total de contas, nunca o
+ * nome ou o e-mail de quem se cadastrou. Nunca lança: uma falha aqui não pode
+ * atrapalhar o cadastro.
+ */
+async function avisarNovaConta(env: Env): Promise<void> {
+  const donoId = env.AVISO_NOVA_CONTA_USUARIO_ID;
+  if (!donoId) return;
+  try {
+    const linha = await env.DB.prepare('SELECT COUNT(*) AS total FROM usuarios').first<{ total: number }>();
+    const total = linha?.total ?? 0;
+    await enviarPush(env.DB, donoId, 'Nova conta no Avia 🎉', `Total de contas: ${total}`, '', 'nova_conta');
+  } catch {
+    // best-effort
   }
 }
 
