@@ -166,6 +166,10 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 **Pedidos dos testadores (próxima versão):**
 - **Escolher como o app chama o usuário** (nome de exibição/apelido na saudação, editável). Sugestão recebida em 15/11/2026 no teste fechado e citada ao Google no pedido de produção como "anotada para a próxima versão".
 
+**Avisos do Play Console (Painel da versão 4, vistos em 29/11/2026), para a próxima versão:**
+- ⚠️ **Otimização de código DEX abaixo do limite, prazo fev. 2027.** Ofuscação em 1%: o R8 (minificação e ofuscação) está desligado no build de produção. Ligar pela configuração de build do Expo (ler a documentação v57 antes), gerar um build novo e **testar no teste fechado** antes da produção, porque o R8 pode quebrar bibliotecas. Isso também resolve o aviso de "arquivo de desofuscação". Se não for feito até o prazo, o app pode perder visibilidade no Google Play.
+- **APIs descontinuadas de exibição de ponta a ponta (edge-to-edge):** só recomendação, sem prazo. Alguma biblioteca ainda usa funções antigas de cor das barras do sistema. Deve se resolver com a atualização do Expo e das bibliotecas.
+
 **Ideias de melhoria:** ver `AVALIACAO_E_MELHORIAS.md`.
 
 ---
