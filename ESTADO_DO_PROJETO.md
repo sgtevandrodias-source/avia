@@ -275,6 +275,8 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 4. **Plano anual: R$ 19,90** (além do mensal de R$ 1,99).
 5. **Quando a assinatura acaba:** nada é apagado. Tarefas e pensamentos ficam guardados; só os recursos Premium ficam bloqueados até a pessoa assinar de novo. A Google Agenda para de receber eventos novos.
 6. **Vender pelo site (Pix ou cartão), para quem não tem Android:** projeto futuro. Por enquanto, a assinatura só é vendida pelo app Android.
+7. **Compartilhar com quem é grátis:** quem envia precisa ser Premium. Se quem recebe não for Premium, o compromisso fica esperando e a pessoa vê "Assine o Premium para receber".
+8. **Endereço do app web:** `app.edsavia.com.br`. O `edsavia.com.br` vira a página de apresentação; `/privacidade`, `/termos` e `/excluir-conta` continuam funcionando.
 
 Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMIUM.pdf`.
 
