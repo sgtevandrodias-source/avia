@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 05/12/2026 (versão 1.4.0 enviada para revisão do Google, lançamento completo).
+> **Última atualização:** 05/12/2026 (1.4.0 em revisão no Google; decisões do Freemium tomadas).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -268,10 +268,13 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 
 **Esforço estimado:** de 1 a 2 semanas, mais os testes.
 
-**Decisões pendentes do Evandro:**
-1. O que fica **grátis** e o que fica **Premium**. Sugestão inicial: grátis para tarefas, lembretes e categorias; Premium para voz, compartilhar, transferir, Google Agenda, "Avia que alivia!" e web.
-2. **Quem já comprou o app** (R$ 1,49 no teste, R$ 4,90 na loja): sugestão de **Premium vitalício**, marcando no servidor as contas criadas antes da mudança.
-3. Teste grátis (ex.: 7 dias)? Plano anual com desconto (ex.: R$ 39,90)?
+**Decisões do Evandro (05/12/2026):**
+1. Grátis × Premium: como na lista acima.
+2. **Premium vitalício:** todas as pessoas que instalaram o app (testadores ou compradores) **antes do lançamento da versão Freemium**. Na prática: as contas que existirem no dia da virada e, a partir da 1.5.0 (ainda paga), também quem instalou antes da virada e só criar a conta depois (o app confere a data de instalação no aparelho).
+3. **Sem teste grátis.**
+4. **Plano anual: R$ 19,90** (além do mensal de R$ 1,99).
+
+Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMIUM.pdf`.
 
 **Status:** planejado em 05/12/2026. **Nada começado** (vem depois da 1.4.0).
 
