@@ -90,7 +90,10 @@ export function TopBar({ titulo, saudacao, cor, destaque, semBusca }: Props) {
   const [termo, setTermo] = useState('');
 
   const primeiroNome = usuario?.nome?.trim().split(/\s+/)[0] ?? '';
-  const textoSaudacao = `Avia, ${primeiroNome}!`;
+  // "Como quer ser chamado" (Configurações) tem prioridade; sem ele, o
+  // primeiro nome, como sempre foi.
+  const nomeSaudacao = usuario?.apelido?.trim() || primeiroNome;
+  const textoSaudacao = `Avia, ${nomeSaudacao}!`;
   const { tamanho: tamanhoSaudacao, onContainerLayout, onTextLayout } = useSaudacaoAjustada(textoSaudacao);
 
   // Busca por palavra em QUALQUER data — varre todos os itens já carregados

@@ -27,6 +27,7 @@ import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar, confirmar } from '../utils/confirm';
 import { useTecladoAberto } from '../utils/useTecladoAberto';
+import { SugestoesEmail } from '../components/SugestoesEmail';
 
 type Aba = 'meus' | 'recebidos';
 
@@ -524,6 +525,7 @@ function ModalEmail({
             autoCorrect={false}
             autoFocus
           />
+          <SugestoesEmail valor={email} aoEscolher={setEmail} />
           <View style={styles.modalBotoes}>
             <Pressable style={styles.botaoSecundario} onPress={onFechar}>
               <Text style={styles.botaoSecundarioTexto}>Cancelar</Text>

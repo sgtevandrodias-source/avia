@@ -67,9 +67,9 @@ const Stack = createNativeStackNavigator();
 // atalho direto de navegação.
 const ITENS_MENU: { rota: string; label: string; icone: string }[] = [
   { rota: 'Hoje', label: 'Hoje', icone: '🔥' },
+  { rota: 'Calendario', label: 'Calendário', icone: '📅' },
   { rota: 'Alivia', label: 'Avia que alivia!', icone: '🌿' },
   { rota: 'Amanha', label: 'Amanhã', icone: '➡️' },
-  { rota: 'Calendario', label: 'Calendário', icone: '📅' },
   { rota: 'Atrasados', label: 'Atrasados', icone: '⏰' },
   { rota: 'Historico', label: 'Feitos', icone: '✅' },
   { rota: 'Categorias', label: 'Categorias', icone: '🏷️' },

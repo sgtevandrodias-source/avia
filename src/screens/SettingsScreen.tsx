@@ -15,6 +15,7 @@ import { useTheme, type PreferenciaTema } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar, confirmar } from '../utils/confirm';
+import { CampoSenha } from '../components/CampoSenha';
 
 const EMAIL_CONTATO = 'edsideasfactory@gmail.com';
 const URL_PRIVACIDADE = 'https://edsavia.com.br/privacidade';
@@ -31,7 +32,10 @@ export function SettingsScreen() {
   const styles = useMemo(() => criarEstilos(colors), [colors]);
   const navigation = useNavigation<any>();
   const { sincronizando, sincronizarAgora } = useItems();
-  const { usuario, contas, logout, definirSenha, criptografiaConfigurada, criptografiaBloqueada } = useAuth();
+  const { usuario, contas, logout, definirSenha, definirApelido, criptografiaConfigurada, criptografiaBloqueada } =
+    useAuth();
+  const [apelido, setApelido] = useState(usuario?.apelido ?? '');
+  const [salvandoApelido, setSalvandoApelido] = useState(false);
   const [senhaAtual, setSenhaAtual] = useState('');
   const [novaSenha, setNovaSenha] = useState('');
   const [confirmaSenha, setConfirmaSenha] = useState('');
@@ -89,6 +93,25 @@ export function SettingsScreen() {
     );
   };
 
+  // Se o apelido chegar do servidor depois (trocado em outro aparelho), o
+  // campo acompanha.
+  useEffect(() => {
+    setApelido(usuario?.apelido ?? '');
+  }, [usuario?.apelido]);
+
+  const salvarApelido = async () => {
+    setSalvandoApelido(true);
+    try {
+      await definirApelido(apelido);
+      const limpo = apelido.trim();
+      avisar('Pronto!', limpo ? `Agora o Avia vai chamar você de ${limpo}.` : 'O Avia volta a usar o seu primeiro nome.');
+    } catch (e) {
+      avisar('Não foi possível salvar', e instanceof Error ? e.message : 'Tente de novo em alguns instantes.');
+    } finally {
+      setSalvandoApelido(false);
+    }
+  };
+
   const salvarSenha = async () => {
     if (novaSenha.length < 6) {
       avisar('Senha curta', 'A senha precisa ter pelo menos 6 caracteres.');
@@ -142,6 +165,30 @@ export function SettingsScreen() {
         <Text style={styles.linkExcluirContaTexto}>Excluir conta e todos os dados</Text>
       </Pressable>
 
+      <Text style={styles.secao}>Como quer ser chamado?</Text>
+      <View style={styles.cartaoSenha}>
+        <Text style={styles.textoAjudaSenha}>
+          É o nome que aparece na saudação do app (&quot;Avia, …!&quot;). Só você vê. Deixe vazio para usar o seu primeiro
+          nome.
+        </Text>
+        <TextInput
+          style={styles.input}
+          value={apelido}
+          onChangeText={setApelido}
+          placeholder={usuario?.nome?.trim().split(/\s+/)[0] || 'Seu nome'}
+          placeholderTextColor={colors.textMuted}
+          maxLength={30}
+          autoCapitalize="words"
+        />
+        <Pressable style={styles.botaoSalvarSenha} onPress={salvarApelido} disabled={salvandoApelido}>
+          {salvandoApelido ? (
+            <ActivityIndicator color={colors.white} />
+          ) : (
+            <Text style={styles.botaoSalvarSenhaTexto}>Salvar nome</Text>
+          )}
+        </Pressable>
+      </View>
+
       <Text style={styles.secao}>Senha</Text>
       <View style={styles.cartaoSenha}>
         <Text style={styles.textoAjudaSenha}>
@@ -149,29 +196,26 @@ export function SettingsScreen() {
           com seu e-mail em outros lugares, como no site. Para trocar uma senha que você já tem, digite também a
           senha atual — os outros aparelhos serão desconectados.
         </Text>
-        <TextInput
+        <CampoSenha
           style={styles.input}
           value={senhaAtual}
           onChangeText={setSenhaAtual}
           placeholder="Senha atual (vazio se ainda não tem)"
           placeholderTextColor={colors.textMuted}
-          secureTextEntry
         />
-        <TextInput
+        <CampoSenha
           style={[styles.input, styles.inputComEspaco]}
           value={novaSenha}
           onChangeText={setNovaSenha}
           placeholder="Nova senha"
           placeholderTextColor={colors.textMuted}
-          secureTextEntry
         />
-        <TextInput
+        <CampoSenha
           style={[styles.input, styles.inputComEspaco]}
           value={confirmaSenha}
           onChangeText={setConfirmaSenha}
           placeholder="Confirmar senha"
           placeholderTextColor={colors.textMuted}
-          secureTextEntry
         />
         <Pressable style={styles.botaoSalvarSenha} onPress={salvarSenha} disabled={salvandoSenha}>
           {salvandoSenha ? (

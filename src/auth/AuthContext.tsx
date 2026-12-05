@@ -24,6 +24,8 @@ export interface Usuario {
   email: string;
   nome: string;
   fotoUrl?: string | null;
+  /** Como a pessoa quer ser chamada na saudação (null = primeiro nome). Só ela vê. */
+  apelido?: string | null;
 }
 
 interface SessaoSalva {
@@ -57,6 +59,8 @@ interface AuthContextValue {
   alternarConta: (usuarioId: string) => Promise<void>;
   removerConta: (usuarioId: string) => Promise<void>;
   excluirConta: () => Promise<void>;
+  /** Salva como a pessoa quer ser chamada na saudação (vazio = volta ao primeiro nome). */
+  definirApelido: (apelido: string) => Promise<void>;
   // Criptografia ponta a ponta (opcional) — ver src/crypto/.
   // `null` = ainda não verificou (logo após abrir o app/logar).
   criptografiaConfigurada: boolean | null;
@@ -192,6 +196,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  /** Atualiza dados de uma conta salva neste aparelho (lista guardada + tela, se for a conta ativa). */
+  const atualizarUsuarioSalvo = useCallback(async (usuarioId: string, mudancas: Partial<Usuario>) => {
+    const estado = await lerContasSalvas();
+    const contasNovas = estado.contas.map((c) =>
+      c.usuario.id === usuarioId ? { ...c, usuario: { ...c.usuario, ...mudancas } } : c,
+    );
+    await salvarContasSalvas({ ...estado, contas: contasNovas });
+    setContas(contasNovas.map((c) => c.usuario));
+    setUsuario((atual) => (atual && atual.id === usuarioId ? { ...atual, ...mudancas } : atual));
+  }, []);
+
+  // Traz do servidor o apelido (pode ter sido trocado em outro aparelho ou
+  // na web). Sem rede ou com erro, fica o que já estava salvo — nada trava.
+  const atualizarPerfilDoServidor = useCallback(
+    async (usuarioId: string) => {
+      try {
+        const resposta = await fetch(`${API_URL}/usuario`, {
+          headers: { Authorization: `Bearer ${obterTokenAtual()}` },
+        });
+        if (!resposta.ok) return;
+        const dados = await resposta.json();
+        const perfil = dados?.usuario;
+        if (!perfil || perfil.id !== usuarioId) return;
+        await atualizarUsuarioSalvo(usuarioId, { apelido: perfil.apelido ?? null });
+      } catch {
+        // best-effort
+      }
+    },
+    [atualizarUsuarioSalvo],
+  );
+
   useEffect(() => {
     lerContasSalvas()
       .then(async (estado) => {
@@ -209,11 +244,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUsuario(ativa.usuario);
           await verificarCriptografia(ativa.usuario.id);
           registrarTokenPush();
+          atualizarPerfilDoServidor(ativa.usuario.id);
         }
       })
       .catch(() => {})
       .finally(() => setCarregando(false));
-  }, [verificarCriptografia]);
+  }, [verificarCriptografia, atualizarPerfilDoServidor]);
 
   const salvar = useCallback(
     async (sessao: SessaoSalva) => {
@@ -242,6 +278,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [verificarCriptografia],
   );
 
+  const definirApelido = useCallback(
+    async (apelido: string) => {
+      if (!usuario) return;
+      const resposta = await fetch(`${API_URL}/usuario/apelido`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${obterTokenAtual()}`,
+        },
+        body: JSON.stringify({ apelido }),
+      });
+      const dados = await resposta.json().catch(() => null);
+      if (!resposta.ok) {
+        throw new Error(dados?.erro ?? 'Não foi possível salvar. Confira sua internet e tente de novo.');
+      }
+      await atualizarUsuarioSalvo(usuario.id, { apelido: dados?.apelido ?? null });
+    },
+    [usuario, atualizarUsuarioSalvo],
+  );
+
   /** Troca pra outra conta JÁ salva neste aparelho — ver ContasScreen. */
   const alternarConta = useCallback(
     async (usuarioId: string) => {
@@ -257,8 +313,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUsuario(alvo.usuario);
       await verificarCriptografia(alvo.usuario.id);
       registrarTokenPush();
+      atualizarPerfilDoServidor(alvo.usuario.id);
     },
-    [usuario, verificarCriptografia],
+    [usuario, verificarCriptografia, atualizarPerfilDoServidor],
   );
 
   /**
@@ -496,6 +553,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         alternarConta,
         removerConta,
         excluirConta,
+        definirApelido,
         criptografiaConfigurada,
         criptografiaBloqueada,
         configurarCriptografia,

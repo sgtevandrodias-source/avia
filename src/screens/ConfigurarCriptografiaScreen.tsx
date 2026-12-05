@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import * as db from '../db/database';
@@ -10,6 +10,8 @@ import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { aguardarProximoFrame } from '../utils/aguardarProximoFrame';
 import { avisar } from '../utils/confirm';
+import { CampoSenha } from '../components/CampoSenha';
+import { BarraProgresso } from '../components/BarraProgresso';
 
 const TAMANHO_MINIMO_SENHA = 8;
 
@@ -46,6 +48,8 @@ export function ConfigurarCriptografiaScreen() {
     setProcessando(true);
     try {
       await aguardarProximoFrame();
+      // Tempo extra pra barra de progresso começar a animar antes do cálculo pesado.
+      await new Promise((resolve) => setTimeout(resolve, 250));
       const codigo = trocando ? await trocarFraseSecreta(fraseSenha) : await configurarCriptografia(fraseSenha);
       setCodigoRecuperacao(codigo);
       setPasso('recuperacao');
@@ -138,27 +142,26 @@ ${codigoRecuperacao}
             </Text>
 
             <Text style={styles.label}>{trocando ? 'Nova frase secreta' : 'Frase secreta'}</Text>
-            <TextInput
+            <CampoSenha
               style={styles.input}
               value={fraseSenha}
               onChangeText={setFraseSenha}
               placeholder="Frase secreta"
               placeholderTextColor={colors.textMuted}
-              secureTextEntry
             />
             <Text style={[styles.label, styles.labelComEspaco]}>Confirmar frase secreta</Text>
-            <TextInput
+            <CampoSenha
               style={styles.input}
               value={confirmaFraseSenha}
               onChangeText={setConfirmaFraseSenha}
               placeholder="Confirmar frase secreta"
               placeholderTextColor={colors.textMuted}
-              secureTextEntry
             />
 
             <Pressable style={styles.botaoPrimario} onPress={continuarComSenha} disabled={processando}>
               {processando ? <ActivityIndicator color={colors.white} /> : <Text style={styles.botaoPrimarioTexto}>Continuar</Text>}
             </Pressable>
+            {processando && <BarraProgresso texto="Protegendo seus dados… isso leva alguns segundos." />}
             <Pressable style={styles.botaoCancelar} onPress={() => navigation.goBack()} disabled={processando}>
               <Text style={styles.botaoCancelarTexto}>Cancelar</Text>
             </Pressable>

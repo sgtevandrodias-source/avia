@@ -90,7 +90,7 @@ export function configurarCanalAndroid() {
     Notifications.setNotificationChannelAsync('default', {
       name: 'AVIA',
       importance: Notifications.AndroidImportance.HIGH,
-      lightColor: '#5B5BD6',
+      lightColor: '#1877F2',
     });
   }
 }

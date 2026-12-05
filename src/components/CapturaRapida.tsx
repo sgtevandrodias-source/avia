@@ -93,11 +93,38 @@ export function CapturaRapida() {
     setResultado(parseItem(textoLimpo, categorias));
   };
 
-  const alternarDitado = async () => {
+  // Microfone com dois jeitos de usar:
+  // - TOQUE rápido: liga o ditado e ele fica ouvindo até a pessoa parar de
+  //   falar ou tocar de novo (como sempre foi);
+  // - SEGURAR (estilo WhatsApp): ouve enquanto o dedo está no botão e para
+  //   ao soltar.
+  // A diferença é o tempo entre encostar e soltar o dedo (TEMPO_SEGURAR_MS).
+  const TEMPO_SEGURAR_MS = 400;
+  const inicioToqueRef = useRef(0);
+  const ligouNesteToqueRef = useRef(false);
+
+  const aoEncostarNoMic = () => {
+    inicioToqueRef.current = Date.now();
     if (ouvindo) {
+      // Já estava ouvindo (modo toque): este toque serve pra parar, ao soltar.
+      ligouNesteToqueRef.current = false;
+      return;
+    }
+    ligouNesteToqueRef.current = true;
+    iniciarDitado();
+  };
+
+  const aoSoltarMic = () => {
+    if (!ligouNesteToqueRef.current) {
       ExpoSpeechRecognitionModule.stop();
       return;
     }
+    const segurou = Date.now() - inicioToqueRef.current >= TEMPO_SEGURAR_MS;
+    if (segurou) ExpoSpeechRecognitionModule.stop();
+    // Toque rápido: continua ouvindo, como antes.
+  };
+
+  const iniciarDitado = async () => {
     try {
       const permissao = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
       if (!permissao.granted) {
@@ -184,7 +211,7 @@ export function CapturaRapida() {
       {dicaVisivel && (
         <View style={styles.dica}>
           <Text style={styles.dicaTexto}>
-            💡 Toque no microfone ou digite: &quot;reunião amanhã às 15h&quot;
+            💡 Toque ou segure o microfone, ou digite: &quot;reunião amanhã às 15h&quot;
           </Text>
           <Pressable onPress={dispensarDica} hitSlop={8} accessibilityRole="button" accessibilityLabel="Fechar dica">
             <Ionicons name="close" size={16} color={colors.textMuted} />
@@ -194,7 +221,9 @@ export function CapturaRapida() {
       <View style={styles.wrapper}>
         <TextInput
           style={styles.input}
-          placeholder={ouvindo ? 'Ouvindo...' : 'Adicionar algo... ex: reunião amanhã às 15h'}
+          placeholder={
+            ouvindo ? 'Ouvindo...' : 'Crie um lembrete, digitando ou falando. Ex: Reunião amanhã, às 15 horas.'
+          }
           placeholderTextColor={colors.textMuted}
           value={texto}
           onChangeText={(novoTexto) => {
@@ -221,10 +250,11 @@ export function CapturaRapida() {
           // Campo vazio: só o microfone, pra não poluir a barra com um botão
           // "+" que ainda não tem o que adicionar.
           <Pressable
-            onPress={alternarDitado}
+            onPressIn={aoEncostarNoMic}
+            onPressOut={aoSoltarMic}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel={ouvindo ? 'Parar ditado' : 'Ditar por voz'}
+            accessibilityLabel={ouvindo ? 'Parar ditado' : 'Ditar por voz: toque ou segure'}
           >
             <Animated.View
               style={[

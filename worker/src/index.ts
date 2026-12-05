@@ -4,6 +4,7 @@ import { gerarOcorrenciasPendentesNoServidor } from './recorrencia';
 import { arquivarItensAntigos } from './arquivamento';
 import { apagarPensamentosDaConta, tratarPensamentos } from './pensamentos';
 import { apagarTransferenciasDaConta, itensQueSairamDaConta, tratarTransferencias } from './transferencias';
+import { cursorDaSincronizacao } from './sincronizacao';
 
 // Binding de limite de tentativas da Cloudflare ([[ratelimits]] em
 // wrangler.toml). Tipado à mão e opcional de propósito: se o binding não
@@ -81,6 +82,7 @@ interface UsuarioRow {
   foto_url: string | null;
   criado_em: string;
   sessoes_validas_desde?: number | null; // migrations/0020
+  apelido?: string | null; // migrations/0023
 }
 
 // Envelope de criptografia ponta a ponta (ver worker/migrations/0013_cifra.sql).
@@ -221,7 +223,7 @@ function rowParaApi(row: ItemRow): ItemApi {
 }
 
 function usuarioParaApi(row: UsuarioRow) {
-  return { id: row.id, email: row.email, nome: row.nome, fotoUrl: row.foto_url };
+  return { id: row.id, email: row.email, nome: row.nome, fotoUrl: row.foto_url, apelido: row.apelido ?? null };
 }
 
 function categoriaRowParaApi(row: CategoriaRow): CategoriaApi {
@@ -694,10 +696,11 @@ async function tratarCategorias(
     // atualizado_em "anterior" ao cursor do cliente e nunca mais aparecerem
     // pra ele — foi exatamente essa a causa da sincronização silenciosamente
     // não propagar exclusões entre aparelhos.
-    const servidorEm = new Date().toISOString();
+    // Ver src/sincronizacao.ts: busca pelo carimbo do servidor (sincronizado_em).
+    const servidorEm = cursorDaSincronizacao();
     const since = url.searchParams.get('since');
     const stmt = since
-      ? env.DB.prepare('SELECT * FROM categorias WHERE usuario_id = ? AND atualizado_em > ? ORDER BY atualizado_em ASC').bind(
+      ? env.DB.prepare('SELECT * FROM categorias WHERE usuario_id = ? AND sincronizado_em > ? ORDER BY sincronizado_em ASC').bind(
           usuarioId,
           since,
         )
@@ -977,7 +980,7 @@ async function tratarCompartilhamentos(
   if (request.method === 'GET' && !id) {
     // Mesmo raciocínio do cursor de items/categorias: o timestamp vem do
     // relógio do SERVIDOR, capturado antes da consulta.
-    const servidorEm = new Date().toISOString();
+    const servidorEm = cursorDaSincronizacao(); // margem: ver src/sincronizacao.ts
     const since = url.searchParams.get('since');
 
     // "enviados" sempre traz o nome do destinatário via join (pra UI mostrar
@@ -1265,6 +1268,55 @@ async function tratarUsuario(request: Request, env: Env, usuarioId: string, rota
     return json({ ok: true });
   }
 
+  // GET /usuario — perfil atual da conta logada. O app usa pra trazer o
+  // apelido trocado em outro aparelho (ou na web).
+  if (!rota && request.method === 'GET') {
+    const conta = await env.DB.prepare('SELECT * FROM usuarios WHERE id = ?').bind(usuarioId).first<UsuarioRow>();
+    if (!conta) return json({ erro: 'Não autorizado' }, 401);
+    return json({ usuario: usuarioParaApi(conta) });
+  }
+
+  // GET /usuario/contatos — e-mails das pessoas com quem ESTA conta já
+  // compartilhou um compromisso, um registro do "Avia que alivia!" ou
+  // transferiu tarefas, do mais recente pro mais antigo. Serve só pra
+  // sugerir no campo de e-mail: são endereços que a própria pessoa já
+  // digitou antes. Contas excluídas somem sozinhas (JOIN com usuarios).
+  if (rota === 'contatos' && request.method === 'GET') {
+    const { results } = await env.DB.prepare(
+      `SELECT u.email AS email, MAX(x.quando) AS ultimo FROM (
+         SELECT destinatario_id AS uid, atualizado_em AS quando FROM compartilhamentos WHERE criador_id = ?1
+         UNION ALL
+         SELECT destinatario_id AS uid, atualizado_em AS quando FROM pensamentos_compartilhados WHERE criador_id = ?1
+         UNION ALL
+         SELECT para_usuario_id AS uid, criado_em AS quando FROM transferencias WHERE de_usuario_id = ?1
+       ) x
+       JOIN usuarios u ON u.id = x.uid
+       WHERE x.uid <> ?1
+       GROUP BY u.email
+       ORDER BY ultimo DESC
+       LIMIT 8`,
+    )
+      .bind(usuarioId)
+      .all<{ email: string }>();
+    return json({ emails: results.map((r) => r.email) });
+  }
+
+  // PUT /usuario/apelido — como a pessoa quer ser chamada na saudação.
+  // Vazio volta ao padrão (primeiro nome). Não muda o `nome`, que é o que
+  // os outros usuários veem.
+  if (rota === 'apelido' && request.method === 'PUT') {
+    const { apelido } = (await request.json()) as { apelido?: unknown };
+    if (apelido !== null && apelido !== undefined && typeof apelido !== 'string') {
+      return json({ erro: 'Apelido inválido' }, 400);
+    }
+    const limpo = typeof apelido === 'string' ? apelido.trim().replace(/\s+/g, ' ') : '';
+    if (limpo.length > 30) return json({ erro: 'Use no máximo 30 caracteres' }, 400);
+    await env.DB.prepare('UPDATE usuarios SET apelido = ? WHERE id = ?')
+      .bind(limpo || null, usuarioId)
+      .run();
+    return json({ ok: true, apelido: limpo || null });
+  }
+
   if (rota === 'senha' && request.method === 'POST') {
     const { senha, senhaAtual } = (await request.json()) as { senha?: string; senhaAtual?: string };
     if (typeof senha !== 'string' || senha.length < SENHA_MIN) {
@@ -1450,10 +1502,11 @@ export default {
         // — senão exclusões e ocorrências geradas aqui podem ficar com um
         // atualizado_em "anterior" ao cursor que o cliente guardou e nunca
         // mais chegar até ele.
-        const servidorEm = new Date().toISOString();
+        // Ver src/sincronizacao.ts: busca pelo carimbo do servidor (sincronizado_em).
+        const servidorEm = cursorDaSincronizacao();
         const since = url.searchParams.get('since');
         const stmt = since
-          ? env.DB.prepare('SELECT * FROM items WHERE usuario_id = ? AND atualizado_em > ? ORDER BY atualizado_em ASC').bind(
+          ? env.DB.prepare('SELECT * FROM items WHERE usuario_id = ? AND sincronizado_em > ? ORDER BY sincronizado_em ASC').bind(
               usuarioId,
               since,
             )

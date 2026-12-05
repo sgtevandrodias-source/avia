@@ -7,9 +7,9 @@
 // que escolhe qual delas expor via useTheme() conforme a preferência do
 // usuário (ou o tema do sistema).
 
-// Índigo da identidade visual do Avia (título "Avia", frase do splash,
+// Azul da identidade visual do Avia (era índigo #5B5BD6 até 05/12/2026) (título "Avia", frase do splash,
 // ícone do app) — fonte única pra essa cor; as paletas abaixo derivam dela.
-export const COR_MARCA = '#5B5BD6';
+export const COR_MARCA = '#1877F2';
 
 export interface Paleta {
   // Cor da marca nesse esquema (clara usa COR_MARCA; escura, um tom um pouco
@@ -54,9 +54,9 @@ export const paletaClara: Paleta = {
   doneSoft: '#E8F9EF',
 
   urgentHoje: COR_MARCA,
-  urgentAmanha: '#7676E0',
-  urgentQuinzena: '#9A9AEA',
-  urgentMes: '#BDBDF3',
+  urgentAmanha: '#4192FD',
+  urgentQuinzena: '#76B1FF',
+  urgentMes: '#A6CCFF',
 
   danger: '#E64A3B',
   white: '#FFFFFF',
@@ -71,7 +71,7 @@ export const paletaClara: Paleta = {
 // priority) ficam praticamente as mesmas — já são saturadas o bastante pra
 // continuar legíveis sobre fundo escuro.
 export const paletaEscura: Paleta = {
-  marca: '#8B8CF0',
+  marca: '#579FFF',
 
   background: '#121212',
   surface: '#1E1E1E',
@@ -84,10 +84,10 @@ export const paletaEscura: Paleta = {
   done: '#2ECC71',
   doneSoft: '#16301F',
 
-  urgentHoje: '#8B8CF0',
-  urgentAmanha: '#7C7DDB',
-  urgentQuinzena: '#6E6FC0',
-  urgentMes: '#55568A',
+  urgentHoje: '#579FFF',
+  urgentAmanha: '#4F97F8',
+  urgentQuinzena: '#4886D9',
+  urgentMes: '#3E669C',
 
   danger: '#F26355',
   white: '#FFFFFF',
@@ -108,17 +108,17 @@ export function corPorPeriodoDaPaleta(paleta: Paleta): Record<PeriodoKey, string
 }
 
 const CORES_PERIODO_SOFT_CLARO: Record<PeriodoKey, string> = {
-  hoje: '#ECECFB',
-  amanha: '#F0F0FC',
+  hoje: '#E7F1FF',
+  amanha: '#ECF4FF',
   quinzena: '#F4F4FD',
   mes: '#F7F7FE',
 };
 
 const CORES_PERIODO_SOFT_ESCURO: Record<PeriodoKey, string> = {
-  hoje: '#24244A',
-  amanha: '#212140',
-  quinzena: '#1F1F35',
-  mes: '#1C1C2A',
+  hoje: '#102D54',
+  amanha: '#112948',
+  quinzena: '#15263C',
+  mes: '#17212F',
 };
 
 export function corPorPeriodoSoftDaPaleta(esquema: 'claro' | 'escuro'): Record<PeriodoKey, string> {

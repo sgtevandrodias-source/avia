@@ -35,6 +35,7 @@ import {
   type TipoHorario,
 } from '../types/item';
 import { avisar, confirmar } from '../utils/confirm';
+import { SugestoesEmail } from '../components/SugestoesEmail';
 
 const TIPOS_HORARIO: { valor: TipoHorario; label: string }[] = [
   { valor: 'nenhum', label: 'Sem horário' },
@@ -532,6 +533,7 @@ function ItemFormularioDetalhe() {
               autoCapitalize="none"
               keyboardType="email-address"
             />
+            <SugestoesEmail valor={emailCompartilhar} aoEscolher={setEmailCompartilhar} />
             <Pressable
               style={styles.botaoSalvar}
               onPress={enviarCompartilhamento}

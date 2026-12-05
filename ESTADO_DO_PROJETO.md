@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 05/12/2026 (plano da versão 1.4.0 e do Freemium).
+> **Última atualização:** 05/12/2026 (correção da sincronização publicada; versão 1.4.0 pronta para o teste no celular).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -23,9 +23,9 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 
 | Área | Situação |
 |---|---|
-| Código | `master` = `origin/master` (commit `5b08c1d`, versão **1.3.0**). Tudo juntado no `master`. |
-| Servidor (Worker `avia-api`) | Publicado a partir do `master` em 29/11/2026 (aviso de conta nova). Em dia. |
-| Banco (D1 `avia-db`) | Migrações até a **0022** aplicadas e registradas. Nenhuma pendente. |
+| Código | `master` = `origin/master`. Versão **1.4.0** no código (as 8 melhorias, a cor azul e as correções do Expo), ainda **não publicada na loja**: falta o teste com o APK no celular do Evandro. A loja tem a 1.3.0. |
+| Servidor (Worker `avia-api`) | Publicado em 05/12/2026 (versão `3ccadf95`): correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
+| Banco (D1 `avia-db`) | Migrações até a **0024** aplicadas e registradas (05/12/2026). Nenhuma pendente. |
 | Site (Cloudflare Pages, projeto `avia`) | Publicado em 13/11/2026, com a política de privacidade atualizada (Google Agenda e transferência). |
 | Build Android | AAB de produção **1.3.0 (versionCode 4)**, build EAS `4514342f`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). |
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
@@ -88,7 +88,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - `/auth/registrar`, `/auth/login`, `/auth/google`: sem token, com limite de tentativas.
 - `/items`, com `GET ?since=` para sync incremental (gera as ocorrências recorrentes antes de responder).
 - `/categorias`, `/compartilhamentos`, `/usuarios/buscar`, `/arquivo`.
-- `/usuario`: `DELETE` exclui a conta. Subrotas `senha`, `cifra` e `push-token`.
+- `/usuario`: `GET` devolve o perfil, `DELETE` exclui a conta. Subrotas `senha`, `cifra`, `push-token`, `apelido` (`PUT`, como a pessoa quer ser chamada) e `contatos` (`GET`, e-mails para quem a conta já compartilhou ou transferiu, usados como sugestão).
 - `/pensamentos` e `/pensamentos-compartilhados` (em `pensamentos.ts`), `/transferencias` (em `transferencias.ts`).
 - **Cron** `0 3 1 * *`: arquivamento mensal para o R2.
 - **Limites de tentativas** (bindings): `LIMITE_LOGIN` 5/min por e-mail, `LIMITE_IP` 30/min, `LIMITE_USUARIO` 30/min.
@@ -101,6 +101,8 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - **Compartilhar é uma cópia (snapshot)**, porque o servidor não consegue decifrar. Para mudar o conteúdo, é preciso compartilhar de novo, e a outra pessoa aceita de novo.
 - **A conclusão compartilhada vai num sentido só:** quando o criador conclui, a conclusão vale para o destinatário. Quando o destinatário marca como feita, só a cópia dele muda. Ver `sincronizarConclusaoCompartilhamentos()`.
 - **O cursor de sincronização é o relógio do servidor** (campo `servidorEm`). Nunca use `Date.now()` do aparelho.
+- **A busca incremental usa `sincronizado_em`, não `atualizado_em`** (correção de 05/12/2026, migração 0024, `worker/src/sincronizacao.ts`). O `atualizado_em` vem do relógio do aparelho e só decide conflitos ("a versão mais nova vence"). O `sincronizado_em` é carimbado pelo **banco** (gatilhos em `items`, `categorias` e `pensamentos`) em toda gravação, de qualquer rota. O cursor devolvido fica **2 minutos no passado**, para não perder gravações simultâneas e para o app reenviar o que mudou num aparelho com o relógio atrasado. Antes disso, tarefas criadas sem internet ou vindas de um aparelho com relógio atrasado **nunca chegavam** aos outros aparelhos; o site escapava porque recarrega a lista inteira a cada 30 min.
+- **Cor da marca: azul `#1877F2`** (desde 05/12/2026; antes era índigo `#5B5BD6`). Fonte única: `COR_MARCA` em `src/theme/paletas.ts`. Ícones recoloridos; as imagens originais da loja estão em `marketing/play-store/original-indigo/`.
 - **A sincronização é serializada:** uma por vez, junto com a limpeza de cache e a troca de conta. Se a tabela local de categorias estiver vazia, o app ignora o cursor e baixa tudo.
 - **As notificações nunca mostram conteúdo:** só quem e quantos.
 - **A web nunca volta a baixar a lista inteira a cada consulta.** Isso estourou o limite de leitura do D1 em 10/11/2026.
@@ -135,6 +137,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - **Teste com emoji:** use scripts Node (`fetch`), não `curl` no bash, que corrompe os caracteres.
 - **Builds EAS não se atualizam sozinhos:** um APK de teste precisa ser reinstalado pelo link.
 - **O `google-services.json` fica fora do Git.** No build em nuvem ele vem da variável `GOOGLE_SERVICES_JSON` (ver `app.config.js` e `.easignore`).
+- **Teste local do servidor:** o `.dev.vars` não está mais na pasta. Use `npx wrangler dev --port 8788 --var JWT_SECRET:<qualquer-texto>`. O banco local não tem o registro de migrações: aplique uma migração nova com `wrangler d1 execute avia-db --local --file=...`. Antes, encerre todos os `workerd.exe`, `esbuild.exe` e `node` do wrangler, porque instâncias antigas na porta 8788 fazem os pedidos travarem.
 - **No Pages, o `_headers` é ignorado** quando existe a pasta `functions/`. Os cabeçalhos de segurança ficam em `functions/_middleware.js`.
 
 ---
@@ -163,7 +166,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - A web ainda baixa as categorias inteiras a cada consulta (cerca de 16 linhas, é barato).
 - Restam 5 alertas de dependências do build, que exigem uma versão maior do Expo.
 
-**Versão 1.4.0 (planejada em 05/12/2026, nada começado):** 8 melhorias pedidas pelo Evandro.
+**Versão 1.4.0 (código pronto em 05/12/2026; falta o teste com o APK, o build de produção e o site):** 8 melhorias pedidas pelo Evandro, mais a **cor azul #1877F2** em tudo. As partes do servidor (apelido e contatos) já estão publicadas.
 1. Sugerir e-mails já usados ao compartilhar.
 2. "Olhinho" para mostrar ou esconder a senha em todos os campos de senha.
 3. Barra de progresso ao desbloquear.
@@ -173,7 +176,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 7. Placeholder: "Crie um lembrete, digitando ou falando. Ex: Reunião amanhã, às 15 horas."
 8. Microfone: segurar para falar, como no WhatsApp (o toque continua funcionando).
 
-Incluir também as correções de versão do Expo (6 pacotes, só patch). O R8 **fica fora**, numa versão só dele.
+Também entraram as correções de versão do Expo (6 pacotes, só patch; o `expo-doctor` passa 21 de 21). O R8 **fica fora**, numa versão só dele. **Depois da 1.4.0 na loja:** trocar o ícone, o banner e as capturas no Play Console (Presença na loja), usando os arquivos azuis de `marketing/play-store/`. O ideal é tirar capturas novas.
 
 **Regras de publicação depois do lançamento (decisão do Evandro, 05/12/2026):** não haverá mais teste fechado; a versão nova substitui a publicada. Por isso: testar antes com um APK `preview` no celular do Evandro, publicar com **lançamento gradual** (ex.: 20%, depois 100%) e manter o servidor compatível com o app 1.3.0 já instalado.
 
@@ -289,6 +292,7 @@ Incluir também as correções de versão do Expo (6 pacotes, só patch). O R8 *
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
 | 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **publicada na Play Store** (Brasil, 100%), às 17h53. Aviso de conta nova (push para o Evandro) publicado no servidor. |
+| 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Código da 1.4.0 pronto: 8 melhorias e a cor azul. |
 
 ---
 

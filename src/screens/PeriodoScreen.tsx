@@ -1,9 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { ItemCard } from '../components/ItemCard';
 import { ProgressoDoDia } from '../components/ProgressoDoDia';
+import { Comemoracao } from '../components/Comemoracao';
 import { CartoesTransferencia } from '../components/CartoesTransferencia';
 import { useListaParaSelecao } from '../utils/useListaParaSelecao';
 import { useItems } from '../context/ItemsContext';
@@ -56,9 +57,26 @@ export function PeriodoScreen({ periodo }: Props) {
   const totalHoje = itensPendentesHoje(todosOsItens).length + itensFeitosHoje(todosOsItens).length;
   const feitosHoje = itensFeitosHoje(todosOsItens).length;
 
+  // Comemoração: só no MOMENTO em que a última tarefa do dia é concluída
+  // (antes faltava alguma, agora todas feitas e o número de feitas subiu).
+  // Abrir o app com tudo já feito, carregar a lista ou apagar a última
+  // pendente não dispara.
+  const [comemorando, setComemorando] = useState(false);
+  const anteriorRef = useRef<{ feitos: number; total: number } | null>(null);
+  useEffect(() => {
+    if (periodo !== 'hoje') return;
+    const anterior = anteriorRef.current;
+    anteriorRef.current = { feitos: feitosHoje, total: totalHoje };
+    if (!anterior) return;
+    const faltavaAlgo = anterior.total > 0 && anterior.feitos < anterior.total;
+    const concluiuAgora = feitosHoje > anterior.feitos && totalHoje > 0 && feitosHoje === totalHoje;
+    if (faltavaAlgo && concluiuAgora) setComemorando(true);
+  }, [periodo, feitosHoje, totalHoje]);
+
   return (
     <SafeAreaView style={styles.container} edges={[]}>
       {periodo === 'hoje' && <ProgressoDoDia feitos={feitosHoje} total={totalHoje} />}
+      {periodo === 'hoje' && <Comemoracao visivel={comemorando} aoFechar={() => setComemorando(false)} />}
       <FlatList
         data={itensPeriodo}
         keyExtractor={(item: Item) => item.id}

@@ -16,6 +16,7 @@ import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar } from '../utils/confirm';
+import { CampoSenha } from '../components/CampoSenha';
 
 interface Props {
   // Chamado só quando a operação deu certo — omitido na tela de login raiz
@@ -99,13 +100,12 @@ export function LoginScreen({ aoConcluir }: Props = {}) {
           autoCapitalize="none"
           keyboardType="email-address"
         />
-        <TextInput
+        <CampoSenha
           style={styles.input}
           placeholder="Senha"
           placeholderTextColor={colors.textMuted}
           value={senha}
           onChangeText={setSenha}
-          secureTextEntry
         />
 
         {erro && <Text style={styles.erro}>{erro}</Text>}

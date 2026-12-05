@@ -1,4 +1,5 @@
 import type { Env } from './index';
+import { cursorDaSincronizacao } from './sincronizacao';
 
 // "Avia que alivia!" — registro de pensamentos (ver migrations/0018).
 // Tudo aqui vive em tabelas e rotas NOVAS (/pensamentos e
@@ -137,11 +138,12 @@ async function rotasPensamentos(
   if (request.method === 'GET' && !id) {
     // Cursor vem do relógio do SERVIDOR, capturado antes da consulta (mesmo
     // raciocínio de GET /items).
-    const servidorEm = new Date().toISOString();
+    // Ver src/sincronizacao.ts: busca pelo carimbo do servidor (sincronizado_em).
+    const servidorEm = cursorDaSincronizacao();
     const since = url.searchParams.get('since');
     const stmt = since
       ? env.DB.prepare(
-          'SELECT * FROM pensamentos WHERE usuario_id = ? AND atualizado_em > ? ORDER BY atualizado_em ASC',
+          'SELECT * FROM pensamentos WHERE usuario_id = ? AND sincronizado_em > ? ORDER BY sincronizado_em ASC',
         ).bind(usuarioId, since)
       : env.DB.prepare(
           'SELECT * FROM pensamentos WHERE usuario_id = ? AND excluido = 0 ORDER BY registrado_em DESC',

@@ -6,6 +6,7 @@ import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar } from '../utils/confirm';
+import { SugestoesEmail } from './SugestoesEmail';
 
 function plural(n: number, singular: string, pluralTexto: string): string {
   return `${n} ${n === 1 ? singular : pluralTexto}`;
@@ -94,6 +95,7 @@ export function BarraSelecao() {
               editable={!enviando}
               autoFocus
             />
+            {!enviando && <SugestoesEmail valor={email} aoEscolher={setEmail} />}
             <Text style={styles.resumo}>
               {plural(quantidade, 'tarefa será movida', 'tarefas serão movidas')} para{' '}
               {email.trim() || 'essa conta'}. Depois que a pessoa aceitar, {quantidade === 1 ? 'ela sairá' : 'elas sairão'}{' '}
