@@ -237,16 +237,18 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 
 **Ideia do Evandro (28/11/2026):** o app passa a ser **gratuito para baixar**, com uma assinatura **Premium de R$ 4,80 por mês** que libera tudo.
 
-**Atualização (05/12/2026), que substitui o que for diferente abaixo:**
+**Atualização (05/12/2026, revista no mesmo dia), que substitui o que for diferente abaixo:**
 - **Preço:** **R$ 1,99 por mês**.
-- **Anúncios** para quem não assina. Isso muda a promessa atual de "sem anúncios e sem rastreamento", e exige atualizar a política, a Segurança dos dados, a ficha da loja e o consentimento LGPD.
-- **Sem a assinatura, não tem:**
-  - escolher o nome;
+- **Sem anúncios**, nem para quem não assina (decisão do Evandro, que desistiu da propaganda). A promessa "sem anúncios e sem rastreamento" continua valendo.
+- **Só para Premium:**
+  - escolher o nome (sem Premium, usa o nome do cadastro);
   - compartilhar um evento;
   - receber um lembrete de outra pessoa;
+  - transferir tarefas;
   - o "Avia que alivia!";
+  - **enviar para a Google Agenda**;
   - o site.
-  - E vê anúncios.
+- **Grátis:** todo o resto (tarefas, lembretes, voz, recorrência, categorias, calendário etc.).
 - **Site só para assinantes:** edsavia.com.br vira uma página de apresentação bonita e explicativa, e o app web passa para outro endereço, com login só para Premium.
 - **Premium vitalício** para quem comprou o app ou instalou como testador. Essas pessoas precisam **saber** que são Premium, por um aviso ao abrir o app e um selo na conta.
 - **Sequência:** primeiro a versão 1.4.0, depois o Freemium.
