@@ -264,7 +264,7 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 - **Servidor:** conferir a assinatura com a API do Google Play (e, de preferência, receber as notificações em tempo real do Google). Guardar o status Premium na conta, para valer também na **web**.
 - **Documentos:** atualizar os termos de uso e a política de privacidade (assinatura, cancelamento, arrependimento) e a ficha da loja.
 
-**Taxa do Google:** entre 10% e 15% das assinaturas. As taxas mudaram em 30/06/2026; confirmar a porcentagem do Brasil no Play Console. Sobra em torno de R$ 4,10 por assinatura, antes de impostos.
+**Taxa do Google:** 15% (conta inscrita na taxa de 15% em 05/12/2026). Em R$ 1,99, sobra cerca de R$ 1,69 por assinatura mensal, antes de impostos.
 
 **Esforço estimado:** de 1 a 2 semanas, mais os testes.
 
@@ -283,6 +283,9 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 **Andamento:**
 - ✅ **Etapa 1 (contas do Google), 05/12/2026:** no projeto do Firebase do Avia (Google Cloud), a "Google Play Android Developer API" foi ativada e foi criada a conta de serviço `avia-assinaturas`, sem papéis no Cloud. A chave JSON foi baixada e guardada **fora** da pasta do projeto; ela vai para o Worker com `wrangler secret put` quando o código existir, e nunca para o Git. No Play Console (Usuários e permissões), a conta de serviço recebeu acesso **só ao Avia**, com: ver informações do app (somente leitura), ver dados financeiros e gerenciar pedidos e assinaturas. O Google pode levar até 36 h para a permissão valer.
 - ✅ **Teste de licença, 05/12/2026:** no Play Console (Gerenciar conta → Configurações de apps do Google Play → Teste de licença), criada a lista "Licença - Evandro", só com a conta do celular do Evandro, e a resposta RESPOND_NORMALLY. Compras feitas por essa conta são de teste, sem cobrança. **Nunca marcar a lista "Testadores AVIA"** como testadores de licença: eles ganhariam o Premium de graça.
+- ✅ **Taxa de serviço de 15%, 05/12/2026:** até esse dia a conta **não estava inscrita** e pagava 30% nas vendas. Foi criado o grupo de contas "EDS IDEAS FACTORY" (só esta conta; resposta "Não" às contas associadas) e feita a inscrição. Vale a partir de 05/12/2026 (não é retroativo), para o primeiro US$ 1 milhão por ano. O status fica em Gerenciar conta → Contas de desenvolvedor associadas.
+- ✅ **Perfil para pagamentos** conferido em 05/12/2026: conta bancária cadastrada e sem avisos.
+- **Pendente (Evandro):** o e-mail de contato da conta de desenvolvedor (Gerenciar conta → Detalhes da conta) não é o do Evandro. Trocar, para receber os avisos do Google.
 - As **notificações em tempo real** do Play usam o Pub/Sub, que exige cobrança ativa no Google Cloud. Alternativa sem cobrança: o servidor confere a assinatura de novo com o Google ao vencer a validade. Decidir na Etapa 2.
 
 **Status:** planejado em 05/12/2026. **Nada começado** (vem depois da 1.4.0).
