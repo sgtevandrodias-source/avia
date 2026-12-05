@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 05/12/2026 (1.4.0 em revisão no Google; decisões do Freemium tomadas).
+> **Última atualização:** 05/12/2026 (versão 1.4.0 aprovada e publicada na Play Store; decisões do Freemium tomadas).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -31,7 +31,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
 | Status de comerciante | **Declarado** (concluído pelo Evandro até 17/11/2026). |
-| Produção (loja aberta) | **05/12/2026: versão 5 (1.4.0) enviada para revisão**, com lançamento completo (100%); entra na loja sozinha quando o Google aprovar. Antes: 🎉 **PUBLICADO na Play Store em 29/11/2026, às 17h53** (envio 3, aprovado 9 minutos depois do envio das 17h44). Página pública: `https://play.google.com/store/apps/details?id=com.avia.app`. Versão 4 (1.3.0): lançamento completo (100%), só Brasil, preço **R$ 4,90**, declaração de comerciante do app feita (Termos: edsavia.com.br/termos). Publicação gerenciada desligada: as próximas versões entram na loja sozinhas ao serem aprovadas. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
+| Produção (loja aberta) | 🎉 **05/12/2026: versão 5 (1.4.0) aprovada e publicada**, lançamento completo (100%). Antes: 🎉 **PUBLICADO na Play Store em 29/11/2026, às 17h53** (envio 3, aprovado 9 minutos depois do envio das 17h44). Página pública: `https://play.google.com/store/apps/details?id=com.avia.app`. Versão 4 (1.3.0): lançamento completo (100%), só Brasil, preço **R$ 4,90**, declaração de comerciante do app feita (Termos: edsavia.com.br/termos). Publicação gerenciada desligada: as próximas versões entram na loja sozinhas ao serem aprovadas. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
 
 ### Próximos passos (em ordem)
 1. ~~Religar a "Proteção automática"~~: **feito em 17/11/2026** ("Proteção boa", 1 de 1 serviço ativo). Ela só vale para versões **enviadas depois** de ligada: ao preparar a produção, confira se a versão precisa ser reenviada para ficar protegida. A "API Play Integrity" (0 de 7) exige integração no código e é opcional, não está planejada.
@@ -166,7 +166,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - A web ainda baixa as categorias inteiras a cada consulta (cerca de 16 linhas, é barato).
 - Restam 5 alertas de dependências do build, que exigem uma versão maior do Expo.
 
-**Versão 1.4.0 (enviada para revisão do Google em 05/12/2026, lançamento completo para 100%; site já publicado):** 8 melhorias pedidas pelo Evandro, mais a **cor azul #1877F2** em tudo. As partes do servidor (apelido e contatos) já estão publicadas.
+**Versão 1.4.0 (publicada na Play Store em 05/12/2026, 100%; site já publicado):** 8 melhorias pedidas pelo Evandro, mais a **cor azul #1877F2** em tudo. As partes do servidor (apelido e contatos) já estão publicadas.
 1. Sugerir e-mails já usados ao compartilhar.
 2. "Olhinho" para mostrar ou esconder a senha em todos os campos de senha.
 3. Barra de progresso ao desbloquear.
@@ -301,7 +301,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
 | 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **publicada na Play Store** (Brasil, 100%), às 17h53. Aviso de conta nova (push para o Evandro) publicado no servidor. |
-| 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 enviada para revisão na produção (lançamento completo). |
+| 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 **aprovada e publicada** na produção no mesmo dia (100%). Todas as decisões do Freemium tomadas. |
 
 ---
 
