@@ -273,6 +273,8 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 2. **Premium vitalício:** todas as pessoas que instalaram o app (testadores ou compradores) **antes do lançamento da versão Freemium**. Na prática: as contas que existirem no dia da virada e, a partir da 1.5.0 (ainda paga), também quem instalou antes da virada e só criar a conta depois (o app confere a data de instalação no aparelho).
 3. **Sem teste grátis.**
 4. **Plano anual: R$ 19,90** (além do mensal de R$ 1,99).
+5. **Quando a assinatura acaba:** nada é apagado. Tarefas e pensamentos ficam guardados; só os recursos Premium ficam bloqueados até a pessoa assinar de novo. A Google Agenda para de receber eventos novos.
+6. **Vender pelo site (Pix ou cartão), para quem não tem Android:** projeto futuro. Por enquanto, a assinatura só é vendida pelo app Android.
 
 Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMIUM.pdf`.
 
