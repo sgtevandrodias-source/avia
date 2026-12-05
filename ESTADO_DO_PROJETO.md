@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 05/12/2026 (correção da sincronização publicada; versão 1.4.0 pronta para o teste no celular).
+> **Última atualização:** 05/12/2026 (versão 1.4.0 enviada para revisão do Google, lançamento completo).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -23,15 +23,15 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 
 | Área | Situação |
 |---|---|
-| Código | `master` = `origin/master`. Versão **1.4.0** no código (as 8 melhorias, a cor azul e as correções do Expo), ainda **não publicada na loja**: falta o teste com o APK no celular do Evandro. A loja tem a 1.3.0. |
+| Código | `master` = `origin/master`. Versão **1.4.0** no código (as 8 melhorias, a cor azul e as correções do Expo). Testada com o APK `preview` (build `75df9fd0`) no celular do Evandro em 05/12/2026: aprovada. |
 | Servidor (Worker `avia-api`) | Publicado em 05/12/2026 (versão `3ccadf95`): correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
 | Banco (D1 `avia-db`) | Migrações até a **0024** aplicadas e registradas (05/12/2026). Nenhuma pendente. |
-| Site (Cloudflare Pages, projeto `avia`) | Publicado em 13/11/2026, com a política de privacidade atualizada (Google Agenda e transferência). |
-| Build Android | AAB de produção **1.3.0 (versionCode 4)**, build EAS `4514342f`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). |
+| Site (Cloudflare Pages, projeto `avia`) | Publicado em 05/12/2026 com o código da 1.4.0 (cor azul, melhorias). |
+| Build Android | AAB de produção **1.4.0 (versionCode 5)**, build EAS `7451c2a0`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). A anterior era a 1.3.0 (4), build `4514342f`. |
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
 | Status de comerciante | **Declarado** (concluído pelo Evandro até 17/11/2026). |
-| Produção (loja aberta) | 🎉 **PUBLICADO na Play Store em 29/11/2026, às 17h53** (envio 3, aprovado 9 minutos depois do envio das 17h44). Página pública: `https://play.google.com/store/apps/details?id=com.avia.app`. Versão 4 (1.3.0): lançamento completo (100%), só Brasil, preço **R$ 4,90**, declaração de comerciante do app feita (Termos: edsavia.com.br/termos). Publicação gerenciada desligada: as próximas versões entram na loja sozinhas ao serem aprovadas. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
+| Produção (loja aberta) | **05/12/2026: versão 5 (1.4.0) enviada para revisão**, com lançamento completo (100%); entra na loja sozinha quando o Google aprovar. Antes: 🎉 **PUBLICADO na Play Store em 29/11/2026, às 17h53** (envio 3, aprovado 9 minutos depois do envio das 17h44). Página pública: `https://play.google.com/store/apps/details?id=com.avia.app`. Versão 4 (1.3.0): lançamento completo (100%), só Brasil, preço **R$ 4,90**, declaração de comerciante do app feita (Termos: edsavia.com.br/termos). Publicação gerenciada desligada: as próximas versões entram na loja sozinhas ao serem aprovadas. Avaliações dos testadores no teste: 7, todas com 5 estrelas. |
 
 ### Próximos passos (em ordem)
 1. ~~Religar a "Proteção automática"~~: **feito em 17/11/2026** ("Proteção boa", 1 de 1 serviço ativo). Ela só vale para versões **enviadas depois** de ligada: ao preparar a produção, confira se a versão precisa ser reenviada para ficar protegida. A "API Play Integrity" (0 de 7) exige integração no código e é opcional, não está planejada.
@@ -166,7 +166,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - A web ainda baixa as categorias inteiras a cada consulta (cerca de 16 linhas, é barato).
 - Restam 5 alertas de dependências do build, que exigem uma versão maior do Expo.
 
-**Versão 1.4.0 (código pronto em 05/12/2026; falta o teste com o APK, o build de produção e o site):** 8 melhorias pedidas pelo Evandro, mais a **cor azul #1877F2** em tudo. As partes do servidor (apelido e contatos) já estão publicadas.
+**Versão 1.4.0 (enviada para revisão do Google em 05/12/2026, lançamento completo para 100%; site já publicado):** 8 melhorias pedidas pelo Evandro, mais a **cor azul #1877F2** em tudo. As partes do servidor (apelido e contatos) já estão publicadas.
 1. Sugerir e-mails já usados ao compartilhar.
 2. "Olhinho" para mostrar ou esconder a senha em todos os campos de senha.
 3. Barra de progresso ao desbloquear.
@@ -294,7 +294,7 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
 | 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **publicada na Play Store** (Brasil, 100%), às 17h53. Aviso de conta nova (push para o Evandro) publicado no servidor. |
-| 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Código da 1.4.0 pronto: 8 melhorias e a cor azul. |
+| 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 enviada para revisão na produção (lançamento completo). |
 
 ---
 
