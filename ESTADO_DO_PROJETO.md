@@ -282,6 +282,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 
 **Andamento:**
 - ✅ **Etapa 1 (contas do Google), 05/12/2026:** no projeto do Firebase do Avia (Google Cloud), a "Google Play Android Developer API" foi ativada e foi criada a conta de serviço `avia-assinaturas`, sem papéis no Cloud. A chave JSON foi baixada e guardada **fora** da pasta do projeto; ela vai para o Worker com `wrangler secret put` quando o código existir, e nunca para o Git. No Play Console (Usuários e permissões), a conta de serviço recebeu acesso **só ao Avia**, com: ver informações do app (somente leitura), ver dados financeiros e gerenciar pedidos e assinaturas. O Google pode levar até 36 h para a permissão valer.
+- ✅ **Teste de licença, 05/12/2026:** no Play Console (Gerenciar conta → Configurações de apps do Google Play → Teste de licença), criada a lista "Licença - Evandro", só com a conta do celular do Evandro, e a resposta RESPOND_NORMALLY. Compras feitas por essa conta são de teste, sem cobrança. **Nunca marcar a lista "Testadores AVIA"** como testadores de licença: eles ganhariam o Premium de graça.
 - As **notificações em tempo real** do Play usam o Pub/Sub, que exige cobrança ativa no Google Cloud. Alternativa sem cobrança: o servidor confere a assinatura de novo com o Google ao vencer a validade. Decidir na Etapa 2.
 
 **Status:** planejado em 05/12/2026. **Nada começado** (vem depois da 1.4.0).
