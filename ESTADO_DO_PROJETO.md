@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 05/12/2026 (versão 1.4.0 aprovada e publicada na Play Store; decisões do Freemium tomadas).
+> **Última atualização:** 05/12/2026 (1.4.0 publicada; decisões do Freemium tomadas; etapa 1 do Freemium, as contas do Google, feita).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -279,6 +279,10 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 8. **Endereço do app web:** `app.edsavia.com.br`. O `edsavia.com.br` vira a página de apresentação; `/privacidade`, `/termos` e `/excluir-conta` continuam funcionando.
 
 Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMIUM.pdf`.
+
+**Andamento:**
+- ✅ **Etapa 1 (contas do Google), 05/12/2026:** no projeto do Firebase do Avia (Google Cloud), a "Google Play Android Developer API" foi ativada e foi criada a conta de serviço `avia-assinaturas`, sem papéis no Cloud. A chave JSON foi baixada e guardada **fora** da pasta do projeto; ela vai para o Worker com `wrangler secret put` quando o código existir, e nunca para o Git. No Play Console (Usuários e permissões), a conta de serviço recebeu acesso **só ao Avia**, com: ver informações do app (somente leitura), ver dados financeiros e gerenciar pedidos e assinaturas. O Google pode levar até 36 h para a permissão valer.
+- As **notificações em tempo real** do Play usam o Pub/Sub, que exige cobrança ativa no Google Cloud. Alternativa sem cobrança: o servidor confere a assinatura de novo com o Google ao vencer a validade. Decidir na Etapa 2.
 
 **Status:** planejado em 05/12/2026. **Nada começado** (vem depois da 1.4.0).
 
