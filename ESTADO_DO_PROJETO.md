@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 29/11/2026 (**Avia publicado na Play Store**).
+> **Última atualização:** 05/12/2026 (plano da versão 1.4.0 e do Freemium).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -163,6 +163,20 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 - A web ainda baixa as categorias inteiras a cada consulta (cerca de 16 linhas, é barato).
 - Restam 5 alertas de dependências do build, que exigem uma versão maior do Expo.
 
+**Versão 1.4.0 (planejada em 05/12/2026, nada começado):** 8 melhorias pedidas pelo Evandro.
+1. Sugerir e-mails já usados ao compartilhar.
+2. "Olhinho" para mostrar ou esconder a senha em todos os campos de senha.
+3. Barra de progresso ao desbloquear.
+4. Menu: Hoje → Calendário → Avia que alivia → resto.
+5. Mensagem de incentivo, com efeito visual, quando todas as tarefas do dia forem concluídas.
+6. Escolher como o app chama a pessoa (atende o pedido dos testadores abaixo).
+7. Placeholder: "Crie um lembrete, digitando ou falando. Ex: Reunião amanhã, às 15 horas."
+8. Microfone: segurar para falar, como no WhatsApp (o toque continua funcionando).
+
+Incluir também as correções de versão do Expo (6 pacotes, só patch). O R8 **fica fora**, numa versão só dele.
+
+**Regras de publicação depois do lançamento (decisão do Evandro, 05/12/2026):** não haverá mais teste fechado; a versão nova substitui a publicada. Por isso: testar antes com um APK `preview` no celular do Evandro, publicar com **lançamento gradual** (ex.: 20%, depois 100%) e manter o servidor compatível com o app 1.3.0 já instalado.
+
 **Pedidos dos testadores (próxima versão):**
 - **Escolher como o app chama o usuário** (nome de exibição/apelido na saudação, editável). Sugestão recebida em 15/11/2026 no teste fechado e citada ao Google no pedido de produção como "anotada para a próxima versão".
 
@@ -220,6 +234,20 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 
 **Ideia do Evandro (28/11/2026):** o app passa a ser **gratuito para baixar**, com uma assinatura **Premium de R$ 4,80 por mês** que libera tudo.
 
+**Atualização (05/12/2026), que substitui o que for diferente abaixo:**
+- **Preço:** **R$ 1,99 por mês**.
+- **Anúncios** para quem não assina. Isso muda a promessa atual de "sem anúncios e sem rastreamento", e exige atualizar a política, a Segurança dos dados, a ficha da loja e o consentimento LGPD.
+- **Sem a assinatura, não tem:**
+  - escolher o nome;
+  - compartilhar um evento;
+  - receber um lembrete de outra pessoa;
+  - o "Avia que alivia!";
+  - o site.
+  - E vê anúncios.
+- **Site só para assinantes:** edsavia.com.br vira uma página de apresentação bonita e explicativa, e o app web passa para outro endereço, com login só para Premium.
+- **Premium vitalício** para quem comprou o app ou instalou como testador. Essas pessoas precisam **saber** que são Premium, por um aviso ao abrir o app e um selo na conta.
+- **Sequência:** primeiro a versão 1.4.0, depois o Freemium.
+
 **Regra que não tem volta:** o Google permite mudar um app **pago → gratuito**, mas **nunca gratuito → pago**. Ordem obrigatória:
 1. Lançar na produção **como está** (pago, R$ 4,90). Feito: enviado para revisão em 29/11/2026.
 2. Construir a assinatura e testá-la no teste fechado, com compras de teste.
@@ -240,7 +268,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 2. **Quem já comprou o app** (R$ 1,49 no teste, R$ 4,90 na loja): sugestão de **Premium vitalício**, marcando no servidor as contas criadas antes da mudança.
 3. Teste grátis (ex.: 7 dias)? Plano anual com desconto (ex.: R$ 39,90)?
 
-**Status:** só a ideia. **Nada começado.**
+**Status:** planejado em 05/12/2026. **Nada começado** (vem depois da 1.4.0).
 
 ---
 
