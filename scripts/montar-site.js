@@ -22,4 +22,4 @@ for (const pagina of PAGINAS_LEGAIS) {
 }
 
 const telas = fs.readdirSync(path.join(destino, 'telas')).filter((f) => f.endsWith('.jpg'));
-console.log(`Site montado em dist-site/ (${telas.length} de 12 prints na pasta telas).`);
+console.log(`Site montado em dist-site/ (${telas.length} de 15 prints na pasta telas).`);
