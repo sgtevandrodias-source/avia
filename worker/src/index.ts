@@ -5,6 +5,17 @@ import { arquivarItensAntigos } from './arquivamento';
 import { apagarPensamentosDaConta, tratarPensamentos } from './pensamentos';
 import { apagarTransferenciasDaConta, itensQueSairamDaConta, tratarTransferencias } from './transferencias';
 import { cursorDaSincronizacao } from './sincronizacao';
+import {
+  apagarAssinaturasDaConta,
+  ehPremium,
+  exigePremium,
+  freemiumAtivo,
+  reconferirSeNecessario,
+  respostaPremiumNecessario,
+  statusPremium,
+  tratarAssinatura,
+  tratarInstalacao,
+} from './premium';
 
 // Binding de limite de tentativas da Cloudflare ([[ratelimits]] em
 // wrangler.toml). Tipado à mão e opcional de propósito: se o binding não
@@ -25,6 +36,11 @@ export interface Env {
   // Conta do dono do app que recebe o aviso "nova conta" (ver avisarNovaConta).
   // É um segredo do Worker (wrangler secret put), fora do Git. Sem ele, nada é enviado.
   AVISO_NOVA_CONTA_USUARIO_ID?: string;
+  // Freemium (ver src/premium.ts). FREEMIUM_DESDE vazio = ainda não houve a
+  // virada: todo mundo é Premium e nenhum bloqueio vale.
+  FREEMIUM_DESDE?: string;
+  // Chave da conta de serviço do Google Play (segredo, wrangler secret put).
+  GOOGLE_PLAY_CONTA_SERVICO?: string;
 }
 
 interface ItemApi {
@@ -1249,6 +1265,7 @@ async function excluirContaCompleta(env: Env, usuarioId: string): Promise<void> 
     env.DB.prepare('DELETE FROM push_tokens WHERE usuario_id = ?').bind(usuarioId),
     env.DB.prepare('DELETE FROM arquivos WHERE usuario_id = ?').bind(usuarioId),
     env.DB.prepare('DELETE FROM compartilhamentos WHERE criador_id = ? OR destinatario_id = ?').bind(usuarioId, usuarioId),
+    apagarAssinaturasDaConta(env.DB, usuarioId),
     env.DB.prepare('DELETE FROM usuarios WHERE id = ?').bind(usuarioId),
   ]);
 }
@@ -1270,10 +1287,21 @@ async function tratarUsuario(request: Request, env: Env, usuarioId: string, rota
 
   // GET /usuario — perfil atual da conta logada. O app usa pra trazer o
   // apelido trocado em outro aparelho (ou na web).
+  // Também devolve a situação Premium (ver src/premium.ts); antes, se for
+  // a hora, reconfere a assinatura com o Google (opção A, sem Pub/Sub).
   if (!rota && request.method === 'GET') {
     const conta = await env.DB.prepare('SELECT * FROM usuarios WHERE id = ?').bind(usuarioId).first<UsuarioRow>();
     if (!conta) return json({ erro: 'Não autorizado' }, 401);
-    return json({ usuario: usuarioParaApi(conta) });
+    await reconferirSeNecessario(env, usuarioId);
+    return json({ usuario: usuarioParaApi(conta), premium: await statusPremium(env, usuarioId) });
+  }
+
+  // PUT /usuario/instalacao — o app (1.5.0+) informa a data de instalação,
+  // para o Premium vitalício de quem instalou antes da virada. Só do app
+  // Android: o navegador (que sempre manda Origin) não pode.
+  if (rota === 'instalacao' && request.method === 'PUT') {
+    if (request.headers.get('Origin')) return json({ erro: 'Não autorizado' }, 403);
+    return tratarInstalacao(request, env, usuarioId, json);
   }
 
   // GET /usuario/contatos — e-mails das pessoas com quem ESTA conta já
@@ -1447,6 +1475,20 @@ export default {
       const usuarioId = await autenticar(request, env);
       if (!usuarioId) {
         return json({ erro: 'Não autorizado' }, 401);
+      }
+
+      // Bloqueios do Freemium (src/premium.ts). Antes da virada não roda nada
+      // disto: nenhuma leitura a mais no banco e nada muda para ninguém.
+      if (freemiumAtivo(env)) {
+        const motivoBloqueio = await exigePremium(request, partes);
+        if (motivoBloqueio && !(await ehPremium(env, usuarioId))) {
+          return respostaPremiumNecessario(json, motivoBloqueio);
+        }
+      }
+
+      // POST /assinatura — compra feita no Google Play (app 1.5.0+).
+      if (partes[0] === 'assinatura' && !partes[1]) {
+        return await tratarAssinatura(request, env, usuarioId, json);
       }
 
       if (partes[0] === 'categorias') {

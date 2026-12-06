@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 05/12/2026 (1.4.0 publicada; decisões do Freemium tomadas; etapa 1 do Freemium, as contas do Google, feita; site de apresentação no ar e app web em app.edsavia.com.br).
+> **Última atualização:** 06/12/2026 (Freemium: opção A escolhida; etapa 2, o servidor, publicada com a migração 0025; e-mail de contato do Play trocado; capturas novas na loja).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -24,8 +24,8 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Área | Situação |
 |---|---|
 | Código | `master` = `origin/master`. Versão **1.4.0** no código (as 8 melhorias, a cor azul e as correções do Expo). Testada com o APK `preview` (build `75df9fd0`) no celular do Evandro em 05/12/2026: aprovada. |
-| Servidor (Worker `avia-api`) | Publicado em 05/12/2026 (versão `3ccadf95`): correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
-| Banco (D1 `avia-db`) | Migrações até a **0024** aplicadas e registradas (05/12/2026). Nenhuma pendente. |
+| Servidor (Worker `avia-api`) | Publicado em 06/12/2026 (versão `10973e47`): **Freemium etapa 2** (Premium, assinaturas e bloqueios, todos desligados até a virada). Antes: 05/12 (`3ccadf95`), correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
+| Banco (D1 `avia-db`) | Migrações até a **0025** aplicadas e registradas (0025 em 06/12/2026: colunas `app_instalado_em` e `premium_vitalicio` em `usuarios` e a tabela `assinaturas`). Nenhuma pendente. |
 | Site (Cloudflare Pages, projeto `avia`) | Publicado em 05/12/2026 com o código da 1.4.0 (cor azul, melhorias). |
 | Site de apresentação (landing) | **No ar em edsavia.com.br desde 05/12/2026** (projeto Pages **`avia-site`**, separado do app). Pasta `site/`, HTML/CSS/JS puro, sem rastreamento, 12 prints em `site/telas/`. Monta com `node scripts/montar-site.js` (copia as páginas legais oficiais de `public/`), vê com `npm run site:ver` e publica com `npm run deploy:site` (roda de dentro de `dist-site/`, para **não** levar a pasta `functions/` do app). Os cabeçalhos de segurança ficam em `site/_headers`. Tem um `sw.js` que apaga a cópia antiga do app guardada nos navegadores. Links "Entrar" levam a app.edsavia.com.br. |
 | Build Android | AAB de produção **1.4.0 (versionCode 5)**, build EAS `7451c2a0`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). A anterior era a 1.3.0 (4), build `4514342f`. |
@@ -178,7 +178,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 7. Placeholder: "Crie um lembrete, digitando ou falando. Ex: Reunião amanhã, às 15 horas."
 8. Microfone: segurar para falar, como no WhatsApp (o toque continua funcionando).
 
-Também entraram as correções de versão do Expo (6 pacotes, só patch; o `expo-doctor` passa 21 de 21). O R8 **fica fora**, numa versão só dele. **Depois da 1.4.0 na loja:** trocar o ícone, o banner e as capturas no Play Console (Presença na loja), usando os arquivos azuis de `marketing/play-store/`. O ideal é tirar capturas novas.
+Também entraram as correções de versão do Expo (6 pacotes, só patch; o `expo-doctor` passa 21 de 21). O R8 **fica fora**, numa versão só dele. **Depois da 1.4.0 na loja:** trocar o ícone, o banner e as capturas no Play Console (Presença na loja), usando os arquivos azuis de `marketing/play-store/`. ✅ Capturas novas colocadas pelo Evandro em 06/12/2026; o resto ele ajusta depois.
 
 **Regras de publicação depois do lançamento (decisão do Evandro, 05/12/2026):** não haverá mais teste fechado; a versão nova substitui a publicada. Por isso: testar antes com um APK `preview` no celular do Evandro, publicar com **lançamento gradual** (ex.: 20%, depois 100%) e manter o servidor compatível com o app 1.3.0 já instalado.
 
@@ -287,10 +287,19 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 - ✅ **Teste de licença, 05/12/2026:** no Play Console (Gerenciar conta → Configurações de apps do Google Play → Teste de licença), criada a lista "Licença - Evandro", só com a conta do celular do Evandro, e a resposta RESPOND_NORMALLY. Compras feitas por essa conta são de teste, sem cobrança. **Nunca marcar a lista "Testadores AVIA"** como testadores de licença: eles ganhariam o Premium de graça.
 - ✅ **Taxa de serviço de 15%, 05/12/2026:** até esse dia a conta **não estava inscrita** e pagava 30% nas vendas. Foi criado o grupo de contas "EDS IDEAS FACTORY" (só esta conta; resposta "Não" às contas associadas) e feita a inscrição. Vale a partir de 05/12/2026 (não é retroativo), para o primeiro US$ 1 milhão por ano. O status fica em Gerenciar conta → Contas de desenvolvedor associadas.
 - ✅ **Perfil para pagamentos** conferido em 05/12/2026: conta bancária cadastrada e sem avisos.
-- **Pendente (Evandro):** o e-mail de contato da conta de desenvolvedor (Gerenciar conta → Detalhes da conta) não é o do Evandro. Trocar, para receber os avisos do Google.
-- As **notificações em tempo real** do Play usam o Pub/Sub, que exige cobrança ativa no Google Cloud. Alternativa sem cobrança: o servidor confere a assinatura de novo com o Google ao vencer a validade. Decidir na Etapa 2.
+- ✅ **E-mail de contato da conta de desenvolvedor** trocado pelo Evandro em 06/12/2026.
+- **Decisão do Evandro (06/12/2026): opção A.** Sem Pub/Sub (que exigiria cobrança ativa no Google Cloud). O servidor confere a assinatura com o Google quando ela vence e quando a pessoa abre o app; um cancelamento pode levar algumas horas para aparecer. Dá para passar para as notificações em tempo real depois, se fizer falta.
+- **Ordem obrigatória do Google:** os planos de assinatura só podem ser criados no Play Console **depois** de enviar uma versão do app com a função de pagamento (Billing). Por isso: etapa 2 (servidor) → etapa 3 (app 1.5.0) → etapa 4 (enviar a 1.5.0 ao **teste interno**, só a conta do Evandro, criar os planos e fazer compras de teste) → documentos → dia da virada.
 
-**Status:** planejado em 05/12/2026. **Nada começado** (vem depois da 1.4.0).
+- ✅ **Etapa 2 (servidor), 06/12/2026:** publicada (`worker/src/premium.ts`, migração 0025). Testada no banco local com contas descartáveis (34 de 34 conferências).
+  - **Regra:** Premium = antes da virada (todo mundo) **ou** vitalício (conta criada antes da virada, app instalado antes da virada ou `premium_vitalicio = 1`) **ou** assinatura ativa conferida com o Google.
+  - **Virada:** a variável `FREEMIUM_DESDE` em `worker/wrangler.toml` (vazia = não houve virada). No dia, preencher com a data e hora em ISO/UTC e publicar o servidor. **Nenhum dado de conta precisa ser alterado:** o vitalício é calculado pela data de criação da conta.
+  - **Rotas novas:** `POST /assinatura` (confere com o Google, confirma a compra (acknowledge) e liga a compra a uma só conta); `PUT /usuario/instalacao` (data de instalação, só do app, uma vez, até 90 dias depois da virada); `GET /usuario` passa a devolver `premium` e reconfere a assinatura (vencida: no máximo 1 vez por hora; ativa: 1 vez por dia).
+  - **Bloqueios (só depois da virada, resposta 402):** apelido, compartilhar e aceitar, criar/alterar no "Avia que alivia!", transferir e aceitar transferência, e a versão web inteira (o navegador manda o cabeçalho Origin), exceto ver o perfil e excluir a conta. Ler, recusar e cancelar continuam livres.
+  - **Risco aceito:** alguém com conhecimento técnico pode informar uma data de instalação falsa e ganhar o vitalício.
+  - **Pendente (Evandro):** colocar a chave da conta de serviço no Worker (`wrangler secret put GOOGLE_PLAY_CONTA_SERVICO`). Depois, testar se o servidor consegue falar com o Google.
+
+**Status:** etapas 1 e 2 feitas; próxima: **etapa 3 (app 1.5.0)**.
 
 ---
 
