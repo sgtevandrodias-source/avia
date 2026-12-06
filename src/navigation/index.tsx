@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Pressable, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createDrawerNavigator, DrawerContentScrollView } from '@react-navigation/drawer';
 import type { DrawerContentComponentProps } from '@react-navigation/drawer';
@@ -58,6 +58,9 @@ function configTopBar(
     Config: { titulo: 'Configurações' },
   };
 }
+
+// Site de apresentação (pasta site/, projeto Pages "avia-site").
+const URL_SITE_APRESENTACAO = 'https://edsavia.com.br';
 
 const Drawer = createDrawerNavigator();
 const Stack = createNativeStackNavigator();
@@ -141,6 +144,18 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
           </Pressable>
         );
       })}
+      {Platform.OS === 'web' && (
+        // Só na versão web (app.edsavia.com.br): volta para o site de
+        // apresentação em edsavia.com.br. No app Android não aparece.
+        <Pressable
+          style={styles.itemMenu}
+          onPress={() => Linking.openURL(URL_SITE_APRESENTACAO)}
+          accessibilityRole="link"
+        >
+          <Text style={styles.itemIcone}>ℹ️</Text>
+          <Text style={styles.itemLabel}>Conheça o Avia</Text>
+        </Pressable>
+      )}
     </DrawerContentScrollView>
   );
 }

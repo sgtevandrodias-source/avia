@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avia: Agenda e Lembretes | Anotou, lembrou, fez.</title>
+  <meta name="description" content="Fale ou digite: o Avia entende a data, a hora e a categoria, organiza e te lembra na hora certa. Seus lembretes na palma da mão, sem complicação." />
+  <meta name="theme-color" content="#1877F2" />
+  <link rel="canonical" href="https://edsavia.com.br/" />
+
+  <!-- Prévia ao compartilhar (WhatsApp, Facebook etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Avia" />
+  <meta property="og:title" content="Avia: Anotou, lembrou, fez." />
+  <meta property="og:description" content="Seus lembretes na palma da mão, sem complicação. Fale ou digite e o Avia organiza para você." />
+  <meta property="og:url" content="https://edsavia.com.br/" />
+  <meta property="og:image" content="https://edsavia.com.br/imagens/compartilhar.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:alt" content="Ícone do Avia e o nome do app em azul" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="imagens/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" />
+  <link rel="stylesheet" href="estilo.css" />
+  <script src="script.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Avia",
+    "operatingSystem": "Android",
+    "applicationCategory": "ProductivityApplication",
+    "inLanguage": "pt-BR",
+    "url": "https://edsavia.com.br/",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.avia.app"
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-linha">
+      <a class="marca" href="#inicio" aria-label="Avia, início da página">
+        <img src="imagens/icon-192.png" alt="" width="36" height="36" />
+        <span>Avia</span>
+      </a>
+      <nav aria-label="Seções da página">
+        <ul class="menu">
+          <li><a href="#fale">Como funciona</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#telas">Telas</a></li>
+          <li><a href="#historia">Nossa história</a></li>
+        </ul>
+      </nav>
+      <div class="topo-acoes">
+        <a class="link-entrar" href="https://app.edsavia.com.br">Entrar</a>
+        <a class="botao botao-pequeno" href="#baixar">Baixar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 1. Topo -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grade">
+        <div class="hero-texto">
+          <p class="hero-nome"><img src="imagens/icon-192.png" alt="" width="56" height="56" /> Avia</p>
+          <h1>Anotou, lembrou, fez.</h1>
+          <p class="hero-sub">Seus lembretes na palma da mão, sem complicação.</p>
+          <div class="botoes">
+            <a class="botao botao-play" href="https://play.google.com/store/apps/details?id=com.avia.app" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 2.8v18.4c0 .6.7 1 1.2.7l15.9-9.2a.8.8 0 0 0 0-1.4L5.2 2.1C4.7 1.8 4 2.2 4 2.8z"/></svg>
+              <span><small>Disponível no</small>Google Play</span>
+            </a>
+          </div>
+          <p class="hero-nota">Para Android. Sem anúncios e sem rastreamento.</p>
+        </div>
+        <div class="hero-celular revelar">
+          <figure class="celular">
+            <div class="celular-tela" data-nome="hoje-lista.jpg">
+              <img class="tela" src="telas/hoje-lista.jpg" width="738" height="1600" fetchpriority="high"
+                   alt="Tela Hoje do Avia: a saudação no topo, a barra de progresso com 4 de 5 feitos hoje e a lista de lembretes do dia, com os concluídos riscados." />
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O problema -->
+    <section class="secao" id="problema">
+      <div class="container estreito centro">
+        <h2 class="revelar">Anotação espalhada é anotação esquecida.</h2>
+        <p class="lead revelar">Um pedaço de papel aqui, um post-it ali, a agenda na gaveta e mais um app no celular. Quando chega a hora, ninguém lembra onde anotou.</p>
+        <ul class="bagunca revelar" aria-label="Onde as anotações costumam ficar espalhadas">
+          <li><span aria-hidden="true">📝</span> Papel</li>
+          <li><span aria-hidden="true">🗒️</span> Post-it</li>
+          <li><span aria-hidden="true">📒</span> Agenda</li>
+          <li><span aria-hidden="true">📱</span> Vários apps</li>
+        </ul>
+        <p class="solucao revelar">Com o Avia, fica <strong>tudo num lugar só</strong>: rápido de anotar e mais rápido ainda de consultar.</p>
+      </div>
+    </section>
+
+    <!-- 3. Fale e pronto -->
+    <section class="secao secao-azul" id="fale">
+      <div class="container bloco">
+        <div class="bloco-texto revelar">
+          <p class="selo">🎙️ Fale e pronto</p>
+          <h2>É só falar ou digitar. O Avia entende.</h2>
+          <p>Diga do seu jeito: <strong>"Reunião amanhã às 15 horas"</strong>. O Avia entende sozinho a data, a hora e a categoria e mostra um cartão para você <strong>Confirmar</strong>, <strong>Corrigir</strong> ou <strong>Cancelar</strong>.</p>
+          <p>Sem formulário e sem perder tempo. Para falar, é só tocar no microfone ou segurar, como num áudio de mensagem.</p>
+        </div>
+        <div class="bloco-imagem revelar">
+          <!-- Demonstração feita em HTML, igual ao cartão do app (src/components/CapturaRapida.tsx) -->
+          <figure class="celular" aria-label="Demonstração: a frase Reunião amanhã às 15 horas vira um lembrete">
+            <div class="celular-tela demo">
+              <div class="demo-topo">Avia, Ana!</div>
+              <div class="demo-campo">
+                <span class="demo-digitando" aria-hidden="true"></span>
+                <span class="demo-mic" aria-hidden="true">🎙️</span>
+              </div>
+              <div class="demo-cartao">
+                <p class="demo-titulo">Reunião</p>
+                <div class="demo-chips">
+                  <span class="chip">📅 <span class="demo-data">amanhã</span></span>
+                  <span class="chip">🕒 às 15:00</span>
+                  <span class="chip chip-cat">💼 Trabalho</span>
+                </div>
+                <div class="demo-acoes">
+                  <span class="demo-b2">Cancelar</span>
+                  <span class="demo-b2">Corrigir</span>
+                  <span class="demo-b1">Confirmar</span>
+                </div>
+              </div>
+              <p class="sr-only">Você fala "Reunião amanhã às 15 horas" e o Avia mostra o cartão: Reunião, amanhã, às 15:00, categoria Trabalho, com os botões Cancelar, Corrigir e Confirmar.</p>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Recursos -->
+    <section class="secao" id="recursos">
+      <div class="container">
+        <h2 class="centro revelar">Feito para o seu dia a dia</h2>
+        <p class="lead centro estreito revelar">Simples de usar, com tudo o que importa à vista.</p>
+
+        <article class="bloco recurso">
+          <div class="bloco-texto revelar">
+            <p class="selo">🔥 Hoje</p>
+            <h3>Seu dia, com o progresso à vista</h3>
+            <p>A tela Hoje mostra o que precisa ser feito e uma barra com <strong>"X de Y feitos hoje"</strong>. O que ficou para trás aparece destacado em <span class="vermelho">vermelho</span>, para nada passar despercebido.</p>
+          </div>
+          <div class="bloco-imagem revelar">
+            <figure class="celular">
+              <div class="celular-tela" data-nome="hoje-vazio.jpg">
+                <img class="tela" src="telas/hoje-vazio.jpg" loading="lazy" width="738" height="1600"
+                     alt="Tela Hoje sem nenhum lembrete, com a mensagem: Nada por aqui. Aproveite." />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="bloco recurso invertido">
+          <div class="bloco-texto revelar">
+            <p class="selo selo-verde">🎉 Dia concluído</p>
+            <h3>Terminou tudo? Hora de comemorar!</h3>
+            <p>Quando você conclui a última tarefa do dia, o Avia comemora com você: confete, a mensagem <strong>"Dia concluído!"</strong> e uma sugestão para aproveitar o tempo, como uma caminhada, um alongamento ou preparar algo gostoso.</p>
+            <p class="destaque-verde">Valeu! 💪</p>
+          </div>
+          <div class="bloco-imagem revelar">
+            <figure class="celular">
+              <div class="celular-tela" data-nome="dia-concluido.jpg">
+                <img class="tela" src="telas/dia-concluido.jpg" loading="lazy" width="738" height="1600"
+                     alt="Comemoração do Avia com confete colorido, o título Dia concluído, uma mensagem de incentivo e uma sugestão para aproveitar o dia." />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="bloco recurso">
+          <div class="bloco-texto revelar">
+            <p class="selo">📅 Calendário</p>
+            <h3>O mês inteiro na palma da mão</h3>
+            <p>Os dias com compromissos ganham um pontinho. Toque num dia para ver tudo o que está marcado. Segure um item para marcar como <strong>prioridade ⭐</strong> ou movê-lo para outro dia.</p>
+          </div>
+          <div class="bloco-imagem revelar duas">
+            <figure class="celular">
+              <div class="celular-tela" data-nome="calendario.jpg">
+                <img class="tela" src="telas/calendario.jpg" loading="lazy" width="738" height="1600"
+                     alt="Calendário mensal do Avia com pontinhos nos dias que têm compromissos e, abaixo, a lista do dia escolhido." />
+              </div>
+            </figure>
+            <figure class="celular celular-atras">
+              <div class="celular-tela" data-nome="mover-item.jpg">
+                <img class="tela" src="telas/mover-item.jpg" loading="lazy" width="738" height="1600"
+                     alt="Opções que aparecem ao segurar um item: marcar como prioridade ou mover para outro dia." />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="bloco recurso invertido">
+          <div class="bloco-texto revelar">
+            <p class="selo selo-verde">🌿 Avia que alivia!</p>
+            <h3>Um espaço só seu</h3>
+            <p>Um diário privado para escrever ou falar o que você está sentindo. Só você vê, a não ser que decida compartilhar.</p>
+            <p><a class="link-seta" href="#alivia">Saiba mais</a></p>
+          </div>
+          <div class="bloco-imagem revelar">
+            <figure class="celular">
+              <div class="celular-tela" data-nome="avia-que-alivia.jpg">
+                <img class="tela" src="telas/avia-que-alivia.jpg" loading="lazy" width="738" height="1600"
+                     alt="Tela Avia que alivia, com os registros privados de pensamentos e sentimentos." />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <div class="e-mais">
+          <h3 class="centro revelar">E mais</h3>
+          <ul class="cartoes">
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">👋</span><h4>Te chama pelo nome</h4><p>A tela inicial te cumprimenta do jeito que você escolher: "Avia, Ana!"</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">📝</span><h4>Detalhes quando precisar</h4><p>Tipo de horário (sem horário, compromisso, prazo ou o dia todo), repetição diária, semanal, mensal ou anual, aviso antecipado de "no horário" até "1 semana antes", notas e prioridade ⭐.</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">🏷️</span><h4>Categorias com cores</h4><p>Pessoal 🏠, Trabalho 💼, Aniversário 🎂 e Diversos.</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">🔍</span><h4>Busca rápida</h4><p>Encontre qualquer lembrete em segundos.</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">👥</span><h4>Compartilhados</h4><p>Lembretes e registros compartilhados com outras pessoas.</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">🔐</span><h4>Sua conta, do seu jeito</h4><p>Entre com o Google e, se quiser, crie uma senha para acessar também pela web. Você pode excluir a conta e todos os dados quando quiser.</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">🚫</span><h4>Sem anúncios e sem rastreamento</h4><p>Nada de propaganda atrapalhando o seu dia.</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">📶</span><h4>Funciona sem internet</h4><p>Crie e consulte seus lembretes mesmo offline. Quando a conexão volta, o Avia sincroniza sozinho.</p></li>
+            <li class="cartao revelar"><span class="emoji" aria-hidden="true">🛡️</span><h4>Criptografia opcional</h4><p>Ative e seus textos são cifrados no próprio celular, com uma frase secreta só sua.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Galeria -->
+    <section class="secao secao-cinza" id="telas">
+      <div class="container">
+        <h2 class="centro revelar">Conheça as telas</h2>
+        <p class="lead centro revelar">Deslize para o lado para ver mais.</p>
+      </div>
+      <div class="galeria-moldura">
+        <button class="galeria-seta anterior" type="button" aria-label="Ver telas anteriores">‹</button>
+        <ul class="galeria" tabindex="0" aria-label="Galeria de telas do Avia">
+          <li><figure class="celular"><div class="celular-tela" data-nome="hoje-vazio.jpg"><img class="tela" src="telas/hoje-vazio.jpg" loading="lazy" width="738" height="1600" alt="Tela Hoje vazia, com a mensagem: Nada por aqui. Aproveite." /></div></figure><figcaption>Hoje, sem pendências</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="hoje-lista.jpg"><img class="tela" src="telas/hoje-lista.jpg" loading="lazy" width="738" height="1600" alt="Lista do dia com a barra de progresso, 4 de 5 feitos hoje." /></div></figure><figcaption>Lista do dia</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="confirmar.jpg"><img class="tela" src="telas/confirmar.jpg" loading="lazy" width="738" height="1600" alt="Cartão de confirmação de um novo lembrete: Renata, aniversário, 06/12/2026 às 19:00, com os botões Cancelar, Corrigir e Confirmar." /></div></figure><figcaption>Confirmar com um toque</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="dia-concluido.jpg"><img class="tela" src="telas/dia-concluido.jpg" loading="lazy" width="738" height="1600" alt="Comemoração com confete e a mensagem Dia concluído." /></div></figure><figcaption>Dia concluído</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="menu.jpg"><img class="tela" src="telas/menu.jpg" loading="lazy" width="738" height="1600" alt="Menu lateral com Hoje, Calendário, Avia que alivia, Atrasados, Feitos, Categorias e Compartilhados." /></div></figure><figcaption>Menu</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="calendario.jpg"><img class="tela" src="telas/calendario.jpg" loading="lazy" width="738" height="1600" alt="Calendário do mês com os compromissos do dia escolhido." /></div></figure><figcaption>Calendário</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="mover-item.jpg"><img class="tela" src="telas/mover-item.jpg" loading="lazy" width="738" height="1600" alt="Opções para marcar um item como prioridade ou movê-lo para outro dia." /></div></figure><figcaption>Prioridade e mover</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="detalhe.jpg"><img class="tela" src="telas/detalhe.jpg" loading="lazy" width="738" height="1600" alt="Tela de detalhes do lembrete com tipo de horário, categoria e repetição." /></div></figure><figcaption>Detalhes</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="lembrar.jpg"><img class="tela" src="telas/lembrar.jpg" loading="lazy" width="738" height="1600" alt="Opções de aviso antecipado, de no horário até 1 semana antes." /></div></figure><figcaption>Quando lembrar</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="avia-que-alivia.jpg"><img class="tela" src="telas/avia-que-alivia.jpg" loading="lazy" width="738" height="1600" alt="Tela Avia que alivia, o diário privado." /></div></figure><figcaption>Avia que alivia!</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="busca.jpg"><img class="tela" src="telas/busca.jpg" loading="lazy" width="738" height="1600" alt="Busca de lembretes por palavra." /></div></figure><figcaption>Busca</figcaption></li>
+          <li><figure class="celular"><div class="celular-tela" data-nome="configuracoes.jpg"><img class="tela" src="telas/configuracoes.jpg" loading="lazy" width="738" height="1600" alt="Configurações, onde se escolhe como o app te chama e se cria uma senha." /></div></figure><figcaption>Configurações</figcaption></li>
+        </ul>
+        <button class="galeria-seta proxima" type="button" aria-label="Ver próximas telas">›</button>
+      </div>
+    </section>
+
+    <!-- 6. Avia que alivia -->
+    <section class="secao secao-verde" id="alivia">
+      <div class="container estreito centro">
+        <p class="emoji-grande revelar" aria-hidden="true">🌿</p>
+        <h2 class="revelar">Avia que alivia!</h2>
+        <p class="lead revelar">Às vezes, o que pesa não é a lista de tarefas. Para esses momentos, o Avia tem um cantinho só seu: escreva ou fale o que está sentindo ou pensando.</p>
+        <ul class="alivia-pontos revelar">
+          <li><strong>Privado:</strong> só você vê.</li>
+          <li><strong>Do seu jeito:</strong> escrevendo ou falando.</li>
+          <li><strong>Você decide:</strong> se quiser, compartilha, por exemplo com seu psicólogo ou psicóloga.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Nossa história (texto do Evandro, na íntegra) -->
+    <section class="secao" id="historia">
+      <div class="container estreito">
+        <article class="historia">
+          <h2 class="revelar">Nasceu da correria. Feito para quem não pode esquecer.</h2>
+          <p class="revelar">Na correria do dia a dia, eu vivia cercado de anotações: pedaços de papel, post-its, Google Agenda, agenda física. Era informação demais e espalhada demais. Quando surgia algo importante, eu precisava anotar na hora, mas acabava perdido no meio de tudo isso.</p>
+          <p class="revelar">Foi aí que decidi criar o meu próprio app de lembretes e tarefas. Eu queria um lugar só para tudo, onde desse para anotar rápido e consultar mais rápido ainda, com o celular na palma da mão. Sem um monte de botões, sem menus complicados. Só algo simples, intuitivo e que funcionasse.</p>
+          <p class="revelar">Assim nasceu o Avia.</p>
+
+          <aside class="por-que revelar" aria-labelledby="por-que-titulo">
+            <h3 id="por-que-titulo">Por que "Avia"?</h3>
+            <p>O nome vem de uma expressão bem nordestina: <em>avia!</em> Quer dizer "anda logo", "faz alguma coisa", "se apressa". Como nordestino, gosto muito de usar essa palavra para lembrar que tem algo esperando para ser feito.</p>
+          </aside>
+
+          <p class="assinatura revelar"><strong>Avia. Anotou, lembrou, fez.</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Download -->
+    <section class="secao secao-azul-forte" id="baixar">
+      <div class="container estreito centro">
+        <img class="baixar-icone revelar" src="imagens/icon-192.png" alt="" width="96" height="96" loading="lazy" />
+        <h2 class="revelar">Avia! Tem coisa esperando para ser feita.</h2>
+        <p class="lead revelar">Baixe o Avia e deixe tudo num lugar só.</p>
+        <div class="botoes centro revelar">
+          <a class="botao botao-play botao-claro" href="https://play.google.com/store/apps/details?id=com.avia.app" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 2.8v18.4c0 .6.7 1 1.2.7l15.9-9.2a.8.8 0 0 0 0-1.4L5.2 2.1C4.7 1.8 4 2.2 4 2.8z"/></svg>
+            <span><small>Disponível no</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Rodapé -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div>
+        <p class="marca rodape-marca"><img src="imagens/icon-192.png" alt="" width="28" height="28" loading="lazy" /> <span>Avia</span></p>
+        <p>© <span id="ano">2026</span> Avia. Desenvolvido por EDS.</p>
+        <p>Contato: <a href="mailto:edsideasfactory@gmail.com">edsideasfactory@gmail.com</a></p>
+      </div>
+      <nav aria-label="Links legais">
+        <ul class="rodape-links">
+          <li><a href="https://app.edsavia.com.br">Entrar na versão web</a></li>
+          <li><a href="/privacidade">Política de Privacidade</a></li>
+          <li><a href="/termos">Termos de Uso</a></li>
+          <li><a href="/excluir-conta">Excluir minha conta e dados</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

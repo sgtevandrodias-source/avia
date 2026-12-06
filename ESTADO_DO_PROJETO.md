@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 05/12/2026 (1.4.0 publicada; decisões do Freemium tomadas; etapa 1 do Freemium, as contas do Google, feita).
+> **Última atualização:** 05/12/2026 (1.4.0 publicada; decisões do Freemium tomadas; etapa 1 do Freemium, as contas do Google, feita; site de apresentação no ar e app web em app.edsavia.com.br).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -13,7 +13,7 @@
 App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("reunião amanhã às 15h") e o app entende a data, o horário e a categoria sozinho. Tem também o **"Avia que alivia!"**, um espaço privado para registrar pensamentos e sentimentos.
 
 - **Dono e desenvolvedor:** Evandro Dias, conta pessoal "EDS IDEAS FACTORY" no Google Play. Evandro **não é programador**: fale com ele em português simples e explique o passo a passo de tudo que for feito fora do VS Code.
-- **Plataformas:** app Android (Google Play) e versão web (PWA) em **edsavia.com.br**.
+- **Plataformas:** app Android (Google Play) e versão web (PWA) em **app.edsavia.com.br** (desde 05/12/2026; o **edsavia.com.br** é o site de apresentação).
 - **Modelo de negócio:** app **pago, R$ 4,90** (era R$ 1,49 no teste fechado; mudou em 29/11/2026), sem anúncios e sem rastreamento.
 - **Usuários reais:** cerca de 40 contas em produção (amigos e família). **Nunca altere dados de produção sem autorização.**
 
@@ -27,6 +27,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Servidor (Worker `avia-api`) | Publicado em 05/12/2026 (versão `3ccadf95`): correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
 | Banco (D1 `avia-db`) | Migrações até a **0024** aplicadas e registradas (05/12/2026). Nenhuma pendente. |
 | Site (Cloudflare Pages, projeto `avia`) | Publicado em 05/12/2026 com o código da 1.4.0 (cor azul, melhorias). |
+| Site de apresentação (landing) | **No ar em edsavia.com.br desde 05/12/2026** (projeto Pages **`avia-site`**, separado do app). Pasta `site/`, HTML/CSS/JS puro, sem rastreamento, 12 prints em `site/telas/`. Monta com `node scripts/montar-site.js` (copia as páginas legais oficiais de `public/`), vê com `npm run site:ver` e publica com `npm run deploy:site` (roda de dentro de `dist-site/`, para **não** levar a pasta `functions/` do app). Os cabeçalhos de segurança ficam em `site/_headers`. Tem um `sw.js` que apaga a cópia antiga do app guardada nos navegadores. Links "Entrar" levam a app.edsavia.com.br. |
 | Build Android | AAB de produção **1.4.0 (versionCode 5)**, build EAS `7451c2a0`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). A anterior era a 1.3.0 (4), build `4514342f`. |
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
@@ -74,7 +75,8 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Servidor | Cloudflare **Worker** `avia-api` | `worker/src/` |
 | Banco do servidor | Cloudflare **D1** `avia-db` (SQLite) | `worker/migrations/` |
 | Arquivo frio | Cloudflare **R2** `avia-arquivo` | `worker/src/arquivamento.ts` |
-| Site | Cloudflare **Pages**, projeto `avia`, domínio edsavia.com.br (o avia-8qu.pages.dev redireciona com 301) | `npm run deploy:web` |
+| App web | Cloudflare **Pages**, projeto `avia`, domínio **app.edsavia.com.br** (o avia-8qu.pages.dev redireciona com 301) | `npm run deploy:web` |
+| Site de apresentação | Cloudflare **Pages**, projeto `avia-site`, domínio **edsavia.com.br** (também `/privacidade`, `/termos`, `/excluir-conta`) | `npm run deploy:site` |
 | Notificações | Expo Push + FCM V1 (projeto Firebase próprio) | `src/notifications/` |
 | Build Android | **EAS Build** (conta Expo `evandro1984`). Perfis: `preview` (APK) e `production` (AAB, versionCode automático e remoto) | `eas.json` |
 | Pacote Android | `com.avia.app` | `app.json` |
@@ -276,7 +278,7 @@ Também entraram as correções de versão do Expo (6 pacotes, só patch; o `exp
 5. **Quando a assinatura acaba:** nada é apagado. Tarefas e pensamentos ficam guardados; só os recursos Premium ficam bloqueados até a pessoa assinar de novo. A Google Agenda para de receber eventos novos.
 6. **Vender pelo site (Pix ou cartão), para quem não tem Android:** projeto futuro. Por enquanto, a assinatura só é vendida pelo app Android.
 7. **Compartilhar com quem é grátis:** quem envia precisa ser Premium. Se quem recebe não for Premium, o compromisso fica esperando e a pessoa vê "Assine o Premium para receber".
-8. **Endereço do app web:** `app.edsavia.com.br`. O `edsavia.com.br` vira a página de apresentação; `/privacidade`, `/termos` e `/excluir-conta` continuam funcionando.
+8. **Endereço do app web:** `app.edsavia.com.br`. O `edsavia.com.br` vira a página de apresentação; `/privacidade`, `/termos` e `/excluir-conta` continuam funcionando. ✅ **Feito em 05/12/2026**, antes do Freemium (só o Evandro usava a web). O menu da versão web ganhou "Conheça o Avia", que abre o site de apresentação.
 
 Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMIUM.pdf`.
 
@@ -309,7 +311,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
 | 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **publicada na Play Store** (Brasil, 100%), às 17h53. Aviso de conta nova (push para o Evandro) publicado no servidor. |
-| 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 **aprovada e publicada** na produção no mesmo dia (100%). Todas as decisões do Freemium tomadas. |
+| 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 **aprovada e publicada** na produção no mesmo dia (100%). Todas as decisões do Freemium tomadas. **Site de apresentação** no ar em edsavia.com.br; o app web mudou para **app.edsavia.com.br**. |
 
 ---
 

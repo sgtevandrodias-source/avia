@@ -48,7 +48,9 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "deploy:web": "expo export --platform web && node scripts/fix-web-assets.js && wrangler pages deploy dist --project-name=avia --branch=main"
+    "deploy:web": "expo export --platform web && node scripts/fix-web-assets.js && wrangler pages deploy dist --project-name=avia --branch=main",
+    "site:ver": "node scripts/montar-site.js && cd dist-site && wrangler pages dev . --port 8790",
+    "deploy:site": "node scripts/montar-site.js && cd dist-site && wrangler pages deploy . --project-name=avia-site --branch=main"
   },
   "private": true
 }

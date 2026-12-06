@@ -1,0 +1,19 @@
+Coloque aqui os prints das telas do Avia, com estes nomes exatos (tudo minúsculo, terminando em .jpg):
+
+  hoje-vazio.jpg       tela inicial vazia ("Nada por aqui. Aproveite")
+  hoje-lista.jpg       lista do dia com o progresso (aparece também no topo do site)
+  dia-concluido.jpg    comemoração com confete
+  menu.jpg             menu lateral
+  calendario.jpg       calendário com compromissos do dia
+  mover-item.jpg       opções de prioridade/mover
+  detalhe.jpg          tela de detalhes (horário, categoria, recorrência)
+  lembrar.jpg          opções de aviso antecipado
+  avia-que-alivia.jpg  diário privado
+  busca.jpg            busca
+  configuracoes.jpg    configurações (nome e senha)
+  confirmar.jpg        cartão de confirmação (Cancelar, Corrigir, Confirmar)
+
+O "criar-por-voz.jpg" não é mais usado: a seção "Fale e pronto" tem uma demonstração animada feita no próprio site.
+
+Enquanto um print não estiver aqui, o site mostra um espaço provisório com o nome do arquivo.
+Dica: prints de até uns 300 KB deixam o site rápido. O Claude pode reduzir o tamanho para você.

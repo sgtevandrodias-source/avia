@@ -1,13 +1,15 @@
 // Cloudflare Pages Function (roda antes de toda requisição do site web).
-// O projeto "avia" no Pages responde em dois endereços: o domínio próprio
-// edsavia.com.br e o padrão avia-8qu.pages.dev. Só o primeiro deve ser
-// usado, então o endereço antigo redireciona pra ele mantendo caminho e
+// O projeto "avia" no Pages (o app web) responde em dois endereços: o
+// domínio próprio app.edsavia.com.br e o padrão avia-8qu.pages.dev. Só o
+// primeiro deve ser usado, então o endereço antigo redireciona pra ele mantendo caminho e
 // query (ex.: /privacidade). Só o host exato: os previews por branch
 // (ex.: master.avia-8qu.pages.dev) continuam acessíveis pra testes.
 // Fica na raiz do projeto (não em dist/) porque o `wrangler pages deploy`
 // procura a pasta functions/ no diretório de onde é chamado.
 const HOST_ANTIGO = 'avia-8qu.pages.dev';
-const HOST_OFICIAL = 'edsavia.com.br';
+// Desde 05/12/2026 o app web fica em app.edsavia.com.br; o edsavia.com.br
+// é o site de apresentação (pasta site/, projeto Pages "avia-site").
+const HOST_OFICIAL = 'app.edsavia.com.br';
 
 // Cabeçalhos de segurança. Ficam aqui (e não num arquivo _headers) porque a
 // Cloudflare não aplica o _headers em sites que têm Pages Functions.
