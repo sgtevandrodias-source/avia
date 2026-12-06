@@ -297,7 +297,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
   - **Rotas novas:** `POST /assinatura` (confere com o Google, confirma a compra (acknowledge) e liga a compra a uma só conta); `PUT /usuario/instalacao` (data de instalação, só do app, uma vez, até 90 dias depois da virada); `GET /usuario` passa a devolver `premium` e reconfere a assinatura (vencida: no máximo 1 vez por hora; ativa: 1 vez por dia).
   - **Bloqueios (só depois da virada, resposta 402):** apelido, compartilhar e aceitar, criar/alterar no "Avia que alivia!", transferir e aceitar transferência, e a versão web inteira (o navegador manda o cabeçalho Origin), exceto ver o perfil e excluir a conta. Ler, recusar e cancelar continuam livres.
   - **Risco aceito:** alguém com conhecimento técnico pode informar uma data de instalação falsa e ganhar o vitalício.
-  - **Pendente (Evandro):** colocar a chave da conta de serviço no Worker (`wrangler secret put GOOGLE_PLAY_CONTA_SERVICO`). Depois, testar se o servidor consegue falar com o Google.
+  - ✅ **Chave da conta de serviço** colocada no Worker pelo Evandro em 06/12/2026 (segredo `GOOGLE_PLAY_CONTA_SERVICO`). Teste em produção com uma conta descartável (já excluída): o login no Google funcionou e um código de compra inventado voltou como "Compra não encontrada", que é o esperado.
 
 **Status:** etapas 1 e 2 feitas; próxima: **etapa 3 (app 1.5.0)**.
 

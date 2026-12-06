@@ -148,7 +148,14 @@ export function LoginScreen({ aoConcluir }: Props = {}) {
 function criarEstilos(colors: Paleta) {
   return StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  scroll: { padding: 24, paddingTop: 32, alignItems: 'center' },
+  scroll: {
+    padding: 24,
+    paddingTop: 32,
+    alignItems: 'center',
+    // Na web (tela de computador), o formulário não estica até as bordas:
+    // fica numa coluna de até 420 px, centralizada. No celular não muda nada.
+    ...(Platform.OS === 'web' ? { width: '100%' as const, maxWidth: 420, alignSelf: 'center' as const } : null),
+  },
   logo: { width: 288, height: 288, borderRadius: 48, marginBottom: 12 },
   subtitulo: { fontFamily: fonts.medium, fontSize: 15, color: colors.textSecondary, marginBottom: 24 },
   input: {

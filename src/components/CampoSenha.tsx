@@ -14,9 +14,38 @@ export function CampoSenha({ style, ...props }: Omit<TextInputProps, 'secureText
   const [visivel, setVisivel] = useState(false);
 
   const plano = StyleSheet.flatten(style) ?? {};
-  const { margin, marginTop, marginBottom, marginLeft, marginRight, marginVertical, marginHorizontal, ...estiloCampo } =
-    plano as any;
-  const margens: ViewStyle = { margin, marginTop, marginBottom, marginLeft, marginRight, marginVertical, marginHorizontal };
+  // A largura (ex.: width: '100%') também vai pro contêiner: se ficasse só
+  // no campo, o contêiner encolhia e, numa tela centralizada (login na web),
+  // o campo de senha ficava estreito e fora do alinhamento dos outros.
+  const {
+    margin,
+    marginTop,
+    marginBottom,
+    marginLeft,
+    marginRight,
+    marginVertical,
+    marginHorizontal,
+    width,
+    minWidth,
+    maxWidth,
+    alignSelf,
+    flex,
+    ...estiloCampo
+  } = plano as any;
+  const margens: ViewStyle = {
+    margin,
+    marginTop,
+    marginBottom,
+    marginLeft,
+    marginRight,
+    marginVertical,
+    marginHorizontal,
+    width,
+    minWidth,
+    maxWidth,
+    alignSelf,
+    flex,
+  };
 
   return (
     <View style={[margens, estilos.contenedor]}>
