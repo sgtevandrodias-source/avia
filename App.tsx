@@ -12,6 +12,9 @@ import { CompartilhamentosProvider } from './src/context/CompartilhamentosContex
 import { AliviaProvider } from './src/context/AliviaContext';
 import { TransferenciasProvider } from './src/context/TransferenciasContext';
 import { AuthProvider, useAuth } from './src/auth/AuthContext';
+import { PremiumProvider } from './src/premium/PremiumContext';
+import { BloqueioWeb } from './src/premium/BloqueioWeb';
+import { AvisoVitalicio } from './src/premium/AvisoVitalicio';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { SplashAnimado } from './src/components/SplashAnimado';
 import { MenuTarefa } from './src/components/MenuTarefa';
@@ -29,19 +32,26 @@ function Conteudo() {
   return (
     <NavigationContainer ref={navigationRef}>
       {usuario ? (
-        <CategoriasProvider>
-          <CompartilhamentosProvider>
-            <AliviaProvider>
-              <ItemsProvider>
-                <TransferenciasProvider>
-                  <RootNavigator />
-                  {/* Menu de "segurar o dedo" numa tarefa — aqui pra funcionar em qualquer tela. */}
-                  <MenuTarefa />
-                </TransferenciasProvider>
-              </ItemsProvider>
-            </AliviaProvider>
-          </CompartilhamentosProvider>
-        </CategoriasProvider>
+        // Freemium (src/premium/): situação Premium da conta; na web, quem não
+        // é Premium (depois da virada) vê o aviso no lugar do app.
+        <PremiumProvider>
+          <BloqueioWeb>
+            <CategoriasProvider>
+              <CompartilhamentosProvider>
+                <AliviaProvider>
+                  <ItemsProvider>
+                    <TransferenciasProvider>
+                      <RootNavigator />
+                      {/* Menu de "segurar o dedo" numa tarefa — aqui pra funcionar em qualquer tela. */}
+                      <MenuTarefa />
+                      <AvisoVitalicio />
+                    </TransferenciasProvider>
+                  </ItemsProvider>
+                </AliviaProvider>
+              </CompartilhamentosProvider>
+            </CategoriasProvider>
+          </BloqueioWeb>
+        </PremiumProvider>
       ) : (
         <LoginScreen />
       )}

@@ -6,6 +6,7 @@ import { campoOuBloqueado } from '../crypto/itemCriptografia';
 import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
+import { usePremium } from '../premium/PremiumContext';
 
 /**
  * Menu de "segurar o dedo" numa tarefa: antes o gesto marcava prioridade
@@ -17,6 +18,7 @@ export function MenuTarefa() {
   const styles = useMemo(() => criarEstilos(colors), [colors]);
   const { alternarPrioridade } = useItems();
   const { itemDoMenu, fecharMenu, iniciarSelecao } = useTransferencias();
+  const { exigirPremium } = usePremium();
 
   if (!itemDoMenu) return null;
   const item = itemDoMenu;
@@ -44,6 +46,7 @@ export function MenuTarefa() {
             accessibilityRole="button"
             onPress={() => {
               fecharMenu();
+              if (!exigirPremium('Mover tarefas para outra conta é do Avia Premium.')) return;
               iniciarSelecao(item.id);
             }}
           >

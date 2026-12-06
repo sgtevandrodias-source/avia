@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 06/12/2026 (Freemium: opção A escolhida; etapa 2, o servidor, publicada com a migração 0025; e-mail de contato do Play trocado; capturas novas na loja).
+> **Última atualização:** 06/12/2026 (Freemium: etapa 2 publicada; etapa 3, o app 1.5.0, com o código pronto e ainda sem build; e-mail de contato do Play trocado; capturas novas na loja).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -24,7 +24,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Área | Situação |
 |---|---|
 | Código | `master` = `origin/master`. Versão **1.4.0** no código (as 8 melhorias, a cor azul e as correções do Expo). Testada com o APK `preview` (build `75df9fd0`) no celular do Evandro em 05/12/2026: aprovada. |
-| Servidor (Worker `avia-api`) | Publicado em 06/12/2026 (versão `10973e47`): **Freemium etapa 2** (Premium, assinaturas e bloqueios, todos desligados até a virada). Antes: 05/12 (`3ccadf95`), correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
+| Servidor (Worker `avia-api`) | Publicado em 06/12/2026 (versão `d733f135`, com a lista de contas de teste vazia; antes `10973e47`): **Freemium etapa 2** (Premium, assinaturas e bloqueios, todos desligados até a virada). Antes: 05/12 (`3ccadf95`), correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
 | Banco (D1 `avia-db`) | Migrações até a **0025** aplicadas e registradas (0025 em 06/12/2026: colunas `app_instalado_em` e `premium_vitalicio` em `usuarios` e a tabela `assinaturas`). Nenhuma pendente. |
 | Site (Cloudflare Pages, projeto `avia`) | Publicado em 05/12/2026 com o código da 1.4.0 (cor azul, melhorias). |
 | Site de apresentação (landing) | **No ar em edsavia.com.br desde 05/12/2026** (projeto Pages **`avia-site`**, separado do app). Pasta `site/`, HTML/CSS/JS puro, sem rastreamento, 12 prints em `site/telas/`. Monta com `node scripts/montar-site.js` (copia as páginas legais oficiais de `public/`), vê com `npm run site:ver` e publica com `npm run deploy:site` (roda de dentro de `dist-site/`, para **não** levar a pasta `functions/` do app). Os cabeçalhos de segurança ficam em `site/_headers`. Tem um `sw.js` que apaga a cópia antiga do app guardada nos navegadores. Links "Entrar" levam a app.edsavia.com.br. |
@@ -299,7 +299,15 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
   - **Risco aceito:** alguém com conhecimento técnico pode informar uma data de instalação falsa e ganhar o vitalício.
   - ✅ **Chave da conta de serviço** colocada no Worker pelo Evandro em 06/12/2026 (segredo `GOOGLE_PLAY_CONTA_SERVICO`). Teste em produção com uma conta descartável (já excluída): o login no Google funcionou e um código de compra inventado voltou como "Compra não encontrada", que é o esperado.
 
-**Status:** etapas 1 e 2 feitas; próxima: **etapa 3 (app 1.5.0)**.
+- 🔨 **Etapa 3 (app 1.5.0), em andamento desde 06/12/2026:** código escrito e conferido (tipos, `expo-doctor` 21/21, montagem web e Android sem erro). Servidor e versão web publicados em 06/12/2026 (antes da virada, nada muda para ninguém). **Build 1.5.0 de produção** gerado em seguida (ver a linha "Build Android").
+  - **Biblioteca de pagamento:** `expo-iap` (indicada pela documentação do Expo; o Expo 57 não tem pacote próprio). Descartado o RevenueCat (serviço externo que receberia os dados de compra). Também entrou o `expo-application` (data de instalação).
+  - **Produto no Play Console (a criar na etapa 4):** assinatura com id **`avia_premium`** e dois planos básicos, **`mensal`** (R$ 1,99) e **`anual`** (R$ 19,90). O app busca os preços no Google.
+  - **Arquivos:** `src/premium/` (situação Premium, compras, aviso de vitalício, bloqueio da web, data de instalação) e `src/screens/AssinaturaScreen.tsx` (tela "Avia Premium").
+  - **Antes da virada o app fica igual à 1.4.0:** sem cadeado, sem selo e sem oferta. Depois da virada (ou numa conta de teste): selo no menu junto do nome ("⭐ Premium vitalício", "⭐ Premium" ou "Grátis · Conheça o Premium"), item "⭐ Avia Premium" no menu, aviso único para os vitalícios e cadeados (nome, compartilhar, receber, mover para outra conta, Google Agenda e criar no "Avia que alivia!"). Na web, quem não é Premium vê o aviso "A versão web é do Avia Premium".
+  - **Contas de teste:** `FREEMIUM_TESTE_CONTAS` em `worker/wrangler.toml` (ids separados por vírgula). Para elas o servidor age como se a virada já tivesse acontecido e elas não fossem vitalícias. Testado no banco local.
+  - **Também entrou:** correção do campo de senha (largura) e o login web com largura máxima.
+
+**Status:** etapas 1 e 2 feitas; **etapa 3 publicada no servidor e na web, build 1.5.0 gerado**. Próximo: etapa 4 (teste interno no Play, criar a assinatura e testar a compra).
 
 ---
 

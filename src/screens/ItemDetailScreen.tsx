@@ -36,6 +36,7 @@ import {
 } from '../types/item';
 import { avisar, confirmar } from '../utils/confirm';
 import { SugestoesEmail } from '../components/SugestoesEmail';
+import { usePremium } from '../premium/PremiumContext';
 
 const TIPOS_HORARIO: { valor: TipoHorario; label: string }[] = [
   { valor: 'nenhum', label: 'Sem horário' },
@@ -269,7 +270,9 @@ function ItemFormularioDetalhe() {
     });
   };
 
+  const { exigirPremium } = usePremium();
   const abrirModalCompartilhar = () => {
+    if (!exigirPremium('Compartilhar compromissos é do Avia Premium.')) return;
     if (criptografiaConfigurada && !avisoCriptografiaCompartilhamentoMostrado) {
       confirmar(
         'Compartilhar item protegido',

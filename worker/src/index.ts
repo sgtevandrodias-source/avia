@@ -9,7 +9,7 @@ import {
   apagarAssinaturasDaConta,
   ehPremium,
   exigePremium,
-  freemiumAtivo,
+  freemiumAtivoParaConta,
   reconferirSeNecessario,
   respostaPremiumNecessario,
   statusPremium,
@@ -41,6 +41,8 @@ export interface Env {
   FREEMIUM_DESDE?: string;
   // Chave da conta de serviço do Google Play (segredo, wrangler secret put).
   GOOGLE_PLAY_CONTA_SERVICO?: string;
+  // Contas de teste do Freemium (ver src/premium.ts).
+  FREEMIUM_TESTE_CONTAS?: string;
 }
 
 interface ItemApi {
@@ -1479,7 +1481,7 @@ export default {
 
       // Bloqueios do Freemium (src/premium.ts). Antes da virada não roda nada
       // disto: nenhuma leitura a mais no banco e nada muda para ninguém.
-      if (freemiumAtivo(env)) {
+      if (freemiumAtivoParaConta(env, usuarioId)) {
         const motivoBloqueio = await exigePremium(request, partes);
         if (motivoBloqueio && !(await ehPremium(env, usuarioId))) {
           return respostaPremiumNecessario(json, motivoBloqueio);

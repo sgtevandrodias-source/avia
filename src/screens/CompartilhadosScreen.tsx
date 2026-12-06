@@ -7,6 +7,7 @@ import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import type { ItemCompartilhadoLocal } from '../types/item';
+import { usePremium } from '../premium/PremiumContext';
 
 const SECAO_RECEBIDOS = 'Convites recebidos';
 const SECAO_ENVIADOS = 'Compartilhados por você';
@@ -22,6 +23,7 @@ function LinhaRecebido({ item }: { item: ItemCompartilhadoLocal }) {
   const styles = useMemo(() => criarEstilos(colors), [colors]);
   const { responderCompartilhamento } = useCompartilhamentos();
   const [respondendo, setRespondendo] = React.useState(false);
+  const { exigirPremium } = usePremium();
 
   const responder = async (aceitar: boolean) => {
     setRespondendo(true);
@@ -48,7 +50,7 @@ function LinhaRecebido({ item }: { item: ItemCompartilhadoLocal }) {
             <Pressable style={styles.botaoRecusar} onPress={() => responder(false)}>
               <Text style={styles.botaoRecusarTexto}>Recusar</Text>
             </Pressable>
-            <Pressable style={styles.botaoAceitar} onPress={() => responder(true)}>
+            <Pressable style={styles.botaoAceitar} onPress={() => exigirPremium('Assine o Premium para receber.') && responder(true)}>
               <Text style={styles.botaoAceitarTexto}>Aceitar</Text>
             </Pressable>
           </View>

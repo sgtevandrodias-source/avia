@@ -24,6 +24,8 @@ import { DesbloquearCriptografiaScreen } from '../screens/DesbloquearCriptografi
 import { ContasScreen } from '../screens/ContasScreen';
 import { AdicionarContaScreen } from '../screens/AdicionarContaScreen';
 import { ExcluirContaScreen } from '../screens/ExcluirContaScreen';
+import { AssinaturaScreen } from '../screens/AssinaturaScreen';
+import { usePremium } from '../premium/PremiumContext';
 import { CriptografiaAvisos } from '../components/CriptografiaAvisos';
 import { Avatar } from '../components/Avatar';
 import { useAuth } from '../auth/AuthContext';
@@ -91,6 +93,7 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
   const { recebidos } = useCompartilhamentos();
   const { quantidadeConvitesPendentes: convitesAlivia } = useAlivia();
   const { recebidas: transferenciasRecebidas } = useTransferencias();
+  const { status: statusPremium } = usePremium();
   const quantidadeAtrasados = useMemo(() => itensAtrasados(itens).length, [itens]);
   const quantidadeConvitesPendentes = useMemo(
     () => recebidos.filter((c) => c.status === 'pendente').length,
@@ -115,6 +118,22 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
             <Text style={styles.contaAtivaEmail} numberOfLines={1}>
               {usuario.email}
             </Text>
+            {/* Selo do Freemium: só depois da virada (antes, todo mundo é Premium e nada muda). */}
+            {statusPremium.freemiumAtivo && (
+              <Pressable
+                style={[styles.seloPremium, !statusPremium.premium && styles.seloGratis]}
+                onPress={() => props.navigation.navigate('Premium')}
+                accessibilityRole="button"
+              >
+                <Text style={[styles.seloPremiumTexto, !statusPremium.premium && styles.seloGratisTexto]}>
+                  {statusPremium.premium
+                    ? statusPremium.motivo === 'vitalicio'
+                      ? '⭐ Premium vitalício'
+                      : '⭐ Premium'
+                    : 'Grátis · Conheça o Premium'}
+                </Text>
+              </Pressable>
+            )}
           </View>
         </Pressable>
       )}
@@ -146,6 +165,12 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
           </Pressable>
         );
       })}
+      {statusPremium.freemiumAtivo && (
+        <Pressable style={styles.itemMenu} onPress={() => props.navigation.navigate('Premium')}>
+          <Text style={styles.itemIcone}>⭐</Text>
+          <Text style={styles.itemLabel}>Avia Premium</Text>
+        </Pressable>
+      )}
     </DrawerContentScrollView>
     {Platform.OS === 'web' && (
       // Só na versão web (app.edsavia.com.br): faixa fixa no pé do menu, fora
@@ -328,6 +353,16 @@ export function RootNavigator() {
         }}
       />
       <Stack.Screen
+        name="Premium"
+        component={AssinaturaScreen}
+        options={{
+          title: 'Avia Premium',
+          presentation: 'modal',
+          headerStyle: { backgroundColor: colors.surface },
+          headerTitleStyle: { fontFamily: fonts.bold },
+        }}
+      />
+      <Stack.Screen
         name="ItensDaCategoria"
         component={ItensDaCategoriaScreen}
         options={({ route }: any) => ({
@@ -391,6 +426,17 @@ function criarEstilos(
   contaAtivaInfo: { flex: 1 },
   contaAtivaNome: { fontFamily: fonts.bold, fontSize: 15, color: colors.textPrimary },
   contaAtivaEmail: { fontFamily: fonts.regular, fontSize: 12, color: colors.textSecondary, marginTop: 2 },
+  seloPremium: {
+    alignSelf: 'flex-start',
+    marginTop: 6,
+    backgroundColor: colors.marca,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  seloPremiumTexto: { fontFamily: fonts.bold, fontSize: 12, color: colors.white },
+  seloGratis: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.marca },
+  seloGratisTexto: { color: colors.marca },
   itemMenu: {
     flexDirection: 'row',
     alignItems: 'center',

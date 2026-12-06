@@ -7,6 +7,7 @@ import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar, confirmar } from '../utils/confirm';
+import { usePremium } from '../premium/PremiumContext';
 
 const MAX_TITULOS_VISIVEIS = 5;
 
@@ -43,6 +44,7 @@ function CartaoRecebida({ transferencia }: { transferencia: TransferenciaRecebid
   const styles = useMemo(() => criarEstilos(colors), [colors]);
   const { responderRecebida } = useTransferencias();
   const [respondendo, setRespondendo] = useState(false);
+  const { exigirPremium } = usePremium();
   const n = transferencia.itens.length;
   const visiveis = transferencia.itens.slice(0, MAX_TITULOS_VISIVEIS);
 
@@ -90,7 +92,7 @@ function CartaoRecebida({ transferencia }: { transferencia: TransferenciaRecebid
           style={[styles.botao, styles.botaoPrincipal]}
           disabled={respondendo}
           accessibilityRole="button"
-          onPress={() => responder(true)}
+          onPress={() => exigirPremium('Assine o Premium para receber.') && responder(true)}
         >
           {respondendo ? (
             <ActivityIndicator color={colors.white} />

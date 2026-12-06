@@ -19,6 +19,7 @@ import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar, confirmar } from '../utils/confirm';
+import { usePremium } from '../premium/PremiumContext';
 
 /** Seção "Google Agenda" da tela de Configurações. */
 export function SecaoAgenda() {
@@ -29,6 +30,7 @@ export function SecaoAgenda() {
   const [aviso, setAviso] = useState<string | null>(null);
   const [calendarios, setCalendarios] = useState<CalendarioGoogle[] | null>(null);
   const [ocupado, setOcupado] = useState(false);
+  const { exigirPremium } = usePremium();
   const disponivel = agendaDisponivel();
 
   const recarregar = useCallback(async () => {
@@ -88,6 +90,7 @@ export function SecaoAgenda() {
 
   const alternar = (ligar: boolean) => {
     if (ligar) {
+      if (!exigirPremium('Enviar para a Google Agenda é do Avia Premium.')) return;
       pedirCalendario();
       return;
     }

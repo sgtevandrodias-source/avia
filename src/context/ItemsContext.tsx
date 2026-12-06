@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { AppState } from 'react-native';
 import * as db from '../db/database';
 import { sincronizarAgenda } from '../agenda/agenda';
+import { ehPremiumAgora } from '../premium/estadoPremium';
 import { useAuth } from '../auth/AuthContext';
 import { useCategorias } from './CategoriasContext';
 import {
@@ -74,7 +75,9 @@ export function ItemsProvider({ children }: { children: React.ReactNode }) {
       await sincronizar();
       // Roda mesmo sem internet (tarefas criadas offline também vão pra agenda)
       // e sem esperar, pra uma agenda lenta não segurar a tela. Nunca lança erro.
-      sincronizarAgenda();
+      // Google Agenda é do Premium: sem Premium, para de receber eventos novos
+      // (os que já estão lá ficam). Antes da virada, todo mundo é Premium.
+      if (ehPremiumAgora()) sincronizarAgenda();
       // recarregar()/recarregarCategorias() fazem sua própria chamada de
       // rede (independente do push/pull acima) e podem falhar por um
       // soluço passageiro — sincronizar() já nunca lança por design ("o app

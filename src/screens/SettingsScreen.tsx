@@ -16,6 +16,7 @@ import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar, confirmar } from '../utils/confirm';
 import { CampoSenha } from '../components/CampoSenha';
+import { usePremium } from '../premium/PremiumContext';
 
 const EMAIL_CONTATO = 'edsideasfactory@gmail.com';
 const URL_PRIVACIDADE = 'https://edsavia.com.br/privacidade';
@@ -99,7 +100,9 @@ export function SettingsScreen() {
     setApelido(usuario?.apelido ?? '');
   }, [usuario?.apelido]);
 
+  const { exigirPremium } = usePremium();
   const salvarApelido = async () => {
+    if (!exigirPremium('Escolher como o app te chama é do Avia Premium.')) return;
     setSalvandoApelido(true);
     try {
       await definirApelido(apelido);

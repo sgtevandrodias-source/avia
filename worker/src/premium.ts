@@ -23,6 +23,10 @@ export interface EnvPremium {
   FREEMIUM_DESDE?: string;
   // JSON da chave da conta de serviço "avia-assinaturas" (wrangler secret put).
   GOOGLE_PLAY_CONTA_SERVICO?: string;
+  // Contas de teste, separadas por vírgula (ids). Para elas o servidor age
+  // como se a virada já tivesse acontecido e elas NÃO fossem vitalícias,
+  // para o Evandro testar cadeados e compra antes da virada. Vazio = nenhuma.
+  FREEMIUM_TESTE_CONTAS?: string;
 }
 
 type Json = (data: unknown, status?: number) => Response;
@@ -91,6 +95,17 @@ export function freemiumAtivo(env: EnvPremium, agora = Date.now()): boolean {
   return virada !== null && agora >= virada;
 }
 
+/** A conta está na lista de contas de teste do Freemium? */
+export function ehContaDeTeste(env: EnvPremium, usuarioId: string): boolean {
+  const lista = (env.FREEMIUM_TESTE_CONTAS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  return lista.includes(usuarioId);
+}
+
+/** Os bloqueios valem para esta conta? (depois da virada, ou conta de teste) */
+export function freemiumAtivoParaConta(env: EnvPremium, usuarioId: string, agora = Date.now()): boolean {
+  return freemiumAtivo(env, agora) || ehContaDeTeste(env, usuarioId);
+}
+
 function ehVitalicio(conta: ContaPremiumRow, virada: number | null): boolean {
   if (conta.premium_vitalicio === 1) return true;
   if (virada === null) return false;
@@ -127,8 +142,9 @@ async function assinaturaDaConta(db: D1Database, usuarioId: string): Promise<Ass
  * Google). Antes da virada não lê nada do banco: todo mundo é Premium.
  */
 export async function statusPremium(env: EnvPremium, usuarioId: string, agora = Date.now()): Promise<StatusPremium> {
+  const teste = ehContaDeTeste(env, usuarioId);
   const virada = viradaMs(env);
-  const ativo = virada !== null && agora >= virada;
+  const ativo = teste || (virada !== null && agora >= virada);
   if (!ativo) {
     return { premium: true, motivo: 'antes_da_virada', vitalicio: false, freemiumAtivo: false, assinatura: null };
   }
@@ -139,7 +155,7 @@ export async function statusPremium(env: EnvPremium, usuarioId: string, agora = 
     return { premium: false, motivo: null, vitalicio: false, freemiumAtivo: true, assinatura: null };
   }
   const assinatura = await assinaturaDaConta(env.DB, usuarioId);
-  if (ehVitalicio(conta, virada)) {
+  if (!teste && ehVitalicio(conta, virada)) {
     return { premium: true, motivo: 'vitalicio', vitalicio: true, freemiumAtivo: true, assinatura: assinaturaParaStatus(assinatura) };
   }
   const expira = dataParaMs(assinatura?.expira_em);
@@ -155,7 +171,7 @@ export async function statusPremium(env: EnvPremium, usuarioId: string, agora = 
 
 /** Atalho para os bloqueios: Premium ou não. Antes da virada, sempre true e sem ler o banco. */
 export async function ehPremium(env: EnvPremium, usuarioId: string): Promise<boolean> {
-  if (!freemiumAtivo(env)) return true;
+  if (!freemiumAtivoParaConta(env, usuarioId)) return true;
   return (await statusPremium(env, usuarioId)).premium;
 }
 

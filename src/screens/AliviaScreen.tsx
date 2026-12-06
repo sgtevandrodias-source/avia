@@ -28,6 +28,7 @@ import { fonts } from '../theme/typography';
 import { avisar, confirmar } from '../utils/confirm';
 import { useTecladoAberto } from '../utils/useTecladoAberto';
 import { SugestoesEmail } from '../components/SugestoesEmail';
+import { usePremium } from '../premium/PremiumContext';
 
 type Aba = 'meus' | 'recebidos';
 
@@ -134,6 +135,7 @@ export function AliviaScreen() {
   const [selecionados, setSelecionados] = useState<Set<string> | null>(null);
   const [modalEmailAberto, setModalEmailAberto] = useState(false);
   const [atualizando, setAtualizando] = useState(false);
+  const { exigirPremium } = usePremium();
 
   // Notificação de registro compartilhado abre direto na aba "Compartilhados comigo".
   useEffect(() => {
@@ -164,6 +166,7 @@ export function AliviaScreen() {
   }, [pensamentos, busca]);
 
   const enviar = async () => {
+    if (!exigirPremium('O "Avia que alivia!" é do Avia Premium. Seus registros continuam guardados.')) return;
     const limpo = texto.trim();
     const tituloLimpo = titulo.trim();
     if (!limpo || !tituloLimpo) return;
@@ -225,6 +228,7 @@ export function AliviaScreen() {
   };
 
   const iniciarSelecao = (id: string) => {
+    if (!exigirPremium('O "Avia que alivia!" é do Avia Premium. Seus registros continuam guardados.')) return;
     setExpandidoId(null);
     setSelecionados(new Set([id]));
   };
@@ -560,6 +564,7 @@ function ListaRecebidos({
   const { colors } = useTheme();
   const styles = useMemo(() => criarEstilos(colors), [colors]);
   const { responder, removerCompartilhamento } = useAlivia();
+  const { exigirPremium } = usePremium();
   const [respondendoId, setRespondendoId] = useState<string | null>(null);
 
   const pendentes = recebidos.filter((r) => r.status === 'pendente');
@@ -614,7 +619,7 @@ function ListaRecebidos({
                 <Pressable style={styles.botaoSecundario} onPress={() => tratarResposta(item.id, false)}>
                   <Text style={styles.botaoSecundarioTexto}>Recusar</Text>
                 </Pressable>
-                <Pressable style={[styles.botaoPrimario, { backgroundColor: colors.done }]} onPress={() => tratarResposta(item.id, true)}>
+                <Pressable style={[styles.botaoPrimario, { backgroundColor: colors.done }]} onPress={() => exigirPremium('Assine o Premium para receber.') && tratarResposta(item.id, true)}>
                   <Text style={styles.botaoPrimarioTexto}>Aceitar</Text>
                 </Pressable>
               </View>
