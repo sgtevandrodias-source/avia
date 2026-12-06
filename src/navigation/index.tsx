@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createDrawerNavigator, DrawerContentScrollView } from '@react-navigation/drawer';
 import type { DrawerContentComponentProps } from '@react-navigation/drawer';
@@ -97,8 +97,10 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
     [recebidos],
   );
   const rotaAtiva = props.state.routeNames[props.state.index];
+  const insets = useSafeAreaInsets();
 
   return (
+    <View style={styles.drawerRaiz}>
     <DrawerContentScrollView {...props} style={styles.drawer} contentContainerStyle={styles.drawerConteudo}>
       {usuario && (
         // Ponto mais visível/frequente pra saber com que e-mail está logado
@@ -144,19 +146,22 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
           </Pressable>
         );
       })}
-      {Platform.OS === 'web' && (
-        // Só na versão web (app.edsavia.com.br): volta para o site de
-        // apresentação em edsavia.com.br. No app Android não aparece.
-        <Pressable
-          style={styles.itemMenu}
-          onPress={() => Linking.openURL(URL_SITE_APRESENTACAO)}
-          accessibilityRole="link"
-        >
-          <Text style={styles.itemIcone}>ℹ️</Text>
-          <Text style={styles.itemLabel}>Conheça o Avia</Text>
-        </Pressable>
-      )}
     </DrawerContentScrollView>
+    {Platform.OS === 'web' && (
+      // Só na versão web (app.edsavia.com.br): faixa fixa no pé do menu, fora
+      // da parte que rola, que volta para o site de apresentação em
+      // edsavia.com.br. No app Android não aparece.
+      <Pressable
+        style={[styles.rodapeMenu, { paddingBottom: 14 + insets.bottom }]}
+        onPress={() => Linking.openURL(URL_SITE_APRESENTACAO)}
+        accessibilityRole="link"
+        accessibilityLabel="Conheça o Avia: abre o site de apresentação"
+      >
+        <Image source={require('../../assets/icon.png')} style={styles.rodapeLogo} />
+        <Text style={styles.rodapeTexto}>Conheça o Avia</Text>
+      </Pressable>
+    )}
+    </View>
   );
 }
 
@@ -341,8 +346,33 @@ function criarEstilos(
   corPorPeriodoSoft: Record<PeriodoKey, string>,
 ) {
   return StyleSheet.create({
-  drawer: {
+  drawerRaiz: {
+    flex: 1,
     backgroundColor: colors.surface,
+  },
+  drawer: {
+    flex: 1,
+    backgroundColor: colors.surface,
+  },
+  rodapeMenu: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingTop: 14,
+    paddingHorizontal: 24,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  rodapeLogo: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+  },
+  rodapeTexto: {
+    fontFamily: fonts.medium,
+    fontSize: 15,
+    color: colors.textPrimary,
   },
   drawerConteudo: {
     paddingTop: 24,
