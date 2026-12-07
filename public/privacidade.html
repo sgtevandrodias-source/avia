@@ -27,7 +27,7 @@
       <header><a href="/">Avia</a></header>
 
       <h1>Política de Privacidade do Avia</h1>
-      <p class="meta">Última atualização: 13 de novembro de 2026</p>
+      <p class="meta">Última atualização: 6 de dezembro de 2026</p>
 
       <p>Esta política explica quais dados o aplicativo <strong>Avia</strong> (Android e versão web em app.edsavia.com.br) coleta, para que eles são usados e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). O uso do app também segue os <a href="/termos">Termos de Uso</a>.</p>
 
@@ -42,7 +42,8 @@
         <li><strong>Registros do "Avia que alivia!":</strong> os pensamentos que você escreve ou dita (até 500 caracteres cada), com título, data e hora.</li>
         <li><strong>Compartilhamentos:</strong> com quem você compartilhou um compromisso ou um registro e a situação do convite (pendente, aceito ou recusado).</li>
         <li><strong>Transferências de tarefas:</strong> para qual conta do Avia você transferiu tarefas, quais foram, a situação do pedido (pendente, aceito, recusado, cancelado ou expirado) e as datas.</li>
-        <li><strong>Dados técnicos:</strong> um identificador do aparelho para envio de notificações (token de notificação).</li>
+        <li><strong>Dados técnicos:</strong> um identificador do aparelho para envio de notificações (token de notificação) e, no app Android, a <strong>data em que o app foi instalado</strong> no aparelho (usada só para reconhecer quem tem direito ao Premium vitalício, seção 5A).</li>
+        <li><strong>Assinatura Avia Premium (só se você assinar):</strong> o código da compra que o Google Play fornece, o plano (mensal ou anual), a situação da assinatura (ativa, cancelada ou vencida), a data de vencimento e as datas em que conferimos a assinatura com o Google. Ao abrir a tela de pagamento, o app envia ao Google um código derivado da sua conta do Avia (um "resumo" que não revela seu nome nem seu e-mail), só para ligar a compra à conta certa.</li>
         <li><strong>Na versão web:</strong> o navegador guarda sua sessão, suas preferências (como o tema) e, se você ativar a criptografia, a chave dela, no armazenamento local do próprio navegador. Isso serve só para o app funcionar. Não usamos cookies de rastreamento nem de publicidade.</li>
       </ul>
       <p><strong>Não coletamos</strong> localização, contatos, fotos ou arquivos do seu aparelho, e <strong>não lemos os eventos da sua agenda</strong>. Não usamos ferramentas de análise de uso, de rastreamento nem de publicidade.</p>
@@ -56,6 +57,8 @@
         <li>Enviar lembretes e avisos de compartilhamento e de transferência.</li>
         <li>Permitir que você compartilhe itens com outras pessoas, quando você escolher.</li>
         <li>Transferir tarefas para outra conta e enviar tarefas para o Google Agenda, quando você escolher.</li>
+        <li>Conferir com o Google Play se a sua assinatura Avia Premium está ativa, confirmar a compra e liberar os recursos Premium no app e na versão web.</li>
+        <li>Reconhecer quem tem direito ao Premium vitalício.</li>
         <li>Proteger o serviço contra abusos (por exemplo, limitar tentativas seguidas de senha).</li>
         <li>Responder a pedidos de suporte e de privacidade.</li>
       </ul>
@@ -75,6 +78,7 @@
       <h2>4. Onde os dados ficam e como são protegidos</h2>
       <ul>
         <li>Os dados são guardados em servidores da <strong>Cloudflare</strong> e também no seu aparelho, para o app funcionar sem internet.</li>
+        <li><strong>Celular perdido:</strong> em Configurações, a opção <strong>"Sair de todos os outros aparelhos"</strong> desconecta a sua conta dos outros celulares e do site. Esses aparelhos, e também os de uma conta excluída, apagam a cópia local dos dados da conta assim que se conectam à internet.</li>
         <li><strong>Transferência internacional:</strong> a Cloudflare, o Google e a Expo são empresas estrangeiras e podem tratar os dados em servidores fora do Brasil. Essa transferência é necessária para prestar o serviço que você contratou (art. 33, IX, da LGPD), e esses prestadores seguem padrões reconhecidos de segurança e de proteção de dados.</li>
         <li>Toda a comunicação entre o app e o servidor é <strong>criptografada (HTTPS)</strong>.</li>
         <li><strong>Criptografia ponta a ponta (opcional):</strong> se você ativar a criptografia nas Configurações, o texto das suas tarefas e dos seus registros do "Avia que alivia!" é cifrado <strong>no seu aparelho</strong>, com uma frase secreta só sua, antes de ir para o servidor. Nem quem administra o Avia consegue ler esse conteúdo. Se você perder a frase secreta e o código de recuperação, não conseguimos recuperar o conteúdo. <strong>Sem</strong> essa opção ativada, o conteúdo fica protegido no transporte e no acesso à sua conta, mas é guardado no servidor sem essa camada extra.</li>
@@ -91,16 +95,20 @@
       <p><strong>Prestadores de serviço</strong> que nos ajudam a operar o app e que tratam os dados apenas para isso:</p>
       <ul>
         <li><strong>Cloudflare:</strong> hospedagem do servidor, do banco de dados e do site.</li>
-        <li><strong>Google:</strong> login com conta Google; venda do app e processamento do pagamento pelo Google Play; e, se você ativar, o Google Agenda (pelo próprio Android).</li>
+        <li><strong>Google:</strong> login com conta Google; venda do app e das assinaturas Avia Premium e processamento do pagamento pelo Google Play; conferência da situação da assinatura (API do Google Play); e, se você ativar, o Google Agenda (pelo próprio Android).</li>
         <li><strong>Expo / Firebase (Google):</strong> entrega das notificações. As notificações de compartilhamento e de transferência dizem só <em>quem</em> compartilhou, concluiu ou transferiu, e quantas tarefas, nunca o conteúdo.</li>
       </ul>
-      <p><strong>Pagamento:</strong> a compra do app é feita e processada pelo Google Play. O Avia não recebe nem guarda dados do seu cartão ou forma de pagamento.</p>
+      <p><strong>Pagamento:</strong> a compra do app e a assinatura Avia Premium são feitas e processadas pelo Google Play. O Avia não recebe nem guarda dados do seu cartão ou forma de pagamento. O Google nos informa apenas a situação da assinatura (por exemplo, ativa, cancelada ou vencida) e a data de vencimento.</p>
+
+      <h2 id="vitalicio">5A. Premium vitalício</h2>
+      <p>Quem já usava o Avia antes de ele passar a ser grátis ganha o Premium para sempre. Para reconhecer essas pessoas, usamos a data de criação da conta e, no app Android, a data em que o app foi instalado no aparelho (seção 1). Essa data é enviada uma única vez e não é usada para mais nada.</p>
 
       <h2>6. Por quanto tempo guardamos</h2>
       <ul>
         <li><strong>Enquanto sua conta existir</strong>, guardamos seus dados para o app funcionar.</li>
         <li><strong>Tarefas concluídas há mais de 6 meses</strong> podem ser movidas para um armazenamento de arquivo, sem serem apagadas.</li>
         <li><strong>Tarefas que você apaga</strong> somem de todos os seus aparelhos, mas o servidor guarda uma marcação de "apagada" para avisar seus outros aparelhos. Essa marcação, com o conteúdo da tarefa, só é removida quando você exclui a conta.</li>
+        <li><strong>Dados da assinatura</strong> ficam guardados enquanto a conta existir, para o Premium continuar valendo, e são apagados junto com ela. O histórico de pagamentos fica com o Google Play, conforme as regras dele.</li>
         <li><strong>Cópias de segurança</strong> do banco de dados são guardadas por <strong>até 30 dias</strong>. Depois disso, o que foi apagado deixa de existir também nelas.</li>
       </ul>
 
@@ -115,8 +123,10 @@
         <li>sua conta e seus dados de login;</li>
         <li>tarefas, categorias, lembretes, compartilhamentos, transferências e arquivos;</li>
         <li><strong>todos os registros do "Avia que alivia!" e os compartilhamentos deles, nos dois sentidos</strong>;</li>
-        <li>os identificadores de notificação dos seus aparelhos.</li>
+        <li>os identificadores de notificação dos seus aparelhos;</li>
+        <li>os dados da assinatura Avia Premium e a data de instalação do app.</li>
       </ul>
+      <p class="destaque"><strong>Importante:</strong> excluir a conta <strong>não cancela</strong> uma assinatura Avia Premium no Google Play. Cancele antes em Google Play → Pagamentos e assinaturas → Assinaturas, para não continuar sendo cobrado.</p>
       <p>Tarefas que você transferiu e que a outra pessoa <strong>aceitou</strong> pertencem à conta dela e não são apagadas junto com a sua. Os eventos que o Avia criou no Google Agenda ficam no seu calendário, mas o app pergunta se você quer removê-los antes de excluir a conta.</p>
       <p>A exclusão do banco de dados principal é imediata. Das cópias de segurança, os dados somem em até 30 dias, e elas não são usadas para nada além de recuperar o serviço em caso de falha.</p>
 
