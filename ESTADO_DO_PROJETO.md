@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; falta o Evandro mudar o preço no Play e colar o texto da loja).
+> **Última atualização:** 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -330,10 +330,12 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
   - ✅ **Segurança dos dados (07/12/2026):** acrescentado "Informações financeiras → Histórico de compras" (coletado, não compartilhado, não efêmero, opcional, finalidades: funcionalidade do app e gerenciamento de conta). Salvo; vai para a revisão junto com a 1.5.0.
   - ⚠️ **Conferir depois (decisão do Evandro):** na visualização da Segurança dos dados, "Dados coletados" mostra só o histórico de compras, mas a etapa 4 tem também nome, e-mail, IDs de usuários, conteúdo gerado pelo usuário e IDs do dispositivo. Talvez tenham sido marcados como "efêmeros" na primeira declaração; revisar as respostas de cada um.
   - 🎉 **Virada feita em 07/12/2026, às 16h55 (`FREEMIUM_DESDE = "2026-12-07T19:55:00Z"`):** servidor publicado (versão `31757191`), com a conta de teste retirada de `FREEMIUM_TESTE_CONTAS`; termos de uso Freemium publicados (`public/termos.html` e `TERMOS_DE_USO.md`, data 7 de dezembro de 2026); app web e site com os planos publicados.
-  - **Falta (Evandro, no Play Console):** mudar o preço do app para **grátis** (não tem volta) e colar a descrição de `marketing/play-store/textos-da-loja-freemium.md`. Depois, conferir: conta antiga vê "Premium vitalício"; conta nova vê "Grátis · Conheça o Premium"; a web bloqueia quem é grátis, mas deixa excluir a conta.
+  - ✅ **Play Console (07/12/2026, pelo Evandro):** preço do app mudado para **grátis** (não tem volta) e descrição nova da loja (`marketing/play-store/textos-da-loja-freemium.md`) enviada para revisão. A página pública da loja já mostra "Instalar", sem preço, e "Compras no app".
+  - ✅ **Conferência (07/12/2026):** a conta do Evandro recebeu o aviso "Você é Avia Premium para sempre!" e o selo de vitalício; a versão web funciona para ele.
+  - **Falta:** confirmar a aprovação do texto da loja; conferir com uma conta nova que aparece "Grátis · Conheça o Premium" e que a web bloqueia quem é grátis (mas deixa excluir a conta).
   - **Atenção:** quem comprar o app pago entre 16h55 e a hora em que o preço grátis valer na loja, e criar a conta depois, deve ganhar o vitalício pela data de instalação (enviada pela 1.5.0); convém conferir essas contas depois.
 
-**Status:** etapas 1 a 3 feitas; **etapa 4: teste de compra aprovado**; documentos e texto da loja prontos; build final (versionCode 7) publicado no teste interno e aprovado no celular do Evandro em 07/12/2026 (menu, botão novo, uso normal e sincronização com a web); aprovado e publicado na produção (100%) no mesmo dia.
+**Status:** 🎉 **Freemium no ar desde 07/12/2026, às 16h55.** Etapas 1 a 4 feitas; documentos e texto da loja prontos; build final (versionCode 7) publicado no teste interno e aprovado no celular do Evandro em 07/12/2026 (menu, botão novo, uso normal e sincronização com a web); aprovado e publicado na produção (100%) no mesmo dia.
 
 ---
 
