@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 06/12/2026 (Freemium: etapa 2 publicada; etapa 3, o app 1.5.0, com o código pronto e ainda sem build; e-mail de contato do Play trocado; capturas novas na loja).
+> **Última atualização:** 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; falta o Evandro mudar o preço no Play e colar o texto da loja).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -14,7 +14,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 
 - **Dono e desenvolvedor:** Evandro Dias, conta pessoal "EDS IDEAS FACTORY" no Google Play. Evandro **não é programador**: fale com ele em português simples e explique o passo a passo de tudo que for feito fora do VS Code.
 - **Plataformas:** app Android (Google Play) e versão web (PWA) em **app.edsavia.com.br** (desde 05/12/2026; o **edsavia.com.br** é o site de apresentação).
-- **Modelo de negócio:** app **pago, R$ 4,90** (era R$ 1,49 no teste fechado; mudou em 29/11/2026), sem anúncios e sem rastreamento.
+- **Modelo de negócio:** **Freemium desde 07/12/2026** (virada às 16h55): app grátis, com a assinatura **Avia Premium** (R$ 1,99 por mês ou R$ 19,90 por ano). Quem tinha conta ou instalou antes da virada é **Premium vitalício**. Antes era pago, R$ 4,90 (R$ 1,49 no teste fechado). Sem anúncios e sem rastreamento.
 - **Usuários reais:** cerca de 40 contas em produção (amigos e família). **Nunca altere dados de produção sem autorização.**
 
 ---
@@ -28,7 +28,7 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Banco (D1 `avia-db`) | Migrações até a **0025** aplicadas e registradas (0025 em 06/12/2026: colunas `app_instalado_em` e `premium_vitalicio` em `usuarios` e a tabela `assinaturas`). Nenhuma pendente. |
 | Site (Cloudflare Pages, projeto `avia`) | Publicado em 05/12/2026 com o código da 1.4.0 (cor azul, melhorias). |
 | Site de apresentação (landing) | **No ar em edsavia.com.br desde 05/12/2026** (06/12/2026: publicadas a privacidade e a página de excluir conta novas, com a página inicial **sem** os planos, que esperam a virada) (projeto Pages **`avia-site`**, separado do app). Pasta `site/`, HTML/CSS/JS puro, sem rastreamento, 12 prints em `site/telas/`. Monta com `node scripts/montar-site.js` (copia as páginas legais oficiais de `public/`), vê com `npm run site:ver` e publica com `npm run deploy:site` (roda de dentro de `dist-site/`, para **não** levar a pasta `functions/` do app). Os cabeçalhos de segurança ficam em `site/_headers`. Tem um `sw.js` que apaga a cópia antiga do app guardada nos navegadores. Links "Entrar" levam a app.edsavia.com.br. |
-| Build Android | 🆕 AAB de produção **1.5.0 (versionCode 6)**, build EAS `95c2accd` (06/12/2026, Freemium etapa 3): **só para o teste interno**, ainda não vai para a produção. Publicada na loja: AAB **1.4.0 (versionCode 5)**, build EAS `7451c2a0`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). A anterior era a 1.3.0 (4), build `4514342f`. |
+| Build Android | 🆕 AAB de produção **1.5.0 (versionCode 7)**, build EAS `e0895672` (07/12/2026, build final com as correções de 06/12: menu, botão Assinar, sair dos outros aparelhos e limpeza remota): aprovada no teste interno e **enviada em 07/12/2026 às 6h10 e aprovada e publicada na produção no mesmo dia (envio 6), com lançamento completo (100%)** (decisão do Evandro, para fazer a virada no mesmo dia; ver a regra de lançamento gradual na seção 9). A anterior, 1.5.0 (versionCode 6), build `95c2accd`, foi só para o teste interno. Publicada na loja: AAB **1.4.0 (versionCode 5)**, build EAS `7451c2a0`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). A anterior era a 1.3.0 (4), build `4514342f`. |
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
 | Status de comerciante | **Declarado** (concluído pelo Evandro até 17/11/2026). |
@@ -326,9 +326,14 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
     - página de excluir conta: aviso da assinatura e "Perdeu o celular?" (publicada em 06/12/2026);
     - termos de uso Freemium **guardados** em `virada/termos.html` (planos, renovação, cancelamento, arrependimento de 7 dias, vitalício), com `DATA_DA_VIRADA` a preencher. **Compromissos aprovados pelo Evandro (06/12/2026):** arrependimento de 7 dias só na primeira assinatura (não nas renovações); vitalício "enquanto o Avia existir"; se o Avia for encerrado, aviso de 30 dias, fim das cobranças e devolução proporcional do período pago não usado;
     - roteiro do dia da virada em `virada/LEIAME.md`.
-  - **Falta:** tirar a conta de teste de `FREEMIUM_TESTE_CONTAS` quando não precisar mais; texto da ficha da loja; novo build com as correções do app; decidir quando promover a 1.5.0 à produção (lançamento gradual), antes da virada.
+  - ✅ **Texto da ficha da loja (07/12/2026):** aprovado pelo Evandro, guardado em `marketing/play-store/textos-da-loja-freemium.md` (fora do Git). Colar só no dia da virada, depois de mudar o preço.
+  - ✅ **Segurança dos dados (07/12/2026):** acrescentado "Informações financeiras → Histórico de compras" (coletado, não compartilhado, não efêmero, opcional, finalidades: funcionalidade do app e gerenciamento de conta). Salvo; vai para a revisão junto com a 1.5.0.
+  - ⚠️ **Conferir depois (decisão do Evandro):** na visualização da Segurança dos dados, "Dados coletados" mostra só o histórico de compras, mas a etapa 4 tem também nome, e-mail, IDs de usuários, conteúdo gerado pelo usuário e IDs do dispositivo. Talvez tenham sido marcados como "efêmeros" na primeira declaração; revisar as respostas de cada um.
+  - 🎉 **Virada feita em 07/12/2026, às 16h55 (`FREEMIUM_DESDE = "2026-12-07T19:55:00Z"`):** servidor publicado (versão `31757191`), com a conta de teste retirada de `FREEMIUM_TESTE_CONTAS`; termos de uso Freemium publicados (`public/termos.html` e `TERMOS_DE_USO.md`, data 7 de dezembro de 2026); app web e site com os planos publicados.
+  - **Falta (Evandro, no Play Console):** mudar o preço do app para **grátis** (não tem volta) e colar a descrição de `marketing/play-store/textos-da-loja-freemium.md`. Depois, conferir: conta antiga vê "Premium vitalício"; conta nova vê "Grátis · Conheça o Premium"; a web bloqueia quem é grátis, mas deixa excluir a conta.
+  - **Atenção:** quem comprar o app pago entre 16h55 e a hora em que o preço grátis valer na loja, e criar a conta depois, deve ganhar o vitalício pela data de instalação (enviada pela 1.5.0); convém conferir essas contas depois.
 
-**Status:** etapas 1 a 3 feitas; **etapa 4: teste de compra aprovado**; faltam os documentos e o build final.
+**Status:** etapas 1 a 3 feitas; **etapa 4: teste de compra aprovado**; documentos e texto da loja prontos; build final (versionCode 7) publicado no teste interno e aprovado no celular do Evandro em 07/12/2026 (menu, botão novo, uso normal e sincronização com a web); aprovado e publicado na produção (100%) no mesmo dia.
 
 ---
 
@@ -349,6 +354,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 | ~15/11/2026 | Convite enviado. 12 testadores ativos: começa a contagem dos 14 dias. Status de comerciante declarado. |
 | 28/11/2026 | 14 dias cumpridos. **Pedido de acesso à produção enviado** (10h40). Decisão: Workers Paid só depois. Freemium anotado como próximo projeto. |
 | 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **publicada na Play Store** (Brasil, 100%), às 17h53. Aviso de conta nova (push para o Evandro) publicado no servidor. |
+| 07/12/2026 | Versão **1.5.0 (7)** aprovada e publicada na produção (100%). 🎉 **Virada do Freemium às 16h55**: o Avia passa a ser grátis com o Avia Premium; quem já tinha conta vira Premium vitalício. |
 | 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 **aprovada e publicada** na produção no mesmo dia (100%). Todas as decisões do Freemium tomadas. **Site de apresentação** no ar em edsavia.com.br; o app web mudou para **app.edsavia.com.br**. |
 
 ---
