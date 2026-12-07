@@ -24,11 +24,11 @@ App de **agenda, tarefas e lembretes** em português. A pessoa fala ou digita ("
 | Área | Situação |
 |---|---|
 | Código | `master` = `origin/master`. Versão **1.4.0** no código (as 8 melhorias, a cor azul e as correções do Expo). Testada com o APK `preview` (build `75df9fd0`) no celular do Evandro em 05/12/2026: aprovada. |
-| Servidor (Worker `avia-api`) | Publicado em 06/12/2026 (versão `d733f135`, com a lista de contas de teste vazia; antes `10973e47`): **Freemium etapa 2** (Premium, assinaturas e bloqueios, todos desligados até a virada). Antes: 05/12 (`3ccadf95`), correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
+| Servidor (Worker `avia-api`) | Publicado em 06/12/2026 (versão `66318a8e`: com 1 conta de teste em `FREEMIUM_TESTE_CONTAS` e a reconferência imediata da assinatura vencida; antes `d733f135` e `10973e47`): **Freemium etapa 2** (Premium, assinaturas e bloqueios, todos desligados até a virada). Antes: 05/12 (`3ccadf95`), correção da sincronização, apelido e sugestão de e-mails. Compatível com o app 1.3.0. |
 | Banco (D1 `avia-db`) | Migrações até a **0025** aplicadas e registradas (0025 em 06/12/2026: colunas `app_instalado_em` e `premium_vitalicio` em `usuarios` e a tabela `assinaturas`). Nenhuma pendente. |
 | Site (Cloudflare Pages, projeto `avia`) | Publicado em 05/12/2026 com o código da 1.4.0 (cor azul, melhorias). |
 | Site de apresentação (landing) | **No ar em edsavia.com.br desde 05/12/2026** (projeto Pages **`avia-site`**, separado do app). Pasta `site/`, HTML/CSS/JS puro, sem rastreamento, 12 prints em `site/telas/`. Monta com `node scripts/montar-site.js` (copia as páginas legais oficiais de `public/`), vê com `npm run site:ver` e publica com `npm run deploy:site` (roda de dentro de `dist-site/`, para **não** levar a pasta `functions/` do app). Os cabeçalhos de segurança ficam em `site/_headers`. Tem um `sw.js` que apaga a cópia antiga do app guardada nos navegadores. Links "Entrar" levam a app.edsavia.com.br. |
-| Build Android | AAB de produção **1.4.0 (versionCode 5)**, build EAS `7451c2a0`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). A anterior era a 1.3.0 (4), build `4514342f`. |
+| Build Android | 🆕 AAB de produção **1.5.0 (versionCode 6)**, build EAS `95c2accd` (06/12/2026, Freemium etapa 3): **só para o teste interno**, ainda não vai para a produção. Publicada na loja: AAB **1.4.0 (versionCode 5)**, build EAS `7451c2a0`, assinado com a chave certa (SHA-1 `AC:8D…98:1B`). A anterior era a 1.3.0 (4), build `4514342f`. |
 | Google Play | Faixa **"Teste fechado – Alpha"** (só Brasil): versão **4 (1.3.0) aprovada e publicada** em 13/11/2026. Lista "Testadores AVIA" com 34 e-mails. Link de convite: `https://play.google.com/apps/testing/com.avia.app` |
 | Testadores | Convite enviado. Em 17/11/2026: 16 aquisições (R$ 22,40 de receita) e **12 testadores participando continuamente há 2 dias** (contagem iniciada por volta de 15/11). |
 | Status de comerciante | **Declarado** (concluído pelo Evandro até 17/11/2026). |
@@ -307,7 +307,18 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
   - **Contas de teste:** `FREEMIUM_TESTE_CONTAS` em `worker/wrangler.toml` (ids separados por vírgula). Para elas o servidor age como se a virada já tivesse acontecido e elas não fossem vitalícias. Testado no banco local.
   - **Também entrou:** correção do campo de senha (largura) e o login web com largura máxima.
 
-**Status:** etapas 1 e 2 feitas; **etapa 3 publicada no servidor e na web, build 1.5.0 gerado**. Próximo: etapa 4 (teste interno no Play, criar a assinatura e testar a compra).
+- 🔨 **Etapa 4 (teste interno e assinatura), em andamento desde 06/12/2026:**
+  - ✅ 1.5.0 (versão 6) publicada no **Teste interno** do Play, só para a lista **"Interno - Evandro"** (o e-mail do celular do Evandro). Instalada e aberta no celular dele: sem diferença visível, como esperado antes da virada.
+  - ✅ Assinatura **`avia_premium`** ("Avia Premium") criada, com 4 benefícios. Planos básicos **`mensal`** (BRL 1,99, carência de 7 dias) e **`anual`** (BRL 19,90, carência de 14 dias), **só no Brasil, ambos ativos**. Ninguém consegue comprar sem querer: a tela de assinatura só aparece para contas de teste ou depois da virada.
+  - ✅ **Teste feito em 06/12/2026** com a conta descartável "Teste Premium" (em `FREEMIUM_TESTE_CONTAS`): cadeados, compra de teste do mensal, troca para o anual (a compra antiga ficou marcada como substituída) e confirmação (acknowledge) pelo servidor. Tudo funcionou.
+  - ✅ **Correções depois do teste (06/12/2026):**
+    - servidor (publicado, `66318a8e`): assinatura vencida e ainda não conferida depois do vencimento é conferida com o Google na hora (antes, quem renovava podia ficar até 1 hora como "Grátis");
+    - app (no código, **sem build**, decisão do Evandro): todo toque no menu fecha o menu; espaço embaixo do botão "Assinar" para não ficar atrás da barra do Android. Entram no próximo build da 1.5.0.
+  - ✅ **Site com os planos (06/12/2026), guardado para o dia da virada** (decisão do Evandro: não publicar antes, porque o app ainda é pago): seção "Planos" em `site/index.html` (Grátis × Premium, Premium vitalício e perguntas frequentes), link "Planos" no menu, selos "⭐ Premium" nos recursos e "Grátis para Android" no topo. **No dia da virada:** `npm run deploy:site`.
+  - ✅ **Capturas novas da loja (06/12/2026):** 8 imagens 1080×1920 com fundo azul e frase, em `marketing/play-store/prontos para a loja/` (com o ícone e o banner azuis). Ícone e capturas enviados para revisão no Play Console em 06/12/2026 ("Alterações em análise").
+  - **Falta:** tirar a conta de teste de `FREEMIUM_TESTE_CONTAS` quando não precisar mais; documentos (termos, privacidade, ficha da loja); novo build com as correções do app; decidir quando promover a 1.5.0 à produção (lançamento gradual), antes da virada.
+
+**Status:** etapas 1 a 3 feitas; **etapa 4: teste de compra aprovado**; faltam os documentos e o build final.
 
 ---
 

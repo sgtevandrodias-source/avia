@@ -101,6 +101,13 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
   );
   const rotaAtiva = props.state.routeNames[props.state.index];
   const insets = useSafeAreaInsets();
+  // Todo toque no menu fecha o menu: também ao tocar na tela em que já se está
+  // e ao abrir uma tela por cima (Contas, Avia Premium), para ele não estar
+  // aberto na volta.
+  const irPara = (rota: string) => {
+    props.navigation.closeDrawer();
+    props.navigation.navigate(rota);
+  };
 
   return (
     <View style={styles.drawerRaiz}>
@@ -109,7 +116,7 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
         // Ponto mais visível/frequente pra saber com que e-mail está logado
         // (o Drawer é aberto o tempo todo) — tocar abre a tela de contas,
         // ponto de entrada natural pra trocar ou adicionar outra conta.
-        <Pressable style={styles.contaAtiva} onPress={() => props.navigation.navigate('Contas')}>
+        <Pressable style={styles.contaAtiva} onPress={() => irPara('Contas')}>
           <Avatar nome={usuario.nome} email={usuario.email} fotoUrl={usuario.fotoUrl} tamanho={40} />
           <View style={styles.contaAtivaInfo}>
             <Text style={styles.contaAtivaNome} numberOfLines={1}>
@@ -122,7 +129,7 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
             {statusPremium.freemiumAtivo && (
               <Pressable
                 style={[styles.seloPremium, !statusPremium.premium && styles.seloGratis]}
-                onPress={() => props.navigation.navigate('Premium')}
+                onPress={() => irPara('Premium')}
                 accessibilityRole="button"
               >
                 <Text style={[styles.seloPremiumTexto, !statusPremium.premium && styles.seloGratisTexto]}>
@@ -153,7 +160,7 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
           <Pressable
             key={item.rota}
             style={[styles.itemMenu, ativo && styles.itemMenuAtivo]}
-            onPress={() => props.navigation.navigate(item.rota)}
+            onPress={() => irPara(item.rota)}
           >
             <Text style={styles.itemIcone}>{item.icone}</Text>
             <Text style={[styles.itemLabel, ativo && styles.itemLabelAtivo]}>{item.label}</Text>
@@ -166,7 +173,7 @@ function ConteudoDrawer(props: DrawerContentComponentProps) {
         );
       })}
       {statusPremium.freemiumAtivo && (
-        <Pressable style={styles.itemMenu} onPress={() => props.navigation.navigate('Premium')}>
+        <Pressable style={styles.itemMenu} onPress={() => irPara('Premium')}>
           <Text style={styles.itemIcone}>⭐</Text>
           <Text style={styles.itemLabel}>Avia Premium</Text>
         </Pressable>

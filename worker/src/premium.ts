@@ -505,7 +505,11 @@ export async function reconferirSeNecessario(env: EnvPremium, usuarioId: string)
   const venceu = expira <= agora;
   // Assinatura vencida há mais de 30 dias e já conferida depois disso: não volta sozinha.
   if (venceu && conferida > expira + 30 * UM_DIA_MS) return;
-  const precisa = venceu ? agora - conferida > UMA_HORA_MS : agora - conferida > UM_DIA_MS;
+  // Vencida e ainda não conferida depois do vencimento: confere na hora (a
+  // renovação acontece no vencimento). Depois disso, no máximo 1 vez por hora.
+  const precisa = venceu
+    ? conferida <= expira || agora - conferida > UMA_HORA_MS
+    : agora - conferida > UM_DIA_MS;
   if (!precisa) return;
   try {
     await conferirEGravar(env, usuarioId, assinatura.purchase_token);

@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRoute } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
@@ -33,6 +34,7 @@ export function AssinaturaScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => criarEstilos(colors), [colors]);
   const route = useRoute<any>();
+  const insets = useSafeAreaInsets();
   const mensagem: string | undefined = route.params?.mensagem;
   const { status, assinar, restaurar, situacaoCompra, erroCompra } = usePremium();
   const [planos, setPlanos] = useState<OfertaPlano[] | null>(compraDisponivel ? null : []);
@@ -77,7 +79,11 @@ export function AssinaturaScreen() {
   const cancelada = status.assinatura?.estado === 'SUBSCRIPTION_STATE_CANCELED';
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.conteudo}>
+    <ScrollView
+      style={styles.container}
+      // Espaço da barra de navegação do Android, para o botão Assinar ficar todo visível.
+      contentContainerStyle={[styles.conteudo, { paddingBottom: 48 + insets.bottom }]}
+    >
       <Text style={styles.estrela}>⭐</Text>
       <Text style={styles.titulo}>Avia Premium</Text>
 
