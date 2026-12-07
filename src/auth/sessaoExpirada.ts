@@ -7,7 +7,11 @@
 // acesso direto à API (web), que não têm acesso ao contexto. Quem decide o
 // que mostrar é o AuthContext, que registra o ouvinte.
 
-type Ouvinte = () => void;
+//
+// O servidor diz o motivo no campo "codigo" (worker/src/index.ts, autenticar):
+// "conta_excluida", "sessao_encerrada" (o dono saiu dos outros aparelhos ou
+// trocou a senha) ou "sessao_invalida" (venceu). Servidor antigo: sem código.
+type Ouvinte = (codigo: string | null) => void;
 
 let ouvinte: Ouvinte | null = null;
 // Um aviso por sessão: o polling de 20s não pode empilhar alertas.
@@ -17,11 +21,21 @@ export function aoExpirarSessao(fn: Ouvinte | null): void {
   ouvinte = fn;
 }
 
-/** Chamar com toda resposta do servidor que usou o token da sessão ativa. */
+/** Chamar com toda resposta do servidor que usou o token da sessão ativa, ANTES de ler o corpo dela. */
 export function conferirRespostaDaSessao(resposta: Response): void {
   if (resposta.status !== 401 || jaAvisado) return;
   jaAvisado = true;
-  ouvinte?.();
+  let copia: Response;
+  try {
+    copia = resposta.clone();
+  } catch {
+    ouvinte?.(null);
+    return;
+  }
+  copia
+    .json()
+    .then((dados: { codigo?: unknown } | null) => ouvinte?.(typeof dados?.codigo === 'string' ? dados.codigo : null))
+    .catch(() => ouvinte?.(null));
 }
 
 /** Chamar sempre que o aparelho passar a usar um token novo (login, troca de conta, troca de senha). */

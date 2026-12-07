@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
 import { decidirEventosAoSair } from '../agenda/agenda';
 import { useAuth } from '../auth/AuthContext';
 import { useTheme } from '../theme/ThemeContext';
@@ -12,7 +11,23 @@ import { avisar } from '../utils/confirm';
 export function ExcluirContaScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => criarEstilos(colors), [colors]);
-  const navigation = useNavigation<any>();
+  return (
+    <SafeAreaView style={styles.container} edges={['bottom']}>
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <ExcluirContaConteudo />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+/**
+ * O formulário de exclusão, sem a tela em volta: também aparece na tela de
+ * bloqueio da versão web (src/premium/BloqueioWeb.tsx), para quem é grátis
+ * conseguir excluir a conta pelo navegador depois da virada do Freemium.
+ */
+export function ExcluirContaConteudo() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => criarEstilos(colors), [colors]);
   const { usuario, excluirConta } = useAuth();
   const [emailDigitado, setEmailDigitado] = useState('');
   const [excluindo, setExcluindo] = useState(false);
@@ -35,8 +50,7 @@ export function ExcluirContaScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+    <>
         <Text style={styles.aviso}>Isso é irreversível</Text>
         <Text style={styles.texto}>
           Excluir a conta apaga definitivamente do servidor, pra sempre: todas as tarefas e categorias, o histórico
@@ -73,8 +87,7 @@ export function ExcluirContaScreen() {
             <Text style={styles.botaoExcluirTexto}>Excluir conta definitivamente</Text>
           )}
         </Pressable>
-      </ScrollView>
-    </SafeAreaView>
+    </>
   );
 }
 

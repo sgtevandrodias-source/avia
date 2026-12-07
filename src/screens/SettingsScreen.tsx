@@ -16,6 +16,7 @@ import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { avisar, confirmar } from '../utils/confirm';
 import { CampoSenha } from '../components/CampoSenha';
+import { SairDosOutrosAparelhos } from '../components/SairDosOutrosAparelhos';
 import { usePremium } from '../premium/PremiumContext';
 
 const EMAIL_CONTATO = 'edsideasfactory@gmail.com';
@@ -167,6 +168,7 @@ export function SettingsScreen() {
       <Pressable style={styles.linkExcluirConta} onPress={() => navigation.navigate('ExcluirConta')}>
         <Text style={styles.linkExcluirContaTexto}>Excluir conta e todos os dados</Text>
       </Pressable>
+      <SairDosOutrosAparelhos />
 
       <Text style={styles.secao}>Como quer ser chamado?</Text>
       <View style={styles.cartaoSenha}>

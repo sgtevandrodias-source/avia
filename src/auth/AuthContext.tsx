@@ -55,6 +55,8 @@ interface AuthContextValue {
   loginComGoogle: () => Promise<void>;
   /** `senhaAtual` é obrigatória pra TROCAR a senha; vazia só na primeira senha de quem entra com Google. */
   definirSenha: (senha: string, senhaAtual?: string) => Promise<void>;
+  /** Desconecta todos os outros aparelhos e o site (celular perdido). Este continua conectado. */
+  encerrarOutrasSessoes: () => Promise<void>;
   logout: () => Promise<void>;
   alternarConta: (usuarioId: string) => Promise<void>;
   removerConta: (usuarioId: string) => Promise<void>;
@@ -161,12 +163,47 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // alguém logado; o ref evita registrar o ouvinte de novo a cada render.
   const usuarioRef = useRef<Usuario | null>(null);
   usuarioRef.current = usuario;
+  // Preenchido logo abaixo (removerConta é declarada depois deste efeito).
+  const removerContaRef = useRef<((usuarioId: string) => Promise<void>) | null>(null);
   useEffect(() => {
-    aoExpirarSessao(() => {
-      if (usuarioRef.current) avisarSessaoExpirada();
+    aoExpirarSessao((codigo) => {
+      const conta = usuarioRef.current;
+      if (!conta) return;
+      if (codigo === 'conta_excluida' || codigo === 'sessao_encerrada') {
+        apagarContaDesconectadaRemotamente(conta).catch(() => avisarSessaoExpirada());
+        return;
+      }
+      avisarSessaoExpirada();
     });
     return () => aoExpirarSessao(null);
   }, []);
+
+  /**
+   * Celular perdido: o dono excluiu a conta ou saiu dos outros aparelhos (de
+   * outro celular ou pelo site). Este aparelho apaga a cópia local da conta.
+   * Antes de apagar, confere de novo com o token ATUAL: uma resposta atrasada
+   * de outra conta (depois de trocar de conta) nunca apaga a conta errada.
+   */
+  async function apagarContaDesconectadaRemotamente(conta: Usuario): Promise<void> {
+    const resposta = await fetch(`${API_URL}/usuario`, {
+      headers: { Authorization: `Bearer ${obterTokenAtual()}` },
+    });
+    if (resposta.status !== 401) return;
+    const dados = (await resposta.json().catch(() => null)) as { codigo?: string } | null;
+    const codigo = dados?.codigo;
+    if (codigo !== 'conta_excluida' && codigo !== 'sessao_encerrada') {
+      avisarSessaoExpirada();
+      return;
+    }
+    if (usuarioRef.current?.id !== conta.id || !removerContaRef.current) return;
+    await removerContaRef.current(conta.id);
+    const mensagem =
+      codigo === 'conta_excluida'
+        ? `A conta ${conta.email} foi excluída. Por segurança, os dados dela foram apagados deste aparelho.`
+        : `A conta ${conta.email} foi desconectada deste aparelho por você, em outro aparelho ou no site. Por segurança, os dados dela foram apagados daqui. Para usar de novo, é só entrar: tudo volta do servidor.`;
+    if (Platform.OS === 'web') window.alert(mensagem);
+    else Alert.alert('Conta desconectada', mensagem);
+  }
 
   // Depois de restaurar sessão OU logar: se a conta tem criptografia
   // configurada no servidor mas este aparelho não tem a DEK em cache, marca
@@ -366,6 +403,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     [usuario, verificarCriptografia],
   );
+  removerContaRef.current = removerConta;
 
   const registrar = useCallback(
     async (email: string, senha: string, nome: string) => {
@@ -408,6 +446,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [salvar]);
 
+  /** Troca o token da conta ativa (o servidor emitiu um novo e invalidou os outros). */
+  const guardarTokenNovo = useCallback(
+    async (novoToken: string) => {
+      if (!usuario) return;
+      const estado = await lerContasSalvas();
+      await salvarContasSalvas({
+        ...estado,
+        contas: estado.contas.map((c) => (c.usuario.id === usuario.id ? { ...c, token: novoToken } : c)),
+      });
+      definirTokenAtual(novoToken);
+      reiniciarAvisoDeSessao();
+      setToken(novoToken);
+    },
+    [usuario],
+  );
+
   const definirSenha = useCallback(
     async (senha: string, senhaAtual?: string) => {
       setErro(null);
@@ -428,19 +482,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Na TROCA de senha o servidor desconecta todos os aparelhos e manda
       // uma sessão nova só pra este — sem guardá-la, este aparelho também
       // cairia na próxima sincronização.
-      if (typeof dados?.token === 'string' && usuario) {
-        const estado = await lerContasSalvas();
-        await salvarContasSalvas({
-          ...estado,
-          contas: estado.contas.map((c) => (c.usuario.id === usuario.id ? { ...c, token: dados.token } : c)),
-        });
-        definirTokenAtual(dados.token);
-        reiniciarAvisoDeSessao();
-        setToken(dados.token);
-      }
+      if (typeof dados?.token === 'string') await guardarTokenNovo(dados.token);
     },
-    [usuario],
+    [usuario, guardarTokenNovo],
   );
+
+  /**
+   * "Sair de todos os outros aparelhos" (ex.: celular perdido). Funciona
+   * também para quem só entra com Google. Os outros aparelhos apagam a cópia
+   * local desta conta na próxima vez que falarem com o servidor; este
+   * continua conectado com uma sessão nova.
+   */
+  const encerrarOutrasSessoes = useCallback(async () => {
+    const resposta = await fetch(`${API_URL}/usuario/encerrar-outras-sessoes`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${obterTokenAtual()}` },
+    });
+    const dados = await resposta.json().catch(() => null);
+    if (!resposta.ok || typeof dados?.token !== 'string') {
+      throw new Error(dados?.erro ?? 'Não foi possível desconectar os outros aparelhos.');
+    }
+    await guardarTokenNovo(dados.token);
+  }, [guardarTokenNovo]);
 
   /**
    * Apaga a conta DE VERDADE — servidor primeiro (item por item, categorias,
@@ -549,6 +612,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         login,
         loginComGoogle,
         definirSenha,
+        encerrarOutrasSessoes,
         logout,
         alternarConta,
         removerConta,

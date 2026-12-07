@@ -195,9 +195,13 @@ export async function exigePremium(request: Request, partes: string[]): Promise<
 
   // Uso pelo site (app.edsavia.com.br): só para Premium. Navegador sempre
   // manda o cabeçalho Origin; o app Android não manda. Ficam livres: ver o
-  // perfil (para o site mostrar "assine") e excluir a conta.
+  // perfil (para o site mostrar "assine") e a segurança da conta, para quem
+  // perdeu o celular: excluir a conta, trocar a senha e sair dos outros aparelhos.
   if (request.headers.get('Origin')) {
-    const livreNoSite = raiz === 'usuario' && !id && (metodo === 'GET' || metodo === 'DELETE');
+    const livreNoSite =
+      raiz === 'usuario' &&
+      ((!id && (metodo === 'GET' || metodo === 'DELETE')) ||
+        (metodo === 'POST' && (id === 'senha' || id === 'encerrar-outras-sessoes')));
     if (!livreNoSite) return 'A versão web é do Avia Premium.';
   }
 

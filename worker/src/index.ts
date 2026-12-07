@@ -530,15 +530,26 @@ async function gerarOcorrenciasSeNecessario(db: D1Database, usuarioId: string): 
   ultimaGeracao.set(usuarioId, { quando: agora, dia });
 }
 
-async function autenticar(request: Request, env: Env): Promise<string | null> {
+/**
+ * Por que a sessão foi recusada. O app usa isto para decidir se apaga a
+ * cópia local dos dados (celular perdido): só quando a conta foi excluída ou
+ * quando o dono encerrou as sessões dos outros aparelhos. Sessão vencida ou
+ * inválida NÃO apaga nada (pode haver tarefas ainda não enviadas).
+ */
+type MotivoRecusa = 'conta_excluida' | 'sessao_encerrada' | 'sessao_invalida';
+
+async function autenticar(
+  request: Request,
+  env: Env,
+): Promise<{ usuarioId: string; motivo?: undefined } | { usuarioId: null; motivo: MotivoRecusa }> {
   const token = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
-  if (!token) return null;
+  if (!token) return { usuarioId: null, motivo: 'sessao_invalida' };
 
   // (A antiga chave administrativa API_KEY, que dava acesso à conta
   // "legado", foi desativada — ela chegou a ir dentro de builds antigos.)
 
   const payload = await verificarJwt(token, env.JWT_SECRET);
-  if (!payload) return null;
+  if (!payload) return { usuarioId: null, motivo: 'sessao_invalida' };
 
   // Confere a conta no banco a cada chamada: recusa sessão de conta já
   // excluída e sessão emitida antes de uma troca de senha ("desconectar os
@@ -547,9 +558,11 @@ async function autenticar(request: Request, env: Env): Promise<string | null> {
   const conta = await env.DB.prepare('SELECT * FROM usuarios WHERE id = ?')
     .bind(payload.sub)
     .first<UsuarioRow>();
-  if (!conta) return null;
-  if (conta.sessoes_validas_desde && payload.iat < conta.sessoes_validas_desde) return null;
-  return payload.sub;
+  if (!conta) return { usuarioId: null, motivo: 'conta_excluida' };
+  if (conta.sessoes_validas_desde && payload.iat < conta.sessoes_validas_desde) {
+    return { usuarioId: null, motivo: 'sessao_encerrada' };
+  }
+  return { usuarioId: payload.sub };
 }
 
 /** Instante atual no formato do campo iat do JWT (segundos). */
@@ -1386,6 +1399,20 @@ async function tratarUsuario(request: Request, env: Env, usuarioId: string, rota
     return json({ ok: true, token });
   }
 
+  // POST /usuario/encerrar-outras-sessoes — "Sair de todos os outros
+  // aparelhos" (ex.: celular perdido). Funciona também para quem só entra com
+  // Google. Os outros aparelhos recebem 401 "sessao_encerrada" e o app apaga
+  // a cópia local da conta; este aparelho recebe um token novo.
+  if (rota === 'encerrar-outras-sessoes' && request.method === 'POST') {
+    const conta = await env.DB.prepare('SELECT * FROM usuarios WHERE id = ?').bind(usuarioId).first<UsuarioRow>();
+    if (!conta) return json({ erro: 'Não autorizado' }, 401);
+    await env.DB.prepare('UPDATE usuarios SET sessoes_validas_desde = ? WHERE id = ?')
+      .bind(agoraEmSegundos(), usuarioId)
+      .run();
+    const token = await criarJwt({ sub: conta.id, email: conta.email, nome: conta.nome }, env.JWT_SECRET);
+    return json({ ok: true, token });
+  }
+
   if (rota === 'cifra' && request.method === 'GET') {
     const row = await env.DB.prepare(
       'SELECT versao, kdf_iteracoes, salt_senha, dek_cifrada_por_senha, salt_recuperacao, dek_cifrada_por_recuperacao FROM cifra_usuario WHERE usuario_id = ?',
@@ -1474,10 +1501,11 @@ export default {
         return await tratarAuth(request, env, partes[1]);
       }
 
-      const usuarioId = await autenticar(request, env);
-      if (!usuarioId) {
-        return json({ erro: 'Não autorizado' }, 401);
+      const sessao = await autenticar(request, env);
+      if (sessao.usuarioId === null) {
+        return json({ erro: 'Não autorizado', codigo: sessao.motivo }, 401);
       }
+      const usuarioId = sessao.usuarioId;
 
       // Bloqueios do Freemium (src/premium.ts). Antes da virada não roda nada
       // disto: nenhuma leitura a mais no banco e nada muda para ninguém.
