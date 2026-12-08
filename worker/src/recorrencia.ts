@@ -46,6 +46,15 @@ export function proximaDataRecorrencia(dataAtual: string, recorrencia: Recorrenc
 
 const MAX_GERACOES_POR_SERIE = 60;
 
+/**
+ * "Hoje" no horário de Brasília (UTC-3, sem horário de verão desde 2019).
+ * Os usuários do Avia estão no Brasil; usar o dia UTC fazia o dia "virar"
+ * às 21h.
+ */
+export function hojeNoBrasil(): string {
+  return paraString(new Date(Date.now() - 3 * 60 * 60 * 1000));
+}
+
 interface SerieRow {
   id: string;
   usuario_id: string;
@@ -65,8 +74,12 @@ interface SerieRow {
 }
 
 /**
- * Garante que toda série ativa do usuário tem as ocorrências geradas até
- * hoje. Roda no início de todo GET /items (barato: só faz trabalho de
+ * Garante que toda série ativa do usuário tem as ocorrências geradas até a
+ * PRÓXIMA depois de hoje (regra do Evandro, 08/12/2026): sempre existe uma
+ * repetição à frente. Aniversário criado em 08/12/2026 já mostra o de
+ * 08/12/2027; quando chega 08/12/2027, aparece o de 2028. Tarefa diária de
+ * hoje já mostra a de amanhã. Assim os avisos antecipados (até 1 semana
+ * antes) funcionam em todas as repetições. Roda no início de todo GET /items (barato: só faz trabalho de
  * verdade quando alguma série está atrasada) e de novo no cron mensal, como
  * reforço. Idempotente: usa serie_chave + data como identidade (protegido
  * também por UNIQUE INDEX no D1, migration 0010) — mesmo que essa função
@@ -75,7 +88,7 @@ interface SerieRow {
  * de duplicar.
  */
 export async function gerarOcorrenciasPendentesNoServidor(db: D1Database, usuarioId: string): Promise<void> {
-  const hojeStr = paraString(new Date());
+  const hojeStr = hojeNoBrasil();
 
   const { results: series } = await db
     .prepare('SELECT * FROM series_recorrentes WHERE usuario_id = ? AND ativa = 1')
@@ -96,7 +109,7 @@ export async function gerarOcorrenciasPendentesNoServidor(db: D1Database, usuari
         .prepare('SELECT MAX(data) as maior FROM items WHERE usuario_id = ? AND serie_chave = ? AND excluido = 0')
         .bind(usuarioId, serie.id)
         .first<{ maior: string | null }>();
-      const ontem = new Date();
+      const ontem = paraData(hojeStr);
       ontem.setUTCDate(ontem.getUTCDate() - 1);
       dataAtual = maior?.maior ?? paraString(ontem);
     }
@@ -105,7 +118,8 @@ export async function gerarOcorrenciasPendentesNoServidor(db: D1Database, usuari
     let bookmarkAvancou = false;
 
     while (geracoes < MAX_GERACOES_POR_SERIE) {
-      if (dataAtual >= hojeStr) break;
+      // Para quando a última gerada já está DEPOIS de hoje: é a "uma à frente".
+      if (dataAtual > hojeStr) break;
 
       const proximaData = proximaDataRecorrencia(dataAtual, serie.recorrencia);
       if (!proximaData) break;

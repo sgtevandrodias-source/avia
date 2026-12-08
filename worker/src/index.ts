@@ -1,6 +1,6 @@
 import { criarJwt, hashSenha, verificarGoogleIdToken, verificarJwt, verificarSenha } from './auth';
 import { semearCategoriasPadrao } from './categoriasPadrao';
-import { gerarOcorrenciasPendentesNoServidor } from './recorrencia';
+import { gerarOcorrenciasPendentesNoServidor, hojeNoBrasil } from './recorrencia';
 import { arquivarItensAntigos } from './arquivamento';
 import { apagarPensamentosDaConta, tratarPensamentos } from './pensamentos';
 import { apagarTransferenciasDaConta, itensQueSairamDaConta, tratarTransferencias } from './transferencias';
@@ -386,6 +386,83 @@ async function sincronizarSerieDaRaiz(db: D1Database, item: ItemApi, usuarioId: 
     .run();
 }
 
+/**
+ * Regra do Evandro (08/12/2026): sempre existe uma repetição à frente (ver
+ * recorrencia.ts), e ela tem que seguir a configuração mais recente. Quando
+ * qualquer ocorrência de uma série é gravada (a raiz ou uma gerada):
+ *   - com repetição: o modelo da série e as próximas ocorrências PENDENTES
+ *     (datas depois desta) passam a ter os mesmos título, categoria,
+ *     horários, aviso antecipado e prioridade. Ex.: mudou o aviso do
+ *     aniversário deste ano de "1 semana antes" para "1 dia antes", e o do
+ *     ano que vem (já criado) muda junto;
+ *   - sem repetição (a pessoa desligou): as próximas pendentes que já tinham
+ *     sido criadas à frente são apagadas, porque a série parou.
+ * Só grava o que mudou, para não gerar sincronização à toa a cada "feito".
+ */
+async function levarConfiguracaoParaAsProximas(db: D1Database, item: ItemApi, usuarioId: string): Promise<void> {
+  if (item.excluido || !item.data) return;
+  const serieId = item.origemRecorrenciaId ?? item.id;
+  const serie = await db
+    .prepare('SELECT id, ativa FROM series_recorrentes WHERE id = ? AND usuario_id = ?')
+    .bind(serieId, usuarioId)
+    .first<{ id: string; ativa: number }>();
+  if (!serie) return;
+  const agora = new Date().toISOString();
+
+  if (item.recorrencia === 'nenhuma') {
+    await db
+      .prepare(
+        `UPDATE items SET excluido = 1, atualizado_em = ?
+         WHERE usuario_id = ? AND serie_chave = ? AND id != ? AND data > ? AND status = 'pendente' AND excluido = 0`,
+      )
+      .bind(agora, usuarioId, serieId, item.id, item.data)
+      .run();
+    ultimaGeracao.delete(usuarioId);
+    return;
+  }
+  if (!serie.ativa) return;
+
+  const prioridade = item.prioridade ? 1 : 0;
+  // Ocorrência gerada (não a raiz): o modelo da série também segue a edição.
+  if (item.origemRecorrenciaId) {
+    await db
+      .prepare(
+        `UPDATE series_recorrentes SET
+           titulo = ?1, texto_original = ?2, categoria = ?3, tipo_horario = ?4, hora_compromisso = ?5,
+           hora_limite = ?6, lembrete_offset_minutos = ?7, prioridade = ?8, atualizado_em = ?9
+         WHERE id = ?10 AND usuario_id = ?11 AND (
+           titulo IS NOT ?1 OR texto_original IS NOT ?2 OR categoria IS NOT ?3 OR tipo_horario IS NOT ?4
+           OR hora_compromisso IS NOT ?5 OR hora_limite IS NOT ?6 OR lembrete_offset_minutos IS NOT ?7
+           OR prioridade IS NOT ?8)`,
+      )
+      .bind(
+        item.titulo, item.textoOriginal, item.categoria, item.tipoHorario, item.horaCompromisso,
+        item.horaLimite, item.lembreteOffsetMinutos, prioridade, agora, serieId, usuarioId,
+      )
+      .run();
+  }
+
+  await db
+    .prepare(
+      `UPDATE items SET
+         titulo = ?1, texto_original = ?2, categoria = ?3, tipo_horario = ?4, hora_compromisso = ?5,
+         hora_limite = ?6, lembrete_offset_minutos = ?7, prioridade = ?8, atualizado_em = ?9
+       WHERE usuario_id = ?10 AND serie_chave = ?11 AND id != ?12 AND data > ?13
+         AND status = 'pendente' AND excluido = 0 AND (
+           titulo IS NOT ?1 OR texto_original IS NOT ?2 OR categoria IS NOT ?3 OR tipo_horario IS NOT ?4
+           OR hora_compromisso IS NOT ?5 OR hora_limite IS NOT ?6 OR lembrete_offset_minutos IS NOT ?7
+           OR prioridade IS NOT ?8)`,
+    )
+    .bind(
+      item.titulo, item.textoOriginal, item.categoria, item.tipoHorario, item.horaCompromisso,
+      item.horaLimite, item.lembreteOffsetMinutos, prioridade, agora, usuarioId, serieId, item.id, item.data,
+    )
+    .run();
+  // Série nova ou alterada: gera a próxima já no próximo GET /items, sem
+  // esperar o intervalo de 10 minutos.
+  ultimaGeracao.delete(usuarioId);
+}
+
 // Upsert com resolucao "last write wins": só grava se o registro não existir
 // ou se o timestamp `atualizadoEm` recebido for mais recente (ou igual) que o armazenado.
 async function upsertComLWW(
@@ -462,6 +539,7 @@ async function upsertComLWW(
   }
 
   await sincronizarSerieDaRaiz(db, item, usuarioId);
+  await levarConfiguracaoParaAsProximas(db, item, usuarioId);
   await sincronizarConclusaoCompartilhamentos(db, item.id, usuarioId, item.status === 'feito');
 
   return { item, aplicado: true };
@@ -1655,9 +1733,19 @@ export default {
           .run();
         // Se o item excluído era raiz de uma série, desativa a série — não
         // faz sentido continuar gerando ocorrências de uma série sem raiz.
-        await env.DB.prepare('UPDATE series_recorrentes SET ativa = 0, atualizado_em = ? WHERE id = ? AND usuario_id = ?')
+        const desativada = await env.DB.prepare('UPDATE series_recorrentes SET ativa = 0, atualizado_em = ? WHERE id = ? AND usuario_id = ?')
           .bind(agora, id, usuarioId)
           .run();
+        // E apaga a repetição que já estava criada à frente (depois de hoje),
+        // senão ela continuaria aparecendo de uma série que acabou.
+        if (desativada.meta.changes) {
+          await env.DB.prepare(
+            `UPDATE items SET excluido = 1, atualizado_em = ?
+             WHERE usuario_id = ? AND serie_chave = ? AND data > ? AND status = 'pendente' AND excluido = 0`,
+          )
+            .bind(agora, usuarioId, id, hojeNoBrasil())
+            .run();
+        }
         return json({ ok: true });
       }
 

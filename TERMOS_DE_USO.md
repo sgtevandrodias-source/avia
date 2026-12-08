@@ -4,7 +4,7 @@
 
 > Rascunho técnico: revisar com um advogado antes de considerar definitivo.
 
-**Última atualização:** 7 de dezembro de 2026
+**Última atualização:** 8 de dezembro de 2026
 
 Estes termos explicam as regras para usar o aplicativo **Avia** (Android e versão web em app.edsavia.com.br). Ao criar uma conta ou usar o app, você concorda com eles. Como tratamos seus dados está na [Política de Privacidade](https://edsavia.com.br/privacidade).
 
@@ -43,10 +43,11 @@ Se isso acontecer, podemos suspender ou encerrar a conta envolvida.
 
 ## 5. Planos, preço e pagamento
 
-**Grátis:** o app Android é grátis para baixar e usar, sem anúncios. No plano grátis você tem tarefas e lembretes à vontade, criação por voz ou texto, avisos, repetição, categorias, calendário, prioridade, busca, uso sem internet e criptografia opcional.
+**Grátis:** o app Android é grátis para baixar e usar, sem anúncios. No plano grátis você tem tarefas e lembretes à vontade, criação por texto, criação por voz (até 3 lembretes por dia no app Android), avisos, repetição, categorias, calendário, prioridade, busca, uso sem internet e criptografia opcional.
 
 **Avia Premium:** assinatura opcional que libera, além de tudo do plano grátis:
 
+- criar lembretes por voz sem limite diário;
 - escolher como o app chama você;
 - compartilhar compromissos e receber compromissos de outras pessoas;
 - mover (transferir) tarefas para outra conta do Avia;
