@@ -17,6 +17,9 @@ import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
 import { categoriaInfo } from '../types/item';
 import { avisar } from '../utils/confirm';
+import { useAuth } from '../auth/AuthContext';
+import { usePremium } from '../premium/PremiumContext';
+import { LIMITE_VOZ_GRATIS, registrarUsoDeVoz, usosDeVozHoje } from '../premium/limiteVoz';
 
 const CHAVE_DICA_CAPTURA = 'dicaCapturaVista';
 
@@ -32,6 +35,31 @@ export function CapturaRapida() {
   const escalaPulso = useRef(new Animated.Value(1)).current;
   const { adicionarItem } = useItems();
   const navigation = useNavigation<any>();
+
+  // Plano Grátis: 3 lembretes por voz por dia (ver premium/limiteVoz.ts).
+  const { usuario } = useAuth();
+  const { status, exigirPremium } = usePremium();
+  const vozLimitada = status.freemiumAtivo && !status.premium;
+  // Guarda também o dia: se o app ficar aberto de um dia para o outro, a
+  // contagem velha deixa de valer sozinha.
+  const [usosVoz, setUsosVoz] = useState({ dia: '', usos: 0 });
+  const veioDaVozRef = useRef(false);
+  const diaDeHoje = format(new Date(), 'yyyy-MM-dd');
+  const usosHoje = usosVoz.dia === diaDeHoje ? usosVoz.usos : 0;
+  const vozEsgotada = vozLimitada && usosHoje >= LIMITE_VOZ_GRATIS;
+
+  useEffect(() => {
+    if (!usuario?.id || !vozLimitada) return;
+    usosDeVozHoje(usuario.id).then((usos) => setUsosVoz({ dia: format(new Date(), 'yyyy-MM-dd'), usos }));
+  }, [usuario?.id, vozLimitada]);
+
+  const contarUsoDeVoz = async () => {
+    if (!veioDaVozRef.current) return;
+    veioDaVozRef.current = false;
+    if (!vozLimitada || !usuario?.id) return;
+    const usos = await registrarUsoDeVoz(usuario.id);
+    setUsosVoz({ dia: format(new Date(), 'yyyy-MM-dd'), usos });
+  };
 
   // Dica de primeiro uso: só aparece se ninguém nunca interagiu com a
   // captura rápida antes nesse aparelho — some sozinha assim que o usuário
@@ -69,6 +97,7 @@ export function CapturaRapida() {
     setOuvindo(false);
     const transcricaoFinal = transcricaoRef.current.trim();
     if (transcricaoFinal) {
+      veioDaVozRef.current = true;
       setResultado(parseItem(transcricaoFinal, categorias));
     }
   });
@@ -90,6 +119,7 @@ export function CapturaRapida() {
   const lidarComSubmit = () => {
     const textoLimpo = texto.trim();
     if (!textoLimpo) return;
+    veioDaVozRef.current = false; // digitado: não conta no limite de voz
     setResultado(parseItem(textoLimpo, categorias));
   };
 
@@ -105,6 +135,13 @@ export function CapturaRapida() {
 
   const aoEncostarNoMic = () => {
     inicioToqueRef.current = Date.now();
+    if (vozEsgotada && !ouvindo) {
+      ligouNesteToqueRef.current = false;
+      exigirPremium(
+        `Você já criou ${LIMITE_VOZ_GRATIS} lembretes por voz hoje, o limite do plano Grátis. Amanhã tem mais, ou assine o Avia Premium para usar a voz à vontade. Digitar continua liberado.`,
+      );
+      return;
+    }
     if (ouvindo) {
       // Já estava ouvindo (modo toque): este toque serve pra parar, ao soltar.
       ligouNesteToqueRef.current = false;
@@ -116,6 +153,7 @@ export function CapturaRapida() {
 
   const aoSoltarMic = () => {
     if (!ligouNesteToqueRef.current) {
+      if (!ouvindo) return;
       ExpoSpeechRecognitionModule.stop();
       return;
     }
@@ -145,6 +183,7 @@ export function CapturaRapida() {
   const confirmar = async () => {
     if (!resultado) return;
     await adicionarItem(resultado.item);
+    contarUsoDeVoz();
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setTexto('');
     setResultado(null);
@@ -152,12 +191,14 @@ export function CapturaRapida() {
 
   const editarManualmente = () => {
     if (!resultado) return;
+    contarUsoDeVoz();
     setTexto('');
     setResultado(null);
     navigation.navigate('DetalheItem', { rascunho: resultado.item });
   };
 
   const cancelar = () => {
+    veioDaVozRef.current = false;
     setResultado(null);
   };
 
@@ -218,7 +259,20 @@ export function CapturaRapida() {
           </Pressable>
         </View>
       )}
-      <View style={styles.wrapper}>
+      {vozLimitada && !ouvindo && (
+        <Pressable
+          style={styles.limiteVoz}
+          onPress={() => exigirPremium('Com o Avia Premium, você cria lembretes por voz à vontade.')}
+          accessibilityRole="button"
+        >
+          <Text style={styles.limiteVozTexto}>
+            {vozEsgotada
+              ? `🔒 Voz: os ${LIMITE_VOZ_GRATIS} de hoje já foram usados · Premium libera à vontade`
+              : `🎙️ Voz grátis hoje: ${LIMITE_VOZ_GRATIS - usosHoje} de ${LIMITE_VOZ_GRATIS} restantes`}
+          </Text>
+        </Pressable>
+      )}
+      <View style={[styles.wrapper, vozLimitada && !ouvindo && styles.wrapperSemBorda]}>
         <TextInput
           style={styles.input}
           placeholder={
@@ -254,16 +308,19 @@ export function CapturaRapida() {
             onPressOut={aoSoltarMic}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel={ouvindo ? 'Parar ditado' : 'Ditar por voz: toque ou segure'}
+            accessibilityLabel={
+              ouvindo ? 'Parar ditado' : vozEsgotada ? 'Voz: limite de hoje usado' : 'Ditar por voz: toque ou segure'
+            }
           >
             <Animated.View
               style={[
                 styles.botaoMic,
                 ouvindo && styles.botaoMicAtivo,
+                vozEsgotada && styles.botaoMicBloqueado,
                 { transform: [{ scale: escalaPulso }] },
               ]}
             >
-              <Ionicons name="mic" size={22} color={colors.white} />
+              <Ionicons name={vozEsgotada ? 'lock-closed' : 'mic'} size={vozEsgotada ? 20 : 22} color={colors.white} />
             </Animated.View>
           </Pressable>
         ) : (
@@ -326,6 +383,25 @@ function criarEstilos(colors: Paleta) {
     backgroundColor: colors.urgentHoje,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  wrapperSemBorda: {
+    borderTopWidth: 0,
+  },
+  botaoMicBloqueado: {
+    backgroundColor: colors.textMuted,
+  },
+  limiteVoz: {
+    paddingHorizontal: 16,
+    paddingTop: 6,
+    paddingBottom: 2,
+    backgroundColor: colors.surface,
+    borderTopWidth: 1,
+    borderColor: colors.border,
+  },
+  limiteVozTexto: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.textSecondary,
   },
   botaoMicAtivo: {
     shadowColor: colors.urgentHoje,

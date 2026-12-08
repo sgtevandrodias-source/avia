@@ -14,6 +14,7 @@ import { usePremium } from '../premium/PremiumContext';
 import { abrirGerenciarAssinatura, buscarPlanos, compraDisponivel, type OfertaPlano, type Plano } from '../premium/compras';
 
 const BENEFICIOS: { icone: string; texto: string }[] = [
+  { icone: '🎙️', texto: 'Lembretes por voz à vontade (no Grátis, 3 por dia)' },
   { icone: '👋', texto: 'Escolher como o app te chama' },
   { icone: '🔗', texto: 'Compartilhar compromissos' },
   { icone: '📥', texto: 'Receber lembretes de outras pessoas' },
@@ -127,7 +128,7 @@ export function AssinaturaScreen() {
         ))}
       </View>
       {!status.premium && (
-        <Text style={styles.nota}>Tarefas, lembretes, voz, repetição, categorias e calendário continuam grátis.</Text>
+        <Text style={styles.nota}>Tarefas, lembretes, repetição, categorias e calendário continuam grátis, e a voz tem 3 lembretes por dia.</Text>
       )}
 
       {mostrarPlanos && !compraDisponivel && (

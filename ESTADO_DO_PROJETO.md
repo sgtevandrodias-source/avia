@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
+> **Última atualização:** 08/12/2026 (nova decisão: voz com limite de 3 lembretes por dia no Grátis, versão 1.6.0 com o código pronto e build `7094825b` em andamento). Antes, 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -334,6 +334,13 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
   - ✅ **Conferência (07/12/2026):** a conta do Evandro recebeu o aviso "Você é Avia Premium para sempre!" e o selo de vitalício; a versão web funciona para ele.
   - **Falta:** confirmar a aprovação do texto da loja; conferir com uma conta nova que aparece "Grátis · Conheça o Premium" e que a web bloqueia quem é grátis (mas deixa excluir a conta).
   - **Atenção:** quem comprar o app pago entre 16h55 e a hora em que o preço grátis valer na loja, e criar a conta depois, deve ganhar o vitalício pela data de instalação (enviada pela 1.5.0); convém conferir essas contas depois.
+
+- 🔨 **Versão 1.6.0: voz com limite no Grátis (decisão do Evandro, 08/12/2026).** No plano Grátis, **3 lembretes por voz por dia**; no Premium e para os vitalícios, sem limite. Digitar continua livre.
+  - **Código pronto (sem build):** `src/premium/limiteVoz.ts` (contagem por conta e por dia, guardada no aparelho) e `src/components/CapturaRapida.tsx` (linha "🎙️ Voz grátis hoje: X de 3 restantes"; ao esgotar, o microfone vira cadeado e abre a tela Avia Premium). Conta quando um lembrete que veio da voz é salvo (Confirmar ou Corrigir); ditar e cancelar não gasta. Tela Avia Premium com o benefício novo. `app.json` em 1.6.0.
+  - **Só no app:** a voz é reconhecida no próprio celular e não passa pelo servidor. Quem não atualizar continua com a voz livre. Reinstalar o app zera a contagem do dia (risco aceito).
+  - **Textos já ajustados no código, a publicar quando a 1.6.0 estiver na loja:** termos (`public/termos.html`, com `DATA_VOZ` a preencher e o `.md` a gerar), site (plano Grátis, plano Premium e pergunta frequente) e texto da loja (`marketing/play-store/textos-da-loja-freemium.md`).
+  - **Para testar:** a conta do Evandro é vitalícia, e uma conta nova criada no celular dele também viraria vitalícia (o app foi instalado antes da virada). Por isso a conta "Teste Premium" voltou para `FREEMIUM_TESTE_CONTAS` (servidor `f0824c57`, 08/12/2026); **tirar de novo depois do teste**.
+  - **Build:** AAB de produção 1.6.0 (versionCode 8), build EAS `7094825b` (08/12/2026), autorizado pelo Evandro. Caminho: teste interno → produção → publicar termos (`DATA_VOZ`), site e texto da loja.
 
 **Status:** 🎉 **Freemium no ar desde 07/12/2026, às 16h55.** Etapas 1 a 4 feitas; documentos e texto da loja prontos; build final (versionCode 7) publicado no teste interno e aprovado no celular do Evandro em 07/12/2026 (menu, botão novo, uso normal e sincronização com a web); aprovado e publicado na produção (100%) no mesmo dia.
 

@@ -12,7 +12,7 @@ FREEMIUM_DESDE = "2026-12-07T19:55:00Z"
 # Contas de teste do Freemium (ids separados por vírgula): para elas o
 # servidor age como se a virada já tivesse acontecido e elas não fossem
 # vitalícias. Serve para testar cadeados e compra antes da virada.
-FREEMIUM_TESTE_CONTAS = ""
+FREEMIUM_TESTE_CONTAS = "09c8466a-65ee-49d0-90ac-3bf5802966b7"
 
 [[d1_databases]]
 binding = "DB"
