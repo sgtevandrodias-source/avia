@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 08/12/2026 (1.6.0 com a voz limitada a 3 por dia no Grátis **publicada na produção, 100%**; termos e site atualizados; repetições "uma à frente" publicadas no servidor; falta o Evandro testar a voz e colar o texto novo da loja). Antes, 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
+> **Última atualização:** 09/12/2026 (🎉 **primeira assinatura real**: plano anual, comprada em 08/12 às 23h21, ativa e confirmada pelo servidor). Antes, 08/12/2026 (1.6.0 com a voz limitada a 3 por dia no Grátis **publicada na produção, 100%**; termos e site atualizados; repetições "uma à frente" publicadas no servidor; falta o Evandro testar a voz e colar o texto novo da loja). Antes, 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -351,6 +351,8 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 
 **Status:** 🎉 **Freemium no ar desde 07/12/2026, às 16h55.** Etapas 1 a 4 feitas; documentos e texto da loja prontos; build final (versionCode 7) publicado no teste interno e aprovado no celular do Evandro em 07/12/2026 (menu, botão novo, uso normal e sincronização com a web); aprovado e publicado na produção (100%) no mesmo dia.
 
+🎉 **Primeira assinatura real (08/12/2026, 23h21):** plano **anual**, conta nova (e-mail e senha), app instalado minutos antes. No servidor: ativa, confirmada com o Google (acknowledge), não é de teste, vence em 09/12/2027.
+
 ---
 
 ## 10. Histórico resumido
@@ -372,6 +374,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 | 29/11/2026 | **Google concede o acesso à produção.** Preço muda para R$ 4,90. Versão 4 (1.3.0) **publicada na Play Store** (Brasil, 100%), às 17h53. Aviso de conta nova (push para o Evandro) publicado no servidor. |
 | 07/12/2026 | Versão **1.5.0 (7)** aprovada e publicada na produção (100%). 🎉 **Virada do Freemium às 16h55**: o Avia passa a ser grátis com o Avia Premium; quem já tinha conta vira Premium vitalício. |
 | 08/12/2026 | Versão **1.6.0 (8)** publicada (100%): voz com limite de 3 lembretes por dia no Grátis. Servidor: as repetições passam a ter sempre a próxima criada ("uma à frente"), e os avisos antecipados voltam a funcionar em todas. |
+| 08/12/2026, 23h21 | 🎉 **Primeira assinatura real** do Avia Premium (plano anual). |
 | 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 **aprovada e publicada** na produção no mesmo dia (100%). Todas as decisões do Freemium tomadas. **Site de apresentação** no ar em edsavia.com.br; o app web mudou para **app.edsavia.com.br**. |
 
 ---
