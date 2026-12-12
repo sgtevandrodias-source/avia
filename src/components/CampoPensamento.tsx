@@ -19,6 +19,8 @@ interface Props {
   onCancelarEdicao: () => void;
   desabilitado?: boolean;
   salvando?: boolean;
+  /** Muda de valor quando a tela pede para abrir o teclado (botão "Escrever uma nota"). */
+  pedidoDeFoco?: number;
 }
 
 /**
@@ -39,6 +41,7 @@ export function CampoPensamento({
   onCancelarEdicao,
   desabilitado,
   salvando,
+  pedidoDeFoco,
 }: Props) {
   const { colors } = useTheme();
   const styles = useMemo(() => criarEstilos(colors), [colors]);
@@ -52,6 +55,10 @@ export function CampoPensamento({
   useEffect(() => {
     if (editando) inputRef.current?.focus();
   }, [editando]);
+
+  useEffect(() => {
+    if (pedidoDeFoco) inputRef.current?.focus();
+  }, [pedidoDeFoco]);
 
   useEffect(() => {
     if (!ouvindo) {
@@ -132,14 +139,14 @@ export function CampoPensamento({
 
   const quantidade = texto.length;
   const noLimite = quantidade >= LIMITE_CARACTERES_PENSAMENTO;
-  // Todo registro tem título (pedido do usuário): sem ele, o botão fica desabilitado.
-  const podeEnviar = titulo.trim().length > 0 && texto.trim().length > 0 && !salvando && !desabilitado;
+  // O título é opcional desde 12/12/2026: sem ele, a tela preenche "Sem título – data".
+  const podeEnviar = texto.trim().length > 0 && !salvando && !desabilitado;
 
   if (desabilitado) {
     return (
       <View style={styles.bloqueado}>
         <Text style={styles.bloqueadoTexto}>
-          🔒 Desbloqueie a criptografia em Configurações pra escrever aqui — assim seus registros continuam protegidos.
+          🔒 Desbloqueie a criptografia em Configurações pra escrever aqui — assim suas notas continuam protegidas.
         </Text>
       </View>
     );
@@ -149,7 +156,7 @@ export function CampoPensamento({
     <View>
       {editando && (
         <View style={styles.faixaEdicao}>
-          <Text style={styles.faixaEdicaoTexto}>✏️ Editando registro</Text>
+          <Text style={styles.faixaEdicaoTexto}>✏️ Editando nota</Text>
           <Pressable onPress={onCancelarEdicao} hitSlop={8} accessibilityRole="button">
             <Text style={styles.faixaEdicaoCancelar}>Cancelar</Text>
           </Pressable>
@@ -159,7 +166,7 @@ export function CampoPensamento({
         <View style={styles.inputContainer}>
           <TextInput
             style={styles.inputTitulo}
-            placeholder="Ex: Reflexão matinal"
+            placeholder="Título (opcional)"
             placeholderTextColor={colors.textMuted}
             value={titulo}
             onChangeText={onChangeTitulo}
@@ -167,13 +174,13 @@ export function CampoPensamento({
             returnKeyType="next"
             onSubmitEditing={() => inputRef.current?.focus()}
             blurOnSubmit={false}
-            accessibilityLabel="Título do registro"
+            accessibilityLabel="Título da nota (opcional)"
           />
           <View style={styles.divisor} />
           <TextInput
             ref={inputRef}
             style={styles.input}
-            placeholder={ouvindo ? 'Ouvindo...' : 'Como você está? Escreva ou fale o que está pensando...'}
+            placeholder={ouvindo ? 'Ouvindo...' : 'Escreva aqui... Como você está? O que está pensando?'}
             placeholderTextColor={colors.textMuted}
             value={texto}
             onChangeText={onChangeTexto}
@@ -204,7 +211,7 @@ export function CampoPensamento({
           disabled={!podeEnviar}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel={editando ? 'Salvar alteração' : 'Registrar'}
+          accessibilityLabel={editando ? 'Salvar alteração' : 'Salvar nota'}
         >
           <View style={[styles.botaoRedondo, styles.botaoEnviar, !podeEnviar && styles.botaoDesabilitado]}>
             <Ionicons name={editando ? 'checkmark' : 'send'} size={20} color={colors.white} />

@@ -5,6 +5,7 @@ import { arquivarItensAntigos } from './arquivamento';
 import { apagarPensamentosDaConta, tratarPensamentos } from './pensamentos';
 import { apagarTransferenciasDaConta, itensQueSairamDaConta, tratarTransferencias } from './transferencias';
 import { cursorDaSincronizacao } from './sincronizacao';
+import { enviarBoasVindas } from './boasVindas';
 import {
   apagarAssinaturasDaConta,
   ehPremium,
@@ -43,6 +44,10 @@ export interface Env {
   GOOGLE_PLAY_CONTA_SERVICO?: string;
   // Contas de teste do Freemium (ver src/premium.ts).
   FREEMIUM_TESTE_CONTAS?: string;
+  // E-mail de boas-vindas (ver src/boasVindas.ts). RESEND_API_KEY é segredo
+  // (wrangler secret put); sem ela, nenhum e-mail é enviado.
+  RESEND_API_KEY?: string;
+  EMAIL_REMETENTE?: string;
 }
 
 interface ItemApi {
@@ -689,6 +694,7 @@ async function tratarAuth(request: Request, env: Env, rota: string): Promise<Res
       .run();
     await semearCategoriasPadrao(env.DB, id);
     await avisarNovaConta(env);
+    await enviarBoasVindas(env, email, nome, await ehPremium(env, id).catch(() => false));
 
     const token = await criarJwt({ sub: id, email, nome }, env.JWT_SECRET);
     return json({ token, usuario: { id, email, nome, fotoUrl: null } });
@@ -761,6 +767,7 @@ async function tratarAuth(request: Request, env: Env, rota: string): Promise<Res
           .run();
         await semearCategoriasPadrao(env.DB, id);
         await avisarNovaConta(env);
+        await enviarBoasVindas(env, payload.email, payload.name ?? '', await ehPremium(env, id).catch(() => false));
         usuario = {
           id,
           email: payload.email,

@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { ItemCard } from './ItemCard';
 import { useAuth } from '../auth/AuthContext';
 import { useItems } from '../context/ItemsContext';
-import { abrirDrawer } from '../navigation/navigationRef';
+import { alternarDrawer } from '../navigation/navigationRef';
 import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
@@ -117,11 +117,11 @@ export function TopBar({ titulo, saudacao, cor, destaque, semBusca }: Props) {
     <View style={[styles.header, { borderBottomColor: corResolvida }]}>
       <View style={styles.linha}>
         <Pressable
-          onPress={abrirDrawer}
+          onPress={alternarDrawer}
           style={styles.botaoIcone}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel="Abrir menu"
+          accessibilityLabel="Abrir ou fechar o menu"
         >
           <Text style={styles.iconeMenu}>☰</Text>
         </Pressable>

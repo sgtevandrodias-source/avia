@@ -30,7 +30,16 @@ import { useTecladoAberto } from '../utils/useTecladoAberto';
 import { SugestoesEmail } from '../components/SugestoesEmail';
 import { usePremium } from '../premium/PremiumContext';
 
-type Aba = 'meus' | 'recebidos';
+// Abertura do "Avia que alivia!" (12/12/2026, pedido do Evandro): um bloco de
+// notas que convida a escrever, com "Minhas notas" e "Compartilhadas" (por mim
+// e comigo).
+type Aba = 'meus' | 'compartilhadas';
+type AbaCompartilhadas = 'porMim' | 'comigo';
+
+/** Nota sem título ganha "Sem título – 12/12/2026" (data do dia em que foi escrita). */
+function tituloPadrao(iso?: string): string {
+  return `Sem título – ${format(iso ? parseISO(iso) : new Date(), 'dd/MM/yyyy')}`;
+}
 
 const LABEL_STATUS: Record<PensamentoEnviado['status'], string> = {
   pendente: 'aguardando',
@@ -126,6 +135,8 @@ export function AliviaScreen() {
   } = useAlivia();
 
   const [aba, setAba] = useState<Aba>('meus');
+  const [abaCompartilhadas, setAbaCompartilhadas] = useState<AbaCompartilhadas>('porMim');
+  const [pedidoDeFoco, setPedidoDeFoco] = useState(0);
   const [busca, setBusca] = useState('');
   const [titulo, setTitulo] = useState('');
   const [texto, setTexto] = useState('');
@@ -137,9 +148,12 @@ export function AliviaScreen() {
   const [atualizando, setAtualizando] = useState(false);
   const { exigirPremium } = usePremium();
 
-  // Notificação de registro compartilhado abre direto na aba "Compartilhados comigo".
+  // Notificação de nota compartilhada abre direto em "Compartilhadas → Comigo".
   useEffect(() => {
-    if (route.params?.aba === 'recebidos') setAba('recebidos');
+    if (route.params?.aba === 'recebidos') {
+      setAba('compartilhadas');
+      setAbaCompartilhadas('comigo');
+    }
   }, [route.params]);
 
   const enviadosPorPensamento = useMemo(() => {
@@ -165,11 +179,23 @@ export function AliviaScreen() {
     return [...grupos.values()].map((lista) => ({ title: tituloDoDia(lista[0].registradoEm), data: lista }));
   }, [pensamentos, busca]);
 
+  // "Compartilhadas por mim": as minhas notas que alguém recebeu (ou ainda vai aceitar).
+  const secoesPorMim = useMemo(() => {
+    const grupos = new Map<string, Pensamento[]>();
+    for (const p of pensamentos) {
+      if (!enviadosPorPensamento.has(p.id)) continue;
+      const dia = format(parseISO(p.registradoEm), 'yyyy-MM-dd');
+      grupos.set(dia, [...(grupos.get(dia) ?? []), p]);
+    }
+    return [...grupos.values()].map((lista) => ({ title: tituloDoDia(lista[0].registradoEm), data: lista }));
+  }, [pensamentos, enviadosPorPensamento]);
+
   const enviar = async () => {
-    if (!exigirPremium('O "Avia que alivia!" é do Avia Premium. Seus registros continuam guardados.')) return;
+    if (!exigirPremium('O "Avia que alivia!" é do Avia Premium. Suas notas continuam guardadas.')) return;
     const limpo = texto.trim();
-    const tituloLimpo = titulo.trim();
-    if (!limpo || !tituloLimpo) return;
+    if (!limpo) return;
+    const editado = editandoId ? pensamentos.find((p) => p.id === editandoId) : undefined;
+    const tituloLimpo = titulo.trim() || tituloPadrao(editado?.registradoEm);
     setSalvando(true);
     try {
       if (editandoId) {
@@ -203,7 +229,7 @@ export function AliviaScreen() {
   const pedirApagar = (p: Pensamento) => {
     const compartilhado = (enviadosPorPensamento.get(p.id)?.length ?? 0) > 0;
     confirmar(
-      'Apagar registro?',
+      'Apagar nota?',
       compartilhado
         ? 'Ele também deixa de aparecer para quem você compartilhou. Não dá pra desfazer.'
         : 'Não dá pra desfazer.',
@@ -228,7 +254,7 @@ export function AliviaScreen() {
   };
 
   const iniciarSelecao = (id: string) => {
-    if (!exigirPremium('O "Avia que alivia!" é do Avia Premium. Seus registros continuam guardados.')) return;
+    if (!exigirPremium('O "Avia que alivia!" é do Avia Premium. Suas notas continuam guardadas.')) return;
     setExpandidoId(null);
     setSelecionados(new Set([id]));
   };
@@ -260,7 +286,7 @@ export function AliviaScreen() {
 
   const compartilharComEmail = (email: string) => {
     const quantidade = pensamentosSelecionados.length;
-    const oQue = quantidade === 1 ? 'Este registro será visível' : `Estes ${quantidade} registros serão visíveis`;
+    const oQue = quantidade === 1 ? 'Esta nota será visível' : `Estas ${quantidade} notas serão visíveis`;
     confirmarAcao(
       'Compartilhar?',
       `${oQue} para ${email}.\n\n` +
@@ -273,7 +299,7 @@ export function AliviaScreen() {
           await compartilharComUsuario(email, pensamentosSelecionados);
           setModalEmailAberto(false);
           setSelecionados(null);
-          avisar('Pronto!', `Enviado para ${email}. O registro aparece pra ela assim que aceitar.`);
+          avisar('Pronto!', `Enviado para ${email}. A nota aparece pra pessoa assim que ela aceitar.`);
         } catch (erro) {
           avisar('Não foi possível compartilhar', erro instanceof Error ? erro.message : 'Tente de novo.');
         }
@@ -284,7 +310,7 @@ export function AliviaScreen() {
   const desfazerCompartilhamento = (e: PensamentoEnviado) => {
     confirmarAcao(
       'Desfazer compartilhamento?',
-      `${e.destinatarioNome} deixa de ver este registro.`,
+      `${e.destinatarioNome} deixa de ver esta nota.`,
       'Desfazer',
       async () => {
         try {
@@ -305,19 +331,21 @@ export function AliviaScreen() {
   const emSelecao = selecionados != null;
   const paddingRodape = tecladoAberto ? 0 : insets.bottom;
 
-  const renderPensamento = ({ item }: { item: Pensamento }) => {
+  // Em "Compartilhadas por mim" o cartão só mostra com quem foi compartilhado
+  // (e deixa desfazer); editar, apagar e compartilhar ficam em "Minhas notas".
+  const renderPensamento = ({ item }: { item: Pensamento }, somenteCompartilhamentos = false) => {
     const compartilhamentos = enviadosPorPensamento.get(item.id) ?? [];
     const selecionado = selecionados?.has(item.id) ?? false;
-    const expandido = expandidoId === item.id && !emSelecao;
+    const expandido = expandidoId === item.id && !emSelecao && !somenteCompartilhamentos;
     return (
       <Pressable
         style={[styles.card, selecionado && styles.cardSelecionado]}
         onPress={() => {
-          if (item.bloqueado) return;
+          if (item.bloqueado || somenteCompartilhamentos) return;
           if (emSelecao) alternarSelecao(item.id);
           else setExpandidoId(expandido ? null : item.id);
         }}
-        onLongPress={() => !item.bloqueado && !emSelecao && iniciarSelecao(item.id)}
+        onLongPress={() => !item.bloqueado && !emSelecao && !somenteCompartilhamentos && iniciarSelecao(item.id)}
       >
         <View style={styles.cardTopo}>
           {emSelecao && (
@@ -334,7 +362,7 @@ export function AliviaScreen() {
           <Text style={[styles.cardTitulo, !item.titulo && styles.cardSemTitulo]}>{item.titulo || 'Sem título'}</Text>
         )}
         <Text style={[styles.cardTexto, item.bloqueado && styles.cardTextoBloqueado]}>
-          {item.bloqueado ? '🔒 Registro protegido — desbloqueie a criptografia em Configurações para ler.' : item.texto}
+          {item.bloqueado ? '🔒 Nota protegida — desbloqueie a criptografia em Configurações para ler.' : item.texto}
         </Text>
         {compartilhamentos.map((e) => (
           <View key={e.id} style={styles.chipCompartilhado}>
@@ -375,11 +403,17 @@ export function AliviaScreen() {
     <SafeAreaView style={styles.container} edges={[]}>
       <View style={styles.abas}>
         <Pressable style={[styles.aba, aba === 'meus' && styles.abaAtiva]} onPress={() => setAba('meus')}>
-          <Text style={[styles.abaTexto, aba === 'meus' && styles.abaTextoAtivo]}>Meus registros</Text>
+          <Text style={[styles.abaTexto, aba === 'meus' && styles.abaTextoAtivo]}>📝 Minhas notas</Text>
         </Pressable>
-        <Pressable style={[styles.aba, aba === 'recebidos' && styles.abaAtiva]} onPress={() => setAba('recebidos')}>
-          <Text style={[styles.abaTexto, aba === 'recebidos' && styles.abaTextoAtivo]} numberOfLines={1}>
-            Compartilhados comigo
+        <Pressable
+          style={[styles.aba, aba === 'compartilhadas' && styles.abaAtiva]}
+          onPress={() => {
+            setSelecionados(null);
+            setAba('compartilhadas');
+          }}
+        >
+          <Text style={[styles.abaTexto, aba === 'compartilhadas' && styles.abaTextoAtivo]} numberOfLines={1}>
+            👥 Compartilhadas
           </Text>
           {quantidadeConvitesPendentes > 0 && (
             <View style={styles.badge}>
@@ -395,7 +429,7 @@ export function AliviaScreen() {
             <Ionicons name="search" size={16} color={colors.textMuted} />
             <TextInput
               style={styles.buscaInput}
-              placeholder="Buscar nos meus registros..."
+              placeholder="Buscar nas minhas notas..."
               placeholderTextColor={colors.textMuted}
               value={busca}
               onChangeText={setBusca}
@@ -415,18 +449,45 @@ export function AliviaScreen() {
             onRefresh={atualizar}
             refreshing={atualizando}
             renderSectionHeader={({ section }) => <Text style={styles.secaoTitulo}>{section.title}</Text>}
-            renderItem={renderPensamento}
+            renderItem={(info) => renderPensamento(info)}
+            ListHeaderComponent={
+              // Convite para escrever: sempre no alto de "Minhas notas" (fora da busca).
+              !busca && !emSelecao && !escritaBloqueada && pensamentos.length > 0 ? (
+                <Pressable
+                  style={styles.convite}
+                  onPress={() => setPedidoDeFoco((n) => n + 1)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Escrever uma nova nota"
+                >
+                  <Ionicons name="create-outline" size={18} color={colors.marca} />
+                  <Text style={styles.conviteTexto}>Escrever uma nova nota...</Text>
+                </Pressable>
+              ) : null
+            }
             ListEmptyComponent={
               carregando ? (
                 <ActivityIndicator style={{ marginTop: 40 }} color={colors.marca} />
-              ) : (
+              ) : busca ? (
                 <View style={styles.vazio}>
-                  <Text style={styles.vazioTitulo}>{busca ? 'Nada encontrado.' : 'Um espaço só seu 🌿'}</Text>
-                  {!busca && (
-                    <Text style={styles.vazioTexto}>
-                      Escreva ou fale o que está sentindo ou pensando. Seus registros são privados — só você vê,
-                      a não ser que decida compartilhar.
-                    </Text>
+                  <Text style={styles.vazioTitulo}>Nada encontrado.</Text>
+                </View>
+              ) : (
+                <View style={styles.bloco}>
+                  <Text style={styles.blocoIcone}>📓</Text>
+                  <Text style={styles.vazioTitulo}>Seu bloco de notas 🌿</Text>
+                  <Text style={styles.vazioTexto}>
+                    Um espaço só seu para escrever o que está sentindo ou pensando. Escreva ou fale, com ou sem
+                    título. Suas notas são privadas — só você vê, a não ser que decida compartilhar.
+                  </Text>
+                  {!escritaBloqueada && (
+                    <Pressable
+                      style={styles.blocoBotao}
+                      onPress={() => setPedidoDeFoco((n) => n + 1)}
+                      accessibilityRole="button"
+                    >
+                      <Ionicons name="create-outline" size={18} color={colors.white} />
+                      <Text style={styles.blocoBotaoTexto}>Escrever minha primeira nota</Text>
+                    </Pressable>
                   )}
                 </View>
               )
@@ -436,7 +497,7 @@ export function AliviaScreen() {
             {emSelecao ? (
               <View style={styles.barraSelecao}>
                 <Text style={styles.barraSelecaoTexto}>
-                  {pensamentosSelecionados.length} selecionado{pensamentosSelecionados.length === 1 ? '' : 's'}
+                  {pensamentosSelecionados.length} selecionada{pensamentosSelecionados.length === 1 ? '' : 's'}
                 </Text>
                 <View style={styles.barraSelecaoBotoes}>
                   <Pressable style={styles.botaoSecundario} onPress={() => setSelecionados(null)}>
@@ -471,12 +532,64 @@ export function AliviaScreen() {
                 onCancelarEdicao={cancelarEdicao}
                 desabilitado={escritaBloqueada}
                 salvando={salvando}
+                pedidoDeFoco={pedidoDeFoco}
               />
             )}
           </View>
         </>
       ) : (
-        <ListaRecebidos recebidos={recebidos} carregando={carregando} paddingRodape={paddingRodape} onAtualizar={atualizar} atualizando={atualizando} />
+        <>
+          <View style={styles.subAbas}>
+            <Pressable
+              style={[styles.subAba, abaCompartilhadas === 'porMim' && styles.subAbaAtiva]}
+              onPress={() => setAbaCompartilhadas('porMim')}
+            >
+              <Text style={[styles.subAbaTexto, abaCompartilhadas === 'porMim' && styles.subAbaTextoAtivo]}>
+                Por mim
+              </Text>
+            </Pressable>
+            <Pressable
+              style={[styles.subAba, abaCompartilhadas === 'comigo' && styles.subAbaAtiva]}
+              onPress={() => setAbaCompartilhadas('comigo')}
+            >
+              <Text style={[styles.subAbaTexto, abaCompartilhadas === 'comigo' && styles.subAbaTextoAtivo]}>
+                Comigo{quantidadeConvitesPendentes > 0 ? ` (${quantidadeConvitesPendentes})` : ''}
+              </Text>
+            </Pressable>
+          </View>
+          {abaCompartilhadas === 'porMim' ? (
+            <SectionList
+              sections={secoesPorMim}
+              keyExtractor={(p) => p.id}
+              contentContainerStyle={[styles.lista, { paddingBottom: 24 + paddingRodape }]}
+              stickySectionHeadersEnabled={false}
+              onRefresh={atualizar}
+              refreshing={atualizando}
+              renderSectionHeader={({ section }) => <Text style={styles.secaoTitulo}>{section.title}</Text>}
+              renderItem={(info) => renderPensamento(info, true)}
+              ListEmptyComponent={
+                carregando ? (
+                  <ActivityIndicator style={{ marginTop: 40 }} color={colors.marca} />
+                ) : (
+                  <View style={styles.vazio}>
+                    <Text style={styles.vazioTexto}>
+                      Você ainda não compartilhou nenhuma nota. Em &quot;Minhas notas&quot;, toque numa nota e escolha
+                      &quot;Compartilhar&quot;.
+                    </Text>
+                  </View>
+                )
+              }
+            />
+          ) : (
+            <ListaRecebidos
+              recebidos={recebidos}
+              carregando={carregando}
+              paddingRodape={paddingRodape}
+              onAtualizar={atualizar}
+              atualizando={atualizando}
+            />
+          )}
+        </>
       )}
 
       <ModalEmail
@@ -515,7 +628,7 @@ function ModalEmail({
         <View style={styles.modalCaixa}>
           <Text style={styles.modalTitulo}>Compartilhar com usuário do Avia</Text>
           <Text style={styles.modalTexto}>
-            {quantidade === 1 ? '1 registro selecionado.' : `${quantidade} registros selecionados.`} Digite o e-mail da
+            {quantidade === 1 ? '1 nota selecionada.' : `${quantidade} notas selecionadas.`} Digite o e-mail da
             conta Avia da pessoa (ex.: sua psicóloga).
           </Text>
           <TextInput
@@ -571,7 +684,7 @@ function ListaRecebidos({
   const aceitos = recebidos.filter((r) => r.status === 'aceito');
   const secoes = [
     ...(pendentes.length ? [{ title: 'Aguardando sua resposta', data: pendentes }] : []),
-    ...(aceitos.length ? [{ title: 'Registros compartilhados com você', data: aceitos }] : []),
+    ...(aceitos.length ? [{ title: 'Notas compartilhadas com você', data: aceitos }] : []),
   ];
 
   const tratarResposta = async (id: string, aceitar: boolean) => {
@@ -586,7 +699,7 @@ function ListaRecebidos({
   };
 
   const pedirRemover = (r: PensamentoRecebido) => {
-    confirmar('Remover da sua lista?', `Você deixa de ver este registro de ${r.criadorNome}.`, async () => {
+    confirmar('Remover da sua lista?', `Você deixa de ver esta nota de ${r.criadorNome}.`, async () => {
       try {
         await removerCompartilhamento(r.id);
       } catch {
@@ -608,7 +721,7 @@ function ListaRecebidos({
         item.status === 'pendente' ? (
           <View style={styles.card}>
             <Text style={styles.cardTexto}>
-              <Text style={styles.negrito}>{item.criadorNome}</Text> quer compartilhar com você um registro de{' '}
+              <Text style={styles.negrito}>{item.criadorNome}</Text> quer compartilhar com você uma nota de{' '}
               {dataHora(item.registradoEm)}.
             </Text>
             <Text style={styles.cardDica}>Você só poderá ler. O texto aparece depois que você aceitar.</Text>
@@ -645,7 +758,7 @@ function ListaRecebidos({
           <ActivityIndicator style={{ marginTop: 40 }} color={colors.marca} />
         ) : (
           <View style={styles.vazio}>
-            <Text style={styles.vazioTexto}>Ninguém compartilhou registros com você ainda.</Text>
+            <Text style={styles.vazioTexto}>Ninguém compartilhou notas com você ainda.</Text>
           </View>
         )
       }
@@ -675,6 +788,56 @@ function criarEstilos(colors: Paleta) {
       borderColor: colors.border,
     },
     abaAtiva: { borderColor: colors.marca, backgroundColor: colors.marca },
+    subAbas: {
+      flexDirection: 'row',
+      alignSelf: 'center',
+      marginTop: 12,
+      padding: 3,
+      borderRadius: 999,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    subAba: { paddingHorizontal: 18, paddingVertical: 6, borderRadius: 999 },
+    subAbaAtiva: { backgroundColor: colors.background },
+    subAbaTexto: { fontFamily: fonts.medium, fontSize: 13, color: colors.textSecondary },
+    subAbaTextoAtivo: { fontFamily: fonts.bold, color: colors.marca },
+    convite: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginTop: 12,
+      paddingHorizontal: 14,
+      paddingVertical: 14,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderStyle: 'dashed',
+      borderColor: colors.marca,
+      backgroundColor: colors.surface,
+    },
+    conviteTexto: { fontFamily: fonts.medium, fontSize: 15, color: colors.textMuted },
+    bloco: {
+      marginTop: 24,
+      paddingVertical: 28,
+      paddingHorizontal: 20,
+      alignItems: 'center',
+      borderRadius: 18,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+    },
+    blocoIcone: { fontSize: 44, marginBottom: 8 },
+    blocoBotao: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      marginTop: 18,
+      paddingHorizontal: 18,
+      paddingVertical: 12,
+      borderRadius: 12,
+      backgroundColor: colors.marca,
+    },
+    blocoBotaoTexto: { fontFamily: fonts.bold, fontSize: 14, color: colors.white },
     abaTexto: { fontFamily: fonts.medium, fontSize: 13, color: colors.textSecondary },
     abaTextoAtivo: { fontFamily: fonts.bold, color: colors.white },
     // No canto da aba (fora do fluxo do texto) — senão "Compartilhados
@@ -726,6 +889,9 @@ function criarEstilos(colors: Paleta) {
       marginBottom: 8,
       borderWidth: 1,
       borderColor: colors.border,
+      // Margem colorida à esquerda, como a de um caderno.
+      borderLeftWidth: 4,
+      borderLeftColor: colors.marca,
     },
     cardSelecionado: { borderColor: colors.marca, borderWidth: 2 },
     cardTopo: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 },

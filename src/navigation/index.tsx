@@ -25,6 +25,11 @@ import { ContasScreen } from '../screens/ContasScreen';
 import { AdicionarContaScreen } from '../screens/AdicionarContaScreen';
 import { ExcluirContaScreen } from '../screens/ExcluirContaScreen';
 import { AssinaturaScreen } from '../screens/AssinaturaScreen';
+import { ContaScreen } from '../screens/config/ContaScreen';
+import { PreferenciasScreen } from '../screens/config/PreferenciasScreen';
+import { SegurancaScreen } from '../screens/config/SegurancaScreen';
+import { AgendaScreen } from '../screens/config/AgendaScreen';
+import { SobreScreen } from '../screens/config/SobreScreen';
 import { usePremium } from '../premium/PremiumContext';
 import { CriptografiaAvisos } from '../components/CriptografiaAvisos';
 import { Avatar } from '../components/Avatar';
@@ -219,7 +224,7 @@ function DrawerNavigator() {
           de forma independente e criando o mesmo item várias vezes). Como o
           TopBar está fora da árvore do Drawer, o botão de menu não usa
           useNavigation().openDrawer() (não teria acesso ao navegador do
-          Drawer) — usa abrirDrawer(), que alcança o Drawer de fora via o ref
+          Drawer) — usa alternarDrawer(), que alcança o Drawer de fora via o ref
           do NavigationContainer (ver navigationRef.ts). */}
       <SafeAreaView edges={['top']} style={{ backgroundColor: colors.surface }}>
         <TopBar
@@ -369,6 +374,28 @@ export function RootNavigator() {
           headerTitleStyle: { fontFamily: fonts.bold },
         }}
       />
+      {/* Subtelas de Configurações (12/12/2026): abrem por cima, com a seta de voltar. */}
+      {(
+        [
+          ['ConfigConta', ContaScreen, 'Conta'],
+          ['ConfigPreferencias', PreferenciasScreen, 'Preferências'],
+          ['ConfigSeguranca', SegurancaScreen, 'Senhas e segurança'],
+          ['ConfigAgenda', AgendaScreen, 'Agenda Google'],
+          ['ConfigSobre', SobreScreen, 'Sobre'],
+        ] as const
+      ).map(([nome, componente, titulo]) => (
+        <Stack.Screen
+          key={nome}
+          name={nome}
+          component={componente}
+          options={{
+            title: titulo,
+            headerStyle: { backgroundColor: colors.surface },
+            headerTitleStyle: { fontFamily: fonts.bold },
+            headerTintColor: colors.textPrimary,
+          }}
+        />
+      ))}
       <Stack.Screen
         name="ItensDaCategoria"
         component={ItensDaCategoriaScreen}

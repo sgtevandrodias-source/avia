@@ -471,12 +471,16 @@ function ItemFormularioDetalhe() {
           />
 
           <View style={styles.linhaChips}>
-            <Pressable
-              style={[styles.chip, styles.chipStatus, prioridade && styles.chipPrioridade]}
-              onPress={() => setPrioridade((atual) => !atual)}
-            >
-              <Text style={styles.chipTexto}>⭐ Prioridade</Text>
-            </Pressable>
+            {/* Tarefa feita não mostra prioridade (ver ItemCard). O valor fica
+                guardado e volta se a tarefa for desmarcada. */}
+            {status !== 'feito' && (
+              <Pressable
+                style={[styles.chip, styles.chipStatus, prioridade && styles.chipPrioridade]}
+                onPress={() => setPrioridade((atual) => !atual)}
+              >
+                <Text style={styles.chipTexto}>⭐ Prioridade</Text>
+              </Pressable>
+            )}
 
             {!ehNovo && (
               <Pressable

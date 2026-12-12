@@ -126,6 +126,10 @@ export function ItemCard({ item, corPendente, onToggle, onPress }: Props) {
   };
 
   const concluido = item.status === 'feito';
+  // Tarefa feita não mostra a estrelinha (pedido do Evandro, 12/12/2026). A
+  // prioridade continua guardada: se a tarefa for desmarcada, a estrela volta, e
+  // as próximas repetições não são afetadas.
+  const prioridadeVisivel = item.prioridade && !concluido;
   const opacidadeTexto = useRef(new Animated.Value(concluido ? 0.45 : 1)).current;
 
   useEffect(() => {
@@ -164,7 +168,7 @@ export function ItemCard({ item, corPendente, onToggle, onPress }: Props) {
       onLongPress={somenteLeitura ? undefined : abrirMenuDaTarefa}
       style={[
         styles.card,
-        item.prioridade && styles.cardPrioridade,
+        prioridadeVisivel && styles.cardPrioridade,
         atrasado && styles.cardAtrasado,
         modoSelecao && !selecionavel && styles.cardIndisponivel,
         selecionado && styles.cardSelecionado,
@@ -185,7 +189,7 @@ export function ItemCard({ item, corPendente, onToggle, onPress }: Props) {
           style={[styles.titulo, concluido && styles.tituloConcluido]}
           numberOfLines={2}
         >
-          {item.prioridade ? '⭐ ' : ''}
+          {prioridadeVisivel ? '⭐ ' : ''}
           {titulo}
         </Text>
         <View style={styles.linhaMeta}>

@@ -2,7 +2,7 @@
 
 > Versão publicada em `https://edsavia.com.br/privacidade` (arquivo `public/privacidade.html`). Este arquivo é gerado a partir dela: `python scripts/html-para-md.py public/privacidade.html POLITICA_DE_PRIVACIDADE.md`. Mude a página e gere de novo.
 
-**Última atualização:** 6 de dezembro de 2026
+**Última atualização:** 12 de dezembro de 2026
 
 Esta política explica quais dados o aplicativo **Avia** (Android e versão web em app.edsavia.com.br) coleta, para que eles são usados e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). O uso do app também segue os [Termos de Uso](https://edsavia.com.br/termos).
 
@@ -32,6 +32,7 @@ Esta política explica quais dados o aplicativo **Avia** (Android e versão web 
 - Criar e manter sua conta e fazer o login.
 - Guardar e sincronizar seu conteúdo entre seus aparelhos e a versão web.
 - Enviar lembretes e avisos de compartilhamento e de transferência.
+- Enviar um e-mail de boas-vindas quando você cria a conta (uma única vez, com dicas de uso).
 - Permitir que você compartilhe itens com outras pessoas, quando você escolher.
 - Transferir tarefas para outra conta e enviar tarefas para o Google Agenda, quando você escolher.
 - Conferir com o Google Play se a sua assinatura Avia Premium está ativa, confirmar a compra e liberar os recursos Premium no app e na versão web.
@@ -57,7 +58,7 @@ O Avia não é um serviço de saúde e não substitui acompanhamento profissiona
 
 - Os dados são guardados em servidores da **Cloudflare** e também no seu aparelho, para o app funcionar sem internet.
 - **Celular perdido:** em Configurações, a opção **"Sair de todos os outros aparelhos"** desconecta a sua conta dos outros celulares e do site. Esses aparelhos, e também os de uma conta excluída, apagam a cópia local dos dados da conta assim que se conectam à internet.
-- **Transferência internacional:** a Cloudflare, o Google e a Expo são empresas estrangeiras e podem tratar os dados em servidores fora do Brasil. Essa transferência é necessária para prestar o serviço que você contratou (art. 33, IX, da LGPD), e esses prestadores seguem padrões reconhecidos de segurança e de proteção de dados.
+- **Transferência internacional:** a Cloudflare, o Google, a Expo e o Resend são empresas estrangeiras e podem tratar os dados em servidores fora do Brasil. Essa transferência é necessária para prestar o serviço que você contratou (art. 33, IX, da LGPD), e esses prestadores seguem padrões reconhecidos de segurança e de proteção de dados.
 - Toda a comunicação entre o app e o servidor é **criptografada (HTTPS)**.
 - **Criptografia ponta a ponta (opcional):** se você ativar a criptografia nas Configurações, o texto das suas tarefas e dos seus registros do "Avia que alivia!" é cifrado **no seu aparelho**, com uma frase secreta só sua, antes de ir para o servidor. Nem quem administra o Avia consegue ler esse conteúdo. Se você perder a frase secreta e o código de recuperação, não conseguimos recuperar o conteúdo. **Sem** essa opção ativada, o conteúdo fica protegido no transporte e no acesso à sua conta, mas é guardado no servidor sem essa camada extra.
 
@@ -75,6 +76,7 @@ Seus dados só são compartilhados quando **você** decide:
 
 - **Cloudflare:** hospedagem do servidor, do banco de dados e do site.
 - **Google:** login com conta Google; venda do app e das assinaturas Avia Premium e processamento do pagamento pelo Google Play; conferência da situação da assinatura (API do Google Play); e, se você ativar, o Google Agenda (pelo próprio Android).
+- **Resend:** envio do e-mail de boas-vindas. Recebe só o seu e-mail e o seu primeiro nome, para entregar a mensagem. O e-mail não tem rastreamento de abertura nem de cliques.
 - **Expo / Firebase (Google):** entrega das notificações. As notificações de compartilhamento e de transferência dizem só *quem* compartilhou, concluiu ou transferiu, e quantas tarefas, nunca o conteúdo.
 
 **Pagamento:** a compra do app e a assinatura Avia Premium são feitas e processadas pelo Google Play. O Avia não recebe nem guarda dados do seu cartão ou forma de pagamento. O Google nos informa apenas a situação da assinatura (por exemplo, ativa, cancelada ou vencida) e a data de vencimento.

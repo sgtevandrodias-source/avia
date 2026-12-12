@@ -31,16 +31,19 @@ export function MenuTarefa() {
           <Text style={styles.titulo} numberOfLines={2}>
             {titulo}
           </Text>
-          <Pressable
-            style={styles.opcao}
-            accessibilityRole="button"
-            onPress={() => {
-              fecharMenu();
-              alternarPrioridade(item.id);
-            }}
-          >
-            <Text style={styles.opcaoTexto}>{item.prioridade ? '☆ Tirar prioridade' : '⭐ Marcar como prioridade'}</Text>
-          </Pressable>
+          {/* Tarefa feita não mostra prioridade (ver ItemCard), então a opção some. */}
+          {item.status !== 'feito' && (
+            <Pressable
+              style={styles.opcao}
+              accessibilityRole="button"
+              onPress={() => {
+                fecharMenu();
+                alternarPrioridade(item.id);
+              }}
+            >
+              <Text style={styles.opcaoTexto}>{item.prioridade ? '☆ Tirar prioridade' : '⭐ Marcar como prioridade'}</Text>
+            </Pressable>
+          )}
           <Pressable
             style={styles.opcao}
             accessibilityRole="button"

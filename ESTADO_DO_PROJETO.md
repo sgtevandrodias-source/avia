@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 09/12/2026 (🎉 **primeira assinatura real**: plano anual, comprada em 08/12 às 23h21, ativa e confirmada pelo servidor). Antes, 08/12/2026 (1.6.0 com a voz limitada a 3 por dia no Grátis **publicada na produção, 100%**; termos e site atualizados; repetições "uma à frente" publicadas no servidor; falta o Evandro testar a voz e colar o texto novo da loja). Antes, 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
+> **Última atualização:** 12/12/2026 (versão **1.7.0** com 5 ajustes pedidos pelo Evandro: **código pronto, nada publicado**; ver seção 9C). Antes, 09/12/2026 (🎉 **primeira assinatura real**: plano anual, comprada em 08/12 às 23h21, ativa e confirmada pelo servidor). Antes, 08/12/2026 (1.6.0 com a voz limitada a 3 por dia no Grátis **publicada na produção, 100%**; termos e site atualizados; repetições "uma à frente" publicadas no servidor; falta o Evandro testar a voz e colar o texto novo da loja). Antes, 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -352,6 +352,26 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 **Status:** 🎉 **Freemium no ar desde 07/12/2026, às 16h55.** Etapas 1 a 4 feitas; documentos e texto da loja prontos; build final (versionCode 7) publicado no teste interno e aprovado no celular do Evandro em 07/12/2026 (menu, botão novo, uso normal e sincronização com a web); aprovado e publicado na produção (100%) no mesmo dia.
 
 🎉 **Primeira assinatura real (08/12/2026, 23h21):** plano **anual**, conta nova (e-mail e senha), app instalado minutos antes. No servidor: ativa, confirmada com o Google (acknowledge), não é de teste, vence em 09/12/2027.
+
+---
+
+## 9C. Versão 1.7.0: 5 ajustes pedidos pelo Evandro (12/12/2026)
+
+**Situação:** código escrito e conferido (tipos do app e do servidor, montagem Android e web sem erro). **Nada publicado, nenhum build.** `app.json` em 1.7.0.
+
+1. **Configurações reorganizadas:** a tela virou uma lista com 5 partes, cada uma com a sua tela (`src/screens/config/`): Conta (nome no app, trocar de conta, sair, excluir conta na "Zona de perigo"), Preferências (aparência e dados do aparelho), Senhas e segurança (senha, criptografia, sair dos outros aparelhos), Agenda Google e Sobre (site, feedback, privacidade, termos, versão). Saíram só o botão "Sincronizar agora" (o app sincroniza sozinho) e o texto longo do Sobre (trocado pelo link do site).
+2. **Tarefa feita não mostra a estrelinha de prioridade.** A prioridade continua guardada: desmarcar o "feita" traz a estrela de volta, e as próximas repetições continuam com prioridade (decisões do Evandro). Só no app (`ItemCard`, `MenuTarefa`, `ItemDetailScreen`).
+3. **Botão ☰ abre e fecha o menu** (`alternarDrawer` em `src/navigation/navigationRef.ts`).
+4. **"Avia que alivia!" como bloco de notas:** abas "Minhas notas" e "Compartilhadas" (por mim e comigo), convite para escrever, título opcional (sem título vira "Sem título – dd/mm/aaaa"), limite de 500 caracteres mantido. Os textos da tela passaram de "registro" para "nota".
+5. **E-mail de boas-vindas automático** (opção A, texto aprovado pelo Evandro): `worker/src/boasVindas.ts`, enviado pelo **Resend** (plano grátis) ao criar a conta (e-mail e senha ou Google). Sem o segredo `RESEND_API_KEY`, nada é enviado. Sem rastreamento de abertura e de cliques. Quem já é Premium ao criar a conta recebe "Você é Avia Premium" no lugar da oferta (quem vira vitalício só depois, pela data de instalação, recebe a oferta: risco aceito).
+   - **Política de privacidade** (`public/privacidade.html`): Resend citado (finalidade, prestador e transferência internacional). Data `DATA_EMAIL` a preencher; gerar o `.md` com `scripts/html-para-md.py`. **Publicar antes de ligar o envio.**
+
+   - ✅ **Contas (12/12/2026, pelo Evandro):** conta no Resend; domínio edsavia.com.br **verificado** (região São Paulo, Return-Path `send`), com os registros `send`, `rsend` e `resend._domainkey` colocados pela autorização automática da Cloudflare; rastreamento de abertura e de cliques **desligado**; chave só de envio (`avia-servidor`, domínio edsavia.com.br) guardada no Worker como segredo `RESEND_API_KEY`. **Email Routing** da Cloudflare ativado: `ola@edsavia.com.br` encaminha para o Gmail do Evandro (catch-all desligado). Para isso foram apagados o MX nulo (`.`) e o TXT `v=spf1 -all` da raiz (a proteção antiga de "não recebe e-mail"); o `_dmarc` (`p=reject`) continua.
+
+**Falta, nesta ordem:**
+1. Publicar a política de privacidade (com o Resend) e o servidor; testar com uma conta descartável.
+2. Build `preview` (APK) da 1.7.0 e teste no celular do Evandro.
+3. Publicar: política de privacidade, servidor, app web; build de produção e envio à loja (lançamento gradual).
 
 ---
 

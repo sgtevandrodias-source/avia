@@ -15,6 +15,16 @@ export function abrirDrawer(): void {
   }
 }
 
+/**
+ * Botão ☰ do TopBar: abre o menu e, tocado de novo, fecha. O TopBar fica fora
+ * (acima) do Drawer, então o menu aberto não cobre o botão.
+ */
+export function alternarDrawer(): void {
+  if (navigationRef.isReady()) {
+    navigationRef.dispatch(DrawerActions.toggleDrawer());
+  }
+}
+
 /** Mesmo raciocínio de abrirDrawer(): navega a partir de um componente fora da árvore do Stack. */
 export function navegarPara(rota: string, params?: object): void {
   if (navigationRef.isReady()) {
