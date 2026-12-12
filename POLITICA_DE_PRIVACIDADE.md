@@ -76,6 +76,7 @@ Seus dados só são compartilhados quando **você** decide:
 
 - **Cloudflare:** hospedagem do servidor, do banco de dados e do site.
 - **Google:** login com conta Google; venda do app e das assinaturas Avia Premium e processamento do pagamento pelo Google Play; conferência da situação da assinatura (API do Google Play); e, se você ativar, o Google Agenda (pelo próprio Android).
+- **YouTube (Google):** os vídeos tutoriais do site edsavia.com.br. Até você tocar para assistir, o site mostra só uma imagem guardada nele mesmo, e nada é carregado do YouTube. Ao tocar, o vídeo é carregado no modo de privacidade aprimorada do YouTube, e o YouTube recebe dados técnicos do seu navegador (como o endereço IP) e pode guardar informações nele, conforme a política de privacidade do Google. O app não usa o YouTube.
 - **Resend:** envio do e-mail de boas-vindas. Recebe só o seu e-mail e o seu primeiro nome, para entregar a mensagem. O e-mail não tem rastreamento de abertura nem de cliques.
 - **Expo / Firebase (Google):** entrega das notificações. As notificações de compartilhamento e de transferência dizem só *quem* compartilhou, concluiu ou transferiu, e quantas tarefas, nunca o conteúdo.
 

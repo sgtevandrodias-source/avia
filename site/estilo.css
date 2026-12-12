@@ -239,6 +239,33 @@ p { margin: 0 0 1em; }
 .galeria-seta.proxima { right: 16px; }
 @media (min-width: 860px) { .galeria-seta { display: block; } }
 
+/* Vídeos tutoriais: no celular, desliza para o lado; no computador, os 5 em fileira */
+.videos {
+  list-style: none; margin: 32px 0 0; padding: 8px max(20px, calc((100vw - var(--largura)) / 2 + 20px)) 24px;
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+.videos li { flex: none; width: min(200px, 58vw); scroll-snap-align: center; text-align: center; }
+@media (min-width: 1100px) { .videos { justify-content: center; overflow-x: visible; } }
+.video {
+  position: relative; display: block; width: 100%; aspect-ratio: 9 / 19.5; padding: 0;
+  border: 0; border-radius: 22px; overflow: hidden; background: #111; cursor: pointer;
+  box-shadow: 0 0 0 6px #111, 0 18px 40px rgba(16, 60, 130, 0.22);
+}
+.video img, .video iframe { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border: 0; }
+.video-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%; background: var(--azul);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); transition: transform .2s;
+}
+.video-play::after {
+  content: ''; position: absolute; left: 25px; top: 19px;
+  border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff;
+}
+.video:hover .video-play, .video:focus-visible .video-play { transform: translate(-50%, -50%) scale(1.1); }
+.video.tocando { cursor: auto; }
+.video-titulo { margin: 16px 0 0; font-weight: 700; color: var(--texto-2); }
+.videos-nota { margin: 4px 20px 0; font-size: .85rem; color: var(--texto-2); }
+
 /* Avia que alivia */
 .emoji-grande { font-size: 3.4rem; margin: 0 0 8px; }
 .secao-verde h2 { color: var(--verde-texto); }

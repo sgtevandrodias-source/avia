@@ -57,6 +57,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Vídeos: até o toque, só a capa (nada do YouTube é carregado). Ao tocar,
+  // troca a capa pelo vídeo, pelo endereço do YouTube sem cookies de rastreamento.
+  // Vídeo ainda sem código (data-video vazio) fica escondido.
+  document.querySelectorAll('.video').forEach(function (botao) {
+    var id = botao.getAttribute('data-video');
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) { botao.parentElement.hidden = true; return; }
+    botao.addEventListener('click', function () {
+      var quadro = document.createElement('iframe');
+      quadro.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      quadro.title = botao.getAttribute('aria-label').replace('Assistir: ', '');
+      quadro.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      quadro.allowFullscreen = true;
+      quadro.referrerPolicy = 'strict-origin-when-cross-origin';
+      // O vídeo não pode ficar dentro de um botão: troca o botão por uma moldura igual.
+      var moldura = document.createElement('div');
+      moldura.className = 'video tocando';
+      moldura.appendChild(quadro);
+      botao.replaceWith(moldura);
+      quadro.focus();
+    });
+  });
+  var secaoVideos = document.getElementById('videos');
+  if (secaoVideos && !secaoVideos.querySelector('.videos li:not([hidden])')) secaoVideos.hidden = true;
+
   // Demonstração "Fale e pronto": a frase é digitada e o cartão aparece,
   // como no app. A data é a de amanhã, no formato do app (dd/MM/aaaa).
   var amanha = new Date();

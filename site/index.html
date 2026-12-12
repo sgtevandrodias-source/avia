@@ -53,6 +53,7 @@
       </a>
       <nav aria-label="Seções da página">
         <ul class="menu">
+          <li><a href="#videos">Vídeos</a></li>
           <li><a href="#fale">Como funciona</a></li>
           <li><a href="#recursos">Recursos</a></li>
           <li><a href="#telas">Telas</a></li>
@@ -92,6 +93,25 @@
           </figure>
         </div>
       </div>
+    </section>
+
+    <!-- 1b. Vídeos tutoriais (YouTube, não listados). Para trocar ou acrescentar
+         um vídeo, ponha o código do link do YouTube em data-video. O vídeo só é
+         carregado quando a pessoa toca no play (até lá é só a capa, guardada
+         aqui), pelo endereço do YouTube sem cookies de rastreamento. -->
+    <section class="secao secao-cinza" id="videos">
+      <div class="container">
+        <h2 class="centro revelar">Veja o Avia funcionando</h2>
+        <p class="lead centro revelar">Tutoriais curtos, passo a passo. Toque para assistir.</p>
+      </div>
+      <ul class="videos" aria-label="Vídeos tutoriais do Avia">
+        <li><button class="video" type="button" data-video="tGBuPIMs170" aria-label="Assistir: Como usar o Avia, parte 1 de 5"><img src="videos/capa-1.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 1</p></li>
+        <li><button class="video" type="button" data-video="J7osafKDRHc" aria-label="Assistir: Como usar o Avia, parte 2 de 5"><img src="videos/capa-2.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 2</p></li>
+        <li><button class="video" type="button" data-video="K6lKnrvFqms" aria-label="Assistir: Como usar o Avia, parte 3 de 5"><img src="videos/capa-3.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 3</p></li>
+        <li><button class="video" type="button" data-video="-hWs3tsLdQA" aria-label="Assistir: Como usar o Avia, parte 4 de 5"><img src="videos/capa-4.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 4</p></li>
+        <li><button class="video" type="button" data-video="" aria-label="Assistir: Como usar o Avia, parte 5 de 5"><img src="videos/capa-5.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 5</p></li>
+      </ul>
+      <p class="videos-nota centro">Os vídeos são do YouTube e só carregam quando você toca para assistir.</p>
     </section>
 
     <!-- 2. O problema -->
