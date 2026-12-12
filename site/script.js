@@ -57,29 +57,40 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Vídeos: até o toque, só a capa (nada do YouTube é carregado). Ao tocar,
-  // troca a capa pelo vídeo, pelo endereço do YouTube sem cookies de rastreamento.
-  // Vídeo ainda sem código (data-video vazio) fica escondido.
-  document.querySelectorAll('.video').forEach(function (botao) {
-    var id = botao.getAttribute('data-video');
-    if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) { botao.parentElement.hidden = true; return; }
-    botao.addEventListener('click', function () {
-      var quadro = document.createElement('iframe');
-      quadro.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-      quadro.title = botao.getAttribute('aria-label').replace('Assistir: ', '');
-      quadro.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      quadro.allowFullscreen = true;
-      quadro.referrerPolicy = 'strict-origin-when-cross-origin';
-      // O vídeo não pode ficar dentro de um botão: troca o botão por uma moldura igual.
-      var moldura = document.createElement('div');
-      moldura.className = 'video tocando';
-      moldura.appendChild(quadro);
-      botao.replaceWith(moldura);
-      quadro.focus();
+  // Página /videos: um vídeo por vez. Até o toque no play, só a capa (nada do
+  // YouTube é carregado). Ao tocar, o vídeo carrega pelo endereço do YouTube sem
+  // cookies de rastreamento. Parte sem código (data-video vazio) fica escondida.
+  var player = document.querySelector('.player');
+  if (player) {
+    var partes = Array.prototype.slice.call(document.querySelectorAll('.parte')).filter(function (b) {
+      var ok = /^[A-Za-z0-9_-]{11}$/.test(b.getAttribute('data-video') || '');
+      if (!ok) b.parentElement.hidden = true;
+      return ok;
     });
-  });
-  var secaoVideos = document.getElementById('videos');
-  if (secaoVideos && !secaoVideos.querySelector('.videos li:not([hidden])')) secaoVideos.hidden = true;
+    var mostrarCapa = function (botao) {
+      partes.forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
+      var capa = document.createElement('img');
+      capa.src = botao.getAttribute('data-capa');
+      capa.alt = '';
+      var play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'player-play';
+      play.setAttribute('aria-label', 'Assistir: ' + botao.textContent);
+      play.addEventListener('click', function () {
+        var quadro = document.createElement('iframe');
+        quadro.src = 'https://www.youtube-nocookie.com/embed/' + botao.getAttribute('data-video') + '?autoplay=1&rel=0&playsinline=1';
+        quadro.title = 'Como usar o Avia: ' + botao.textContent;
+        quadro.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        quadro.allowFullscreen = true;
+        quadro.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.replaceChildren(quadro);
+        quadro.focus();
+      });
+      player.replaceChildren(capa, play);
+    };
+    partes.forEach(function (b) { b.addEventListener('click', function () { mostrarCapa(b); }); });
+    if (partes.length) mostrarCapa(partes[0]);
+  }
 
   // Demonstração "Fale e pronto": a frase é digitada e o cartão aparece,
   // como no app. A data é a de amanhã, no formato do app (dd/MM/aaaa).

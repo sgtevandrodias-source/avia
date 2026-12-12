@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vídeos: como usar o Avia</title>
+  <meta name="description" content="Tutoriais curtos, passo a passo, mostrando como usar o Avia, o app de agenda e lembretes." />
+  <meta name="theme-color" content="#1877F2" />
+  <link rel="canonical" href="https://edsavia.com.br/videos" />
+  <link rel="icon" href="imagens/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" />
+  <link rel="stylesheet" href="estilo.css?v=2" />
+  <script src="script.js?v=2"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-linha">
+      <a class="marca" href="/" aria-label="Avia, voltar ao site">
+        <img src="imagens/icon-192.png" alt="" width="52" height="52" />
+      </a>
+      <div class="topo-acoes">
+        <a class="link-entrar" href="/">← Voltar ao site</a>
+        <a class="botao botao-pequeno" href="https://play.google.com/store/apps/details?id=com.avia.app" rel="noopener">Baixar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-videos">
+    <div class="container">
+      <h1>Como usar o Avia</h1>
+      <!-- Para pôr ou trocar um vídeo: o código do link do YouTube (youtu.be/CÓDIGO)
+           vai em data-video. Parte com data-video vazio fica escondida. -->
+      <ul class="partes" aria-label="Escolha a parte">
+        <li><button class="parte" type="button" data-video="tGBuPIMs170" data-capa="videos/capa-1.jpg">Parte 1</button></li>
+        <li><button class="parte" type="button" data-video="J7osafKDRHc" data-capa="videos/capa-2.jpg">Parte 2</button></li>
+        <li><button class="parte" type="button" data-video="K6lKnrvFqms" data-capa="videos/capa-3.jpg">Parte 3</button></li>
+        <li><button class="parte" type="button" data-video="-hWs3tsLdQA" data-capa="videos/capa-4.jpg">Parte 4</button></li>
+        <li><button class="parte" type="button" data-video="" data-capa="videos/capa-5.jpg">Parte 5</button></li>
+      </ul>
+      <div class="player" aria-live="polite"></div>
+      <p class="videos-nota">Os vídeos são do YouTube e só carregam quando você toca para assistir.</p>
+    </div>
+  </main>
+</body>
+</html>

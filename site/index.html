@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" />
-  <link rel="stylesheet" href="estilo.css" />
-  <script src="script.js"></script>
+  <link rel="stylesheet" href="estilo.css?v=2" />
+  <script src="script.js?v=2"></script>
 
   <script type="application/ld+json">
   {
@@ -53,7 +53,7 @@
       </a>
       <nav aria-label="Seções da página">
         <ul class="menu">
-          <li><a href="#videos">Vídeos</a></li>
+          <li><a href="/videos">Vídeos</a></li>
           <li><a href="#fale">Como funciona</a></li>
           <li><a href="#recursos">Recursos</a></li>
           <li><a href="#telas">Telas</a></li>
@@ -95,23 +95,18 @@
       </div>
     </section>
 
-    <!-- 1b. Vídeos tutoriais (YouTube, não listados). Para trocar ou acrescentar
-         um vídeo, ponha o código do link do YouTube em data-video. O vídeo só é
-         carregado quando a pessoa toca no play (até lá é só a capa, guardada
-         aqui), pelo endereço do YouTube sem cookies de rastreamento. -->
-    <section class="secao secao-cinza" id="videos">
+    <!-- 1b. Faixa dos vídeos tutoriais: só um destaque que leva à página /videos -->
+    <section class="faixa-videos" id="videos">
       <div class="container">
-        <h2 class="centro revelar">Veja o Avia funcionando</h2>
-        <p class="lead centro revelar">Tutoriais curtos, passo a passo. Toque para assistir.</p>
+        <a class="cartao-videos revelar" href="/videos">
+          <span class="cartao-videos-play" aria-hidden="true"></span>
+          <span class="cartao-videos-texto">
+            <strong>Aprenda a usar o Avia em vídeos curtos</strong>
+            <span>Tutoriais passo a passo, direto do celular.</span>
+          </span>
+          <span class="cartao-videos-botao">Assistir aos vídeos</span>
+        </a>
       </div>
-      <ul class="videos" aria-label="Vídeos tutoriais do Avia">
-        <li><button class="video" type="button" data-video="tGBuPIMs170" aria-label="Assistir: Como usar o Avia, parte 1 de 5"><img src="videos/capa-1.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 1</p></li>
-        <li><button class="video" type="button" data-video="J7osafKDRHc" aria-label="Assistir: Como usar o Avia, parte 2 de 5"><img src="videos/capa-2.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 2</p></li>
-        <li><button class="video" type="button" data-video="K6lKnrvFqms" aria-label="Assistir: Como usar o Avia, parte 3 de 5"><img src="videos/capa-3.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 3</p></li>
-        <li><button class="video" type="button" data-video="-hWs3tsLdQA" aria-label="Assistir: Como usar o Avia, parte 4 de 5"><img src="videos/capa-4.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 4</p></li>
-        <li><button class="video" type="button" data-video="" aria-label="Assistir: Como usar o Avia, parte 5 de 5"><img src="videos/capa-5.jpg" width="420" height="912" loading="lazy" alt="" /><span class="video-play" aria-hidden="true"></span></button><p class="video-titulo">Parte 5</p></li>
-      </ul>
-      <p class="videos-nota centro">Os vídeos são do YouTube e só carregam quando você toca para assistir.</p>
     </section>
 
     <!-- 2. O problema -->
