@@ -1,6 +1,6 @@
 # Estado do projeto Avia
 
-> **Última atualização:** 12/12/2026 (teste da voz da 1.6.0 aprovado e texto da loja colado; reembolso dos testadores descartado; versão **1.7.0** com 5 ajustes pedidos pelo Evandro: e-mail de boas-vindas e política **publicados**; build de produção `b8166a87` (versionCode 9) **enviado à loja, em análise, 100%**; ver seção 9C). Antes, 09/12/2026 (🎉 **primeira assinatura real**: plano anual, comprada em 08/12 às 23h21, ativa e confirmada pelo servidor). Antes, 08/12/2026 (1.6.0 com a voz limitada a 3 por dia no Grátis **publicada na produção, 100%**; termos e site atualizados; repetições "uma à frente" publicadas no servidor; falta o Evandro testar a voz e colar o texto novo da loja). Antes, 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
+> **Última atualização:** 12/12/2026 (🎉 **versão 1.7.0 aprovada e publicada na produção, 100%** (envio 10); app web publicado com os ajustes e a política nova; ver seção 9C). Antes, no mesmo dia (teste da voz da 1.6.0 aprovado e texto da loja colado; reembolso dos testadores descartado; versão **1.7.0** com 5 ajustes pedidos pelo Evandro: e-mail de boas-vindas e política **publicados**; build de produção `b8166a87` (versionCode 9) **enviado à loja, em análise, 100%**; ver seção 9C). Antes, 09/12/2026 (🎉 **primeira assinatura real**: plano anual, comprada em 08/12 às 23h21, ativa e confirmada pelo servidor). Antes, 08/12/2026 (1.6.0 com a voz limitada a 3 por dia no Grátis **publicada na produção, 100%**; termos e site atualizados; repetições "uma à frente" publicadas no servidor; falta o Evandro testar a voz e colar o texto novo da loja). Antes, 07/12/2026 (Freemium: texto da loja aprovado; 1.5.0 (versão 7) aprovada no teste interno e **aprovada e publicada na produção (100%)**, junto com a Segurança dos dados (envio 6). 🎉 **Virada do Freemium feita às 16h55 (19:55 UTC)**: servidor, termos, app web e site com os planos publicados; preço do app mudado para **grátis** e texto novo da loja enviado para revisão; conferência feita).
 >
 > **Para o Claude:** este arquivo é carregado em toda sessão pelo `CLAUDE.md`. Ele é a fonte da verdade sobre **em que pé o projeto está**. Sempre que uma tarefa mudar o estágio do projeto (deploy, build, migração, publicação, decisão do Evandro, pendência resolvida ou criada), **atualize as seções afetadas e a data acima no fim da tarefa**, e mostre ao Evandro o que mudou. Se algo aqui contradizer o código ou o Git, confie no código e corrija este arquivo.
 >
@@ -357,7 +357,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 
 ## 9C. Versão 1.7.0: 5 ajustes pedidos pelo Evandro (12/12/2026)
 
-**Situação:** código escrito e conferido (tipos do app e do servidor, montagem Android e web sem erro). `app.json` em 1.7.0.
+**Situação:** 🎉 **publicada na Play Store em 12/12/2026 (envio 10, 100%)** e no app web no mesmo dia. `app.json` em 1.7.0.
 
 1. **Configurações reorganizadas:** a tela virou uma lista com 5 partes, cada uma com a sua tela (`src/screens/config/`): Conta (nome no app, trocar de conta, sair, excluir conta na "Zona de perigo"), Preferências (aparência e dados do aparelho), Senhas e segurança (senha, criptografia, sair dos outros aparelhos), Agenda Google e Sobre (site, feedback, privacidade, termos, versão). Saíram só o botão "Sincronizar agora" (o app sincroniza sozinho) e o texto longo do Sobre (trocado pelo link do site).
 2. **Tarefa feita não mostra a estrelinha de prioridade.** A prioridade continua guardada: desmarcar o "feita" traz a estrela de volta, e as próximas repetições continuam com prioridade (decisões do Evandro). Só no app (`ItemCard`, `MenuTarefa`, `ItemDetailScreen`).
@@ -372,9 +372,11 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 
 **Build:** AAB de produção 1.7.0, build EAS `b8166a87` (12/12/2026), **pronto** (versionCode 9). Decisão do Evandro: **sem APK de teste**, direto para a loja.
 
-✅ **Enviado ao Play Console em 12/12/2026** (produção, **lançamento completo, 100%**, decisão do Evandro; único aviso: o de sempre, do arquivo de desofuscação/R8). Em análise.
+✅ **Enviado ao Play Console em 12/12/2026** (produção, **lançamento completo, 100%**, decisão do Evandro; único aviso: o de sempre, do arquivo de desofuscação/R8). 🎉 **Aprovado e publicado no mesmo dia** (envio 10).
 
-**Falta:** confirmar a aprovação na loja; publicar o app web (`npm run deploy:web`, leva os ajustes 1 a 4) e a política no app web; push para o GitHub.
+✅ **App web publicado em 12/12/2026** (app.edsavia.com.br: ajustes 1 a 4 e a política de privacidade nova, conferida no ar). Enviado para o GitHub.
+
+**Falta:** o Evandro atualizar o app pela loja e conferir os 4 ajustes no celular.
 
 ---
 
@@ -398,6 +400,7 @@ Plano completo em PDF (só no computador do Evandro, fora do Git): `PLANO_FREEMI
 | 07/12/2026 | Versão **1.5.0 (7)** aprovada e publicada na produção (100%). 🎉 **Virada do Freemium às 16h55**: o Avia passa a ser grátis com o Avia Premium; quem já tinha conta vira Premium vitalício. |
 | 08/12/2026 | Versão **1.6.0 (8)** publicada (100%): voz com limite de 3 lembretes por dia no Grátis. Servidor: as repetições passam a ter sempre a próxima criada ("uma à frente"), e os avisos antecipados voltam a funcionar em todas. |
 | 08/12/2026, 23h21 | 🎉 **Primeira assinatura real** do Avia Premium (plano anual). |
+| 12/12/2026 | Versão **1.7.0 (9)** publicada (100%) e no app web: Configurações em partes, estrela some ao concluir, menu abre e fecha, "Avia que alivia!" como bloco de notas. E-mail de boas-vindas automático (Resend) e ola@edsavia.com.br. |
 | 05/12/2026 | Checagem geral (tudo no ar; o backup de 23/11 não rodou). **Correção da sincronização** entre aparelhos (migração 0024, publicada; os aparelhos recebem tudo de novo uma vez). Apelido e sugestão de e-mails no servidor (0023). Versão **1.4.0** (8 melhorias e a cor azul): APK testado e aprovado, site publicado e versão 5 **aprovada e publicada** na produção no mesmo dia (100%). Todas as decisões do Freemium tomadas. **Site de apresentação** no ar em edsavia.com.br; o app web mudou para **app.edsavia.com.br**. |
 
 ---
