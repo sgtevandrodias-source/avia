@@ -1,10 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import * as db from '../db/database';
 import { sincronizarAgenda } from '../agenda/agenda';
 import { ehPremiumAgora } from '../premium/estadoPremium';
 import { useAuth } from '../auth/AuthContext';
 import { useCategorias } from './CategoriasContext';
+import { useCompartilhamentos } from './CompartilhamentosContext';
 import {
   agendarNotificacaoDoItem,
   cancelarNotificacoesDoItem,
@@ -18,6 +19,7 @@ import type { Item, NovoItem } from '../types/item';
 // computador (ver melhoria pedida). Sem infra nova (WebSocket/push): só
 // reaproveita sincronizarAgora(), que já é barata quando não há nada novo.
 const INTERVALO_POLLING_MS = 20_000;
+const INTERVALO_COMPARTILHADOS_WEB_MS = 2 * 60_000;
 
 interface ItemsContextValue {
   itens: Item[];
@@ -42,6 +44,8 @@ export function ItemsProvider({ children }: { children: React.ReactNode }) {
   const sincronizacaoEmCurso = useRef(false);
   const recarregarEmCurso = useRef<Promise<void> | null>(null);
   const { recarregar: recarregarCategorias } = useCategorias();
+  const { recarregar: recarregarCompartilhados, levarEdicoesAosCompartilhados } = useCompartilhamentos();
+  const ultimaLeituraCompartilhados = useRef(0);
 
   // Só lê o que já está no SQLite local. Quem decide e cria a próxima
   // ocorrência de uma série recorrente é o Worker agora
@@ -88,11 +92,26 @@ export function ItemsProvider({ children }: { children: React.ReactNode }) {
       // o desbloqueio) já tinha dado certo — só a atualização da lista
       // depois é que tropeçou, e ela mesma se recupera no próximo ciclo.
       await Promise.all([recarregar(), recarregarCategorias()]).catch(() => {});
+      // Compartilhados: a sincronização acima já baixou as mudanças (ex.: quem
+      // compartilhou marcou como feito ou editou), mas a tela só as mostra
+      // depois de reler a lista. Também manda as edições dos itens que ESTA
+      // conta compartilhou. Na web a leitura vai ao servidor (não há cópia
+      // local), por isso lá ela acontece no máximo a cada 2 minutos.
+      const agora = Date.now();
+      if (Platform.OS !== 'web' || agora - ultimaLeituraCompartilhados.current >= INTERVALO_COMPARTILHADOS_WEB_MS) {
+        ultimaLeituraCompartilhados.current = agora;
+        try {
+          const compartilhados = await recarregarCompartilhados();
+          await levarEdicoesAosCompartilhados(await db.listarItens(), compartilhados);
+        } catch {
+          // Nunca derruba a sincronização: tenta de novo na próxima.
+        }
+      }
     } finally {
       sincronizacaoEmCurso.current = false;
       setSincronizando(false);
     }
-  }, [recarregar, recarregarCategorias]);
+  }, [recarregar, recarregarCategorias, recarregarCompartilhados, levarEdicoesAosCompartilhados]);
 
   // Reage a `usuario?.id` além de rodar no mount: cobre tanto a carga
   // inicial quanto a troca pra outra conta salva neste aparelho (ver

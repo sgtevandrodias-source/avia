@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Animated, FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import {
   addMonths,
@@ -25,7 +26,7 @@ import { itemDeCompartilhamento } from '../utils/compartilhamentos';
 import { useTheme } from '../theme/ThemeContext';
 import type { Paleta } from '../theme/paletas';
 import { fonts } from '../theme/typography';
-import { hojeISO } from '../utils/periodos';
+import { hojeISO, ordenarPorHorario } from '../utils/periodos';
 import type { Item } from '../types/item';
 
 const LETRAS_DIA_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
@@ -53,6 +54,9 @@ export function CalendarioScreen() {
   const navigation = useNavigation<any>();
   const [mesAtual, setMesAtual] = useState(() => startOfMonth(new Date()));
   const [diaSelecionado, setDiaSelecionado] = useState(hojeISO());
+  // Botão ⇕ entre o calendário e a lista: esconde a grade dos dias para
+  // sobrar mais espaço para as tarefas, e mostra de novo.
+  const [calendarioRecolhido, setCalendarioRecolhido] = useState(false);
   const { width: larguraTela } = useWindowDimensions();
   const deslocamento = useRef(new Animated.Value(0)).current;
 
@@ -154,12 +158,16 @@ export function CalendarioScreen() {
     return [...diasAntes, ...diasMes, ...diasDepois];
   }, [mesAtual]);
 
-  const itensDoDia = useMemo(() => itensPorDia.get(diaSelecionado) ?? [], [itensPorDia, diaSelecionado]);
+  const itensDoDia = useMemo(
+    () => ordenarPorHorario(itensPorDia.get(diaSelecionado) ?? []),
+    [itensPorDia, diaSelecionado],
+  );
   useListaParaSelecao(itensDoDia);
   const dataSelecionadaObj = parseISO(diaSelecionado);
 
   return (
     <SafeAreaView style={styles.container} edges={[]}>
+      {!calendarioRecolhido && (
       <GestureDetector gesture={gestoMes}>
       <View>
         <View style={styles.navMes}>
@@ -220,12 +228,29 @@ export function CalendarioScreen() {
         </Animated.View>
       </View>
       </GestureDetector>
+      )}
 
-      <Text style={styles.subtituloLista}>
-        {isSameDay(dataSelecionadaObj, new Date())
-          ? 'Hoje'
-          : format(dataSelecionadaObj, "EEEE, d 'de' MMMM", { locale: ptBR })}
-      </Text>
+      <View style={styles.linhaSubtitulo}>
+        <Text style={styles.subtituloLista}>
+          {isSameDay(dataSelecionadaObj, new Date())
+            ? 'Hoje'
+            : format(dataSelecionadaObj, "EEEE, d 'de' MMMM", { locale: ptBR })}
+        </Text>
+        <Pressable
+          onPress={() => setCalendarioRecolhido((atual) => !atual)}
+          style={styles.botaoRecolher}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={calendarioRecolhido ? 'Mostrar o calendário' : 'Recolher o calendário'}
+        >
+          <Ionicons
+            name={calendarioRecolhido ? 'chevron-expand' : 'chevron-collapse'}
+            size={18}
+            color={colors.urgentHoje}
+          />
+          <Text style={styles.botaoRecolherTexto}>{calendarioRecolhido ? 'Mostrar calendário' : 'Recolher'}</Text>
+        </Pressable>
+      </View>
 
       <FlatList
         data={itensDoDia}
@@ -310,15 +335,33 @@ function criarEstilos(colors: Paleta) {
   textoDiaFora: { color: colors.textMuted },
   textoDiaSelecionado: { color: colors.white, fontFamily: fonts.bold },
   pontoEvento: { width: 5, height: 5, borderRadius: 2.5, marginTop: 2 },
-  subtituloLista: {
-    fontFamily: fonts.bold,
-    fontSize: 13,
-    color: colors.textSecondary,
-    textTransform: 'uppercase',
+  linhaSubtitulo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 16,
     marginTop: 16,
     marginBottom: 6,
   },
+  subtituloLista: {
+    flexShrink: 1,
+    fontFamily: fonts.bold,
+    fontSize: 13,
+    color: colors.textSecondary,
+    textTransform: 'uppercase',
+  },
+  botaoRecolher: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.urgentHoje,
+    marginLeft: 8,
+  },
+  botaoRecolherTexto: { fontFamily: fonts.bold, fontSize: 12, color: colors.urgentHoje },
   lista: { paddingHorizontal: 16, paddingBottom: 24 },
   vazio: { paddingTop: 20, alignItems: 'center' },
   vazioTexto: { fontFamily: fonts.medium, fontSize: 14, color: colors.textMuted },

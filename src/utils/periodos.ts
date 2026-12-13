@@ -128,6 +128,31 @@ export function ordenarPorUrgencia(itens: Item[]): Item[] {
   });
 }
 
+/** Hora do item ("HH:mm"), ou null quando não tem horário (dia todo, sem hora). */
+function horaDoItem(item: Item): string | null {
+  if (item.tipoHorario === 'compromisso') return item.horaCompromisso || null;
+  if (item.tipoHorario === 'prazo') return item.horaLimite || null;
+  return null;
+}
+
+/**
+ * Ordem cronológica de um mesmo dia (lista do Calendário): primeiro as
+ * tarefas sem horário (decisão do Evandro, 13/12/2026), depois as com
+ * horário, da mais cedo para a mais tarde. Empate: pelo título.
+ */
+export function ordenarPorHorario(itens: Item[]): Item[] {
+  return [...itens].sort((a, b) => {
+    const horaA = horaDoItem(a);
+    const horaB = horaDoItem(b);
+    if (horaA !== horaB) {
+      if (horaA === null) return -1;
+      if (horaB === null) return 1;
+      return horaA.localeCompare(horaB);
+    }
+    return a.titulo.localeCompare(b.titulo, 'pt-BR');
+  });
+}
+
 export function agruparPorCategoria(itens: Item[]): Map<Item['categoria'], Item[]> {
   const grupos = new Map<Item['categoria'], Item[]>();
   for (const item of itens) {

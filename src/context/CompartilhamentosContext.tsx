@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import * as Notifications from 'expo-notifications';
 import * as db from '../db/database';
 import { useAuth } from '../auth/AuthContext';
@@ -14,12 +14,41 @@ interface CompartilhamentosContextValue {
   enviados: ItemCompartilhadoLocal[];
   recebidos: ItemCompartilhadoLocal[];
   carregando: boolean;
-  recarregar: () => Promise<void>;
+  recarregar: () => Promise<ItemCompartilhadoLocal[]>;
   compartilharItem: (item: Item, emailDestinatario: string) => Promise<void>;
   responderCompartilhamento: (id: string, aceitar: boolean) => Promise<void>;
   alternarConclusaoCompartilhado: (id: string) => Promise<void>;
   removerCompartilhamento: (id: string) => Promise<void>;
+  levarEdicoesAosCompartilhados: (itens: Item[], compartilhados: ItemCompartilhadoLocal[]) => Promise<void>;
 }
+
+/** Os campos da cópia que quem recebe vê, a partir do item original (já decifrado). */
+type CopiaCompartilhada = Pick<
+  ItemCompartilhadoLocal,
+  | 'titulo'
+  | 'textoOriginal'
+  | 'data'
+  | 'horaCompromisso'
+  | 'horaLimite'
+  | 'tipoHorario'
+  | 'categoriaNome'
+  | 'categoriaIcone'
+  | 'categoriaCor'
+  | 'notas'
+>;
+
+const CAMPOS_DA_COPIA: (keyof CopiaCompartilhada)[] = [
+  'titulo',
+  'textoOriginal',
+  'data',
+  'horaCompromisso',
+  'horaLimite',
+  'tipoHorario',
+  'categoriaNome',
+  'categoriaIcone',
+  'categoriaCor',
+  'notas',
+];
 
 const CompartilhamentosContext = createContext<CompartilhamentosContextValue | null>(null);
 
@@ -45,7 +74,9 @@ export function CompartilhamentosProvider({ children }: { children: React.ReactN
   const { categorias } = useCategorias();
 
   const recarregar = useCallback(async () => {
-    setItensCompartilhados(await db.listarItensCompartilhados());
+    const lista = await db.listarItensCompartilhados();
+    setItensCompartilhados(lista);
+    return lista;
   }, []);
 
   // Reage a `usuario?.id` além de rodar no mount: cobre tanto a carga
@@ -184,6 +215,73 @@ export function CompartilhamentosProvider({ children }: { children: React.ReactN
     [],
   );
 
+  // Quem COMPARTILHOU editou o item (título, data, hora, categoria, notas):
+  // manda a cópia nova para o servidor, que atualiza o que a outra pessoa vê,
+  // sem pedir novo aceite. Roda depois de cada sincronização (ver
+  // ItemsContext.sincronizarAgora), então pega edição feita em qualquer
+  // aparelho da conta. Compara com a cópia guardada aqui e só chama a API
+  // quando algo mudou. Item cifrado e ainda bloqueado neste aparelho fica de
+  // fora (aqui não dá para ler o texto). Nunca lança erro: se falhar, tenta
+  // de novo na próxima sincronização.
+  const enviandoEdicoes = useRef(false);
+  // As categorias mudam de objeto a cada sincronização; lidas por ref, esta
+  // função fica sempre a mesma e não faz a sincronização recomeçar sozinha.
+  const categoriasRef = useRef(categorias);
+  categoriasRef.current = categorias;
+  const levarEdicoesAosCompartilhados = useCallback(
+    async (itens: Item[], compartilhados: ItemCompartilhadoLocal[]) => {
+      if (enviandoEdicoes.current) return;
+      enviandoEdicoes.current = true;
+      try {
+        const ativos = compartilhados.filter((c) => c.papel === 'enviado' && c.status !== 'recusado');
+        if (ativos.length === 0) return;
+        const porId = new Map(itens.map((i) => [i.id, i]));
+        const jaEnviados = new Set<string>();
+        let mudou = false;
+        for (const compartilhado of ativos) {
+          const item = porId.get(compartilhado.itemId);
+          if (!item || jaEnviados.has(item.id) || tituloOuNotasBloqueados(item)) continue;
+          const categoria = categoriaInfo(categoriasRef.current, item.categoria);
+          const copia: CopiaCompartilhada = {
+            titulo: item.titulo,
+            textoOriginal: item.textoOriginal,
+            data: item.data,
+            horaCompromisso: item.horaCompromisso,
+            horaLimite: item.horaLimite,
+            tipoHorario: item.tipoHorario,
+            categoriaNome: categoria.nome,
+            categoriaIcone: categoria.icone,
+            categoriaCor: categoria.cor,
+            notas: item.notas,
+          };
+          const diferente = CAMPOS_DA_COPIA.some((campo) => (compartilhado[campo] ?? null) !== (copia[campo] ?? null));
+          if (!diferente) continue;
+          jaEnviados.add(item.id);
+          try {
+            await chamarApi(`/compartilhamentos/item/${encodeURIComponent(item.id)}`, {
+              method: 'PUT',
+              body: JSON.stringify(copia),
+            });
+            // Guarda a cópia nova aqui também, para não reenviar antes de a
+            // próxima sincronização trazer a versão do servidor.
+            for (const c of ativos.filter((a) => a.itemId === item.id)) {
+              await db.upsertItemCompartilhadoLocal({ ...c, ...copia });
+            }
+            mudou = true;
+          } catch {
+            // Sem internet ou servidor fora: tenta de novo na próxima sincronização.
+          }
+        }
+        if (mudou) await recarregar();
+      } catch {
+        // Nunca derruba a sincronização por causa disso.
+      } finally {
+        enviandoEdicoes.current = false;
+      }
+    },
+    [recarregar],
+  );
+
   return (
     <CompartilhamentosContext.Provider
       value={{
@@ -195,6 +293,7 @@ export function CompartilhamentosProvider({ children }: { children: React.ReactN
         responderCompartilhamento,
         alternarConclusaoCompartilhado,
         removerCompartilhamento,
+        levarEdicoesAosCompartilhados,
       }}
     >
       {children}

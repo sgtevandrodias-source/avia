@@ -19,6 +19,7 @@ import { useAuth } from '../auth/AuthContext';
 import { useItems } from '../context/ItemsContext';
 import { useCategorias } from '../context/CategoriasContext';
 import { useCompartilhamentos } from '../context/CompartilhamentosContext';
+import { itemDeCompartilhamento } from '../utils/compartilhamentos';
 import { campoOuBloqueado, tituloOuNotasBloqueados } from '../crypto/itemCriptografia';
 import { SeletorHora } from '../components/SeletorHora';
 import { useTheme } from '../theme/ThemeContext';
@@ -87,11 +88,15 @@ function ChipCategoria({
  * como essa tela buscar por id. Só quem criou o item de verdade edita; aqui
  * só dá pra ver os campos e remover da própria agenda.
  */
-function ItemCompartilhadoDetalhe({ item }: { item: Item }) {
+function ItemCompartilhadoDetalhe({ item: itemAoAbrir }: { item: Item }) {
   const { colors } = useTheme();
   const styles = useMemo(() => criarEstilos(colors), [colors]);
   const navigation = useNavigation<any>();
-  const { removerCompartilhamento } = useCompartilhamentos();
+  const { removerCompartilhamento, recebidos } = useCompartilhamentos();
+  // Mostra sempre a versão mais nova: se quem compartilhou editar ou marcar
+  // como feito com esta tela aberta, ela se atualiza sozinha.
+  const vivo = recebidos.find((c) => c.id === itemAoAbrir.compartilhamentoId);
+  const item = vivo ? itemDeCompartilhamento(vivo) : itemAoAbrir;
 
   const dataFormatada = format(parse(item.data, 'yyyy-MM-dd', new Date()), 'dd/MM/yyyy');
   const horario =
@@ -139,9 +144,16 @@ function ItemCompartilhadoDetalhe({ item }: { item: Item }) {
           {item.categoriaIconeCompartilhado} {item.categoriaNomeCompartilhado}
         </Text>
 
+        {item.status === 'feito' && (
+          <>
+            <Text style={styles.label}>Situação</Text>
+            <Text style={styles.textoSomenteLeitura}>✅ Feito</Text>
+          </>
+        )}
+
         {item.notas && (
           <>
-            <Text style={styles.label}>Notas</Text>
+            <Text style={styles.label}>Notas de {item.compartilhadoPorNome}</Text>
             <Text style={styles.textoSomenteLeitura}>{item.notas}</Text>
           </>
         )}

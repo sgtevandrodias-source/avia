@@ -210,6 +210,7 @@ export function ItemCard({ item, corPendente, onToggle, onPress }: Props) {
           )}
           {atrasado && <Text style={styles.avisoAtrasado}>⚠️ Atrasado</Text>}
           {somenteLeitura && <Text style={styles.seloCompartilhado}>👥 de {item.compartilhadoPorNome}</Text>}
+          {somenteLeitura && !!item.notas && <Text style={styles.seloCompartilhado}>📝 com notas</Text>}
           {transferencia && (
             <Text style={styles.seloTransferencia}>⏳ Aguardando aceite de {transferencia.paraNome}</Text>
           )}

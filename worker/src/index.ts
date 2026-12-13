@@ -1250,6 +1250,71 @@ async function tratarCompartilhamentos(
 
   if (!id) return json({ erro: 'Rota não encontrada' }, 404);
 
+  // PUT /compartilhamentos/item/:itemId — o CRIADOR editou o item original:
+  // atualiza a cópia (snapshot) em todos os compartilhamentos ativos dele,
+  // sem pedir novo aceite e sem notificação. É o app de quem criou que manda
+  // os campos já decifrados (o servidor não lê item cifrado), por isso a
+  // atualização vem do aparelho e não daqui. Só grava se algo mudou, para
+  // não reenviar a mesma cópia a cada sincronização.
+  if (request.method === 'PUT' && id === 'item' && subrota) {
+    const corpo = (await request.json()) as {
+      titulo?: string;
+      textoOriginal?: string;
+      data?: string;
+      horaCompromisso?: string | null;
+      horaLimite?: string | null;
+      tipoHorario?: string;
+      categoriaNome?: string;
+      categoriaIcone?: string;
+      categoriaCor?: string;
+      notas?: string | null;
+    };
+    const { titulo, textoOriginal, data, tipoHorario, categoriaNome, categoriaIcone, categoriaCor } = corpo;
+    if (!titulo || !textoOriginal || !data || !tipoHorario || !categoriaNome || !categoriaIcone || !categoriaCor) {
+      return json({ erro: 'Dados incompletos' }, 400);
+    }
+    if (
+      textoGrande(titulo, LIMITE_TEXTO_LONGO) ||
+      textoGrande(textoOriginal, LIMITE_TEXTO_LONGO) ||
+      textoGrande(corpo.notas, LIMITE_TEXTO_LONGO) ||
+      textoGrande(categoriaNome, LIMITE_TEXTO_CURTO) ||
+      textoGrande(categoriaIcone, LIMITE_TEXTO_CURTO) ||
+      textoGrande(categoriaCor, LIMITE_TEXTO_CURTO)
+    ) {
+      return respostaTextoGrande();
+    }
+    const item = await buscarPorId(env.DB, subrota, usuarioId);
+    if (!item) return json({ erro: 'Item não encontrado' }, 403);
+
+    const resultado = await env.DB.prepare(
+      `UPDATE compartilhamentos SET
+         titulo = ?1, texto_original = ?2, data = ?3, hora_compromisso = ?4, hora_limite = ?5,
+         tipo_horario = ?6, categoria_nome = ?7, categoria_icone = ?8, categoria_cor = ?9, notas = ?10,
+         atualizado_em = ?11
+       WHERE item_id = ?12 AND criador_id = ?13 AND excluido = 0 AND status != 'recusado'
+         AND (titulo IS NOT ?1 OR texto_original IS NOT ?2 OR data IS NOT ?3 OR hora_compromisso IS NOT ?4
+           OR hora_limite IS NOT ?5 OR tipo_horario IS NOT ?6 OR categoria_nome IS NOT ?7
+           OR categoria_icone IS NOT ?8 OR categoria_cor IS NOT ?9 OR notas IS NOT ?10)`,
+    )
+      .bind(
+        titulo,
+        textoOriginal,
+        data,
+        corpo.horaCompromisso ?? null,
+        corpo.horaLimite ?? null,
+        tipoHorario,
+        categoriaNome,
+        categoriaIcone,
+        categoriaCor,
+        corpo.notas ?? null,
+        new Date().toISOString(),
+        subrota,
+        usuarioId,
+      )
+      .run();
+    return json({ ok: true, atualizados: resultado.meta.changes ?? 0 });
+  }
+
   // POST /compartilhamentos/:id/responder — só o destinatário aceita/recusa.
   if (request.method === 'POST' && subrota === 'responder') {
     const registro = await buscarCompartilhamentoPorId(env.DB, id);
