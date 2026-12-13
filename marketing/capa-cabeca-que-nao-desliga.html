@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;font-family:Inter,sans-serif;overflow:hidden;display:flex}
+.noite{width:600px;height:630px;background:radial-gradient(500px 400px at 30% 20%,#24345e,#121a33 70%);position:relative;overflow:hidden}
+.dia{width:600px;height:630px;background:radial-gradient(600px 500px at 70% 10%,#ffffff,#E8F1FE 75%);position:relative}
+.lua{position:absolute;left:46px;top:40px;width:54px;height:54px;border-radius:50%;box-shadow:14px -8px 0 0 #f4e7b5;transform:rotate(-10deg)}
+.hora{position:absolute;right:44px;top:44px;color:#ff7a5c;font-weight:800;font-size:44px;letter-spacing:1px;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,92,51,.55)}
+.nota{position:absolute;padding:16px 18px;border-radius:6px;font-weight:700;font-size:21px;line-height:1.25;color:#2a2a2a;box-shadow:0 12px 24px rgba(0,0,0,.45);width:220px}
+.n1{background:#ffe27a;left:40px;top:140px;transform:rotate(-7deg)}
+.n2{background:#ffb3a1;left:300px;top:130px;transform:rotate(6deg)}
+.n3{background:#b9e0ff;left:70px;top:330px;transform:rotate(4deg)}
+.n4{background:#ffe27a;left:320px;top:330px;transform:rotate(-5deg);width:230px}
+.n5{background:#ffd0e2;left:180px;top:480px;transform:rotate(-2deg);width:240px}
+.legenda{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#9fb0d6;font-weight:500;font-size:18px}
+.seta{position:absolute;left:560px;top:270px;width:80px;height:80px;border-radius:50%;background:#1877F2;color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(24,119,242,.5);z-index:5;font-weight:800}
+.cel{position:absolute;left:150px;top:30px;width:330px;height:540px;border-radius:40px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(24,119,242,.25)}
+.tela{width:100%;height:100%;border-radius:30px;background:#FAFAFA;padding:26px 18px;overflow:hidden}
+.tit{color:#1877F2;font-weight:800;font-size:30px;letter-spacing:-.02em}
+.prog{margin-top:14px;font-size:13px;color:#5e5e5e;font-weight:500}
+.barra{height:8px;border-radius:8px;background:#e6e6e6;margin-top:6px;overflow:hidden}
+.barra i{display:block;height:100%;width:75%;background:#2ECC71;border-radius:8px}
+.item{margin-top:12px;background:#fff;border:1px solid #ececec;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+.ok{flex:none;width:24px;height:24px;border-radius:50%;background:#2ECC71;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ab{flex:none;width:24px;height:24px;border-radius:50%;border:2.5px solid #1877F2}
+.t{font-size:15px;font-weight:600;color:#1a1a1a;line-height:1.25}
+.feito .t{color:#aaa;text-decoration:line-through}
+.m{font-size:12px;color:#888;margin-top:3px}
+.estrela{color:#FFC107}
+.frase{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#0F5FCC;font-weight:700;font-size:18px}
+</style></head><body>
+<div class="noite">
+  <div class="lua"></div><div class="hora">23:47</div>
+  <div class="nota n1">A conta de luz vence sexta!</div>
+  <div class="nota n2">Confirmei a consulta da minha mãe?</div>
+  <div class="nota n3">Responder o e&#8209;mail do chefe</div>
+  <div class="nota n4">Reunião da escola: amanhã ou quinta?</div>
+  <div class="nota n5">Comprar o remédio</div>
+  <div class="legenda">Na cabeça: tudo ao mesmo tempo.</div>
+</div>
+<div class="seta">→</div>
+<div class="dia">
+  <div class="cel"><div class="tela">
+    <div class="tit">Avia, Ana!</div>
+    <div class="prog">3 de 4 feitos hoje</div><div class="barra"><i></i></div>
+    <div class="item feito"><span class="ok">✓</span><div><div class="t">Pagar a conta de luz</div><div class="m">Hoje · 10:00</div></div></div>
+    <div class="item feito"><span class="ok">✓</span><div><div class="t">Confirmar a consulta da mãe</div><div class="m">Hoje · 11:30</div></div></div>
+    <div class="item feito"><span class="ok">✓</span><div><div class="t">Responder o e-mail do chefe</div><div class="m">Hoje · 14:00</div></div></div>
+    <div class="item"><span class="ab"></span><div><div class="t"><span class="estrela">★</span> Reunião da escola</div><div class="m">Quinta · 19:00 · lembrete 1 h antes</div></div></div>
+    <div class="item"><span class="ab"></span><div><div class="t">Comprar o remédio</div><div class="m">Hoje · 20:00</div></div></div>
+  </div></div>
+  <div class="frase">No Avia: cada coisa no seu dia e hora.</div>
+</div>
+</body></html>

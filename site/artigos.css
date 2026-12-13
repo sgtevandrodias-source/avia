@@ -1,0 +1,64 @@
+/* Avia: seção de artigos (lista em /artigos e cada artigo). Usa as cores de estilo.css. */
+.pagina-artigos { padding: 28px 0 72px; }
+.pagina-artigos h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 0 0 8px; line-height: 1.1; }
+.artigos-intro { color: var(--texto-2); font-size: 1.1rem; margin: 0 0 28px; }
+.lista-artigos { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+@media (min-width: 760px) { .lista-artigos { grid-template-columns: 1fr 1fr; } }
+.cartao-artigo {
+  display: block; background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio);
+  overflow: hidden; text-decoration: none; color: var(--texto); box-shadow: var(--sombra);
+  transition: transform .15s;
+}
+.cartao-artigo:hover { transform: translateY(-3px); }
+.cartao-artigo img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+.cartao-artigo-texto { display: block; padding: 18px 20px 22px; }
+.cartao-artigo-texto strong { display: block; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; }
+.cartao-artigo-texto span { color: var(--texto-2); }
+.cartao-artigo-texto em { display: block; margin-top: 12px; color: var(--azul); font-style: normal; font-weight: 700; }
+
+/* Um artigo */
+.artigo { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.artigo-voltar { display: inline-block; margin: 0 0 18px; font-weight: 700; text-decoration: none; }
+.artigo h1 { font-size: clamp(1.9rem, 5.5vw, 2.9rem); line-height: 1.1; margin: 0 0 12px; }
+.artigo-info { color: var(--texto-2); font-size: .95rem; margin: 0 0 22px; }
+.artigo-capa { margin: 0 0 30px; }
+.artigo-capa img { display: block; width: 100%; height: auto; border-radius: var(--raio); box-shadow: var(--sombra); aspect-ratio: 1200 / 630; }
+.artigo-corpo { font-size: 1.12rem; line-height: 1.7; }
+.artigo-corpo p { margin: 0 0 1.1em; }
+.artigo-corpo h2 { font-size: clamp(1.4rem, 3.6vw, 1.8rem); line-height: 1.2; color: var(--texto); margin: 1.8em 0 .6em; }
+.artigo-corpo h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; color: var(--azul-escuro); }
+.artigo-corpo ul, .artigo-corpo ol { padding-left: 1.3em; margin: 0 0 1.1em; }
+.artigo-corpo li { margin-bottom: .4em; }
+.artigo-abertura { font-size: 1.22rem; }
+.artigo-destaque {
+  background: var(--azul-claro); border-left: 5px solid var(--azul); border-radius: 14px;
+  padding: 18px 20px; margin: 1.4em 0;
+}
+.artigo-destaque p:last-child { margin-bottom: 0; }
+.artigo-convite {
+  margin: 2.2em 0 1.4em; padding: 28px 24px; border-radius: var(--raio); text-align: center;
+  background: linear-gradient(160deg, var(--azul), var(--azul-escuro)); color: #fff;
+}
+.artigo-convite h2 { color: #fff; margin-top: 0; }
+.artigo-convite p { color: #fff; }
+.artigo-convite a.link-claro { color: #fff; font-weight: 700; }
+.artigo-convite .botoes { justify-content: center; }
+.artigo-lema { text-align: center; font-weight: 800; color: var(--azul); font-size: 1.15rem; }
+.artigo-fontes { margin-top: 2.4em; padding-top: 1.2em; border-top: 1px solid var(--borda); font-size: .92rem; color: var(--texto-2); line-height: 1.55; }
+.artigo-fontes h2 { font-size: 1rem; margin: 0 0 .6em; color: var(--texto); }
+.artigo-fontes ul { padding-left: 1.2em; margin: 0; }
+
+/* Link discreto na página inicial, logo abaixo da faixa dos vídeos */
+.link-artigo-inicio { text-align: center; margin: 20px 0 0; font-size: .98rem; color: var(--texto-2); }
+.link-artigo-inicio a { font-weight: 700; }
+
+/* Duas fotos lado a lado no meio do artigo (no celular, uma embaixo da outra) */
+.artigo-dupla { margin: 1.6em 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .artigo-dupla { grid-template-columns: 1fr 1fr; } }
+.artigo-dupla img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 16px; box-shadow: var(--sombra); }
+.artigo-dupla figcaption { grid-column: 1 / -1; text-align: center; color: var(--texto-2); font-size: .95rem; }
+
+/* Uma foto larga no meio do artigo */
+.artigo-foto { margin: 1.6em 0; }
+.artigo-foto img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: var(--sombra); }
+.artigo-foto figcaption { margin-top: 10px; text-align: center; color: var(--texto-2); font-size: .95rem; }
