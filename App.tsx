@@ -15,6 +15,7 @@ import { AuthProvider, useAuth } from './src/auth/AuthContext';
 import { PremiumProvider } from './src/premium/PremiumContext';
 import { BloqueioWeb } from './src/premium/BloqueioWeb';
 import { AvisoVitalicio } from './src/premium/AvisoVitalicio';
+import { AvisoAtualizacao } from './src/atualizacao/AvisoAtualizacao';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { SplashAnimado } from './src/components/SplashAnimado';
 import { MenuTarefa } from './src/components/MenuTarefa';
@@ -102,6 +103,8 @@ export default function App() {
           <AuthProvider>
             <Conteudo />
           </AuthProvider>
+          {/* Versão nova na Play Store (só Android; ver src/atualizacao/). */}
+          <AvisoAtualizacao />
           <BarraDeStatus />
           {mostrarSplashAnimado && (
             <SplashAnimado aoTerminar={() => setMostrarSplashAnimado(false)} />
