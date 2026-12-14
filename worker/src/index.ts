@@ -6,6 +6,7 @@ import { apagarPensamentosDaConta, tratarPensamentos } from './pensamentos';
 import { apagarTransferenciasDaConta, itensQueSairamDaConta, tratarTransferencias } from './transferencias';
 import { cursorDaSincronizacao } from './sincronizacao';
 import { enviarBoasVindas } from './boasVindas';
+import { apagarCampanhasDaConta, tratarAdminCampanha, tratarSaidaDaLista } from './campanhas';
 import {
   apagarAssinaturasDaConta,
   ehPremium,
@@ -48,6 +49,11 @@ export interface Env {
   // (wrangler secret put); sem ela, nenhum e-mail é enviado.
   RESEND_API_KEY?: string;
   EMAIL_REMETENTE?: string;
+  // E-mails de engajamento (ver src/campanhas.ts). Segredos: EMAIL_SAIR_SEGREDO
+  // assina o link de sair da lista; ADMIN_CAMPANHA_SEGREDO liga a rota
+  // /admin/campanha (sem ele, a rota não existe).
+  EMAIL_SAIR_SEGREDO?: string;
+  ADMIN_CAMPANHA_SEGREDO?: string;
 }
 
 interface ItemApi {
@@ -1431,6 +1437,7 @@ async function excluirContaCompleta(env: Env, usuarioId: string): Promise<void> 
     env.DB.prepare('DELETE FROM arquivos WHERE usuario_id = ?').bind(usuarioId),
     env.DB.prepare('DELETE FROM compartilhamentos WHERE criador_id = ? OR destinatario_id = ?').bind(usuarioId, usuarioId),
     apagarAssinaturasDaConta(env.DB, usuarioId),
+    apagarCampanhasDaConta(env.DB, usuarioId),
     env.DB.prepare('DELETE FROM usuarios WHERE id = ?').bind(usuarioId),
   ]);
 }
@@ -1649,6 +1656,15 @@ export default {
       // /auth/* não exige token — é o próprio login/cadastro.
       if (partes[0] === 'auth') {
         return await tratarAuth(request, env, partes[1]);
+      }
+
+      // E-mails de engajamento (src/campanhas.ts): o link de sair da lista
+      // (público, assinado) e a rota de administração (segredo próprio).
+      if (partes[0] === 'email' && partes[1] === 'sair' && !partes[2]) {
+        return await tratarSaidaDaLista(request, env, url);
+      }
+      if (partes[0] === 'admin' && partes[1] === 'campanha' && !partes[2]) {
+        return await tratarAdminCampanha(request, env, json);
       }
 
       const sessao = await autenticar(request, env);
