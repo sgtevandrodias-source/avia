@@ -27,6 +27,7 @@
  *     - enviar: manda até `limite` e-mails e grava cada um em emails_campanhas;
  *       chame de novo até "restantes" chegar a 0. Ninguém recebe duas vezes.
  *     - teste: manda as 3 versões para UMA conta, sem gravar nada.
+ *     "incluirContasNovas": true (só no plano premium) dispensa os 7 dias.
  *     Pula: quem pediu para sair, contas de teste do Freemium, contas criadas
  *     há menos de 7 dias e endereços que não são e-mail de verdade.
  */
@@ -126,23 +127,20 @@ export const MODELOS: Record<Plano, Modelo> = {
   premium: {
     assunto: (n) => (n ? `Obrigado por assinar, ${n}! Já usou tudo do seu Premium?` : 'Obrigado por assinar! Já usou tudo do seu Premium?'),
     preCabecalho: 'Um guia rápido para tirar o máximo do Avia.',
+    // Texto do Evandro de 16/12/2026 (substitui a versão de 14/12, que não chegou a ser enviada).
     corpo: [
       'Oi, {nome}!',
-      'Primeiro, obrigado. Você escolheu apoiar o Avia, e isso ajuda o app a continuar crescendo do jeito que ele nasceu: simples, sem anúncios e sem rastreamento.',
-      'Agora, deixa eu te mostrar o que a sua assinatura libera. Tem coisa aqui que muita gente ainda não descobriu:',
-      [
-        '- **Fale à vontade.** Sem limite de lembretes por voz. Toque no microfone, ou segure como num áudio de mensagem, e diga do seu jeito: "pagar o aluguel dia 5 todo mês".',
-        '- **Avia que alivia!** Um cantinho privado para escrever ou falar o que você está sentindo, com título e até 500 caracteres. Só você vê. Se quiser, compartilha uma nota com seu psicólogo ou psicóloga.',
-        '- **Compartilhe compromissos.** O churrasco de domingo, a consulta da sua mãe, a reunião do condomínio: mande para outra pessoa do Avia, ela aceita e recebe o lembrete. Quem recebe também precisa ser Premium.',
-        '- **Passe a tarefa adiante.** No Calendário, segure um item, selecione um ou vários e mova para outra conta do Avia. A tarefa passa a ser da outra pessoa.',
-        '- **Google Agenda.** No Android, seus compromissos podem ir também para a agenda do celular.',
-        '- **No computador.** Entre em app.edsavia.com.br com a mesma conta e use o Avia pelo navegador, junto com o celular.',
-        '- **Do seu jeito.** Escolha como o app te chama na tela inicial: "Avia, {nome}!"',
-      ].join('\n'),
-      '**Dica para esta semana:** compartilhe um compromisso com alguém da sua casa. Quando a tarefa é dividida, ninguém precisa ficar lembrando o outro.',
-      'Para ver os detalhes ou gerenciar sua assinatura, abra o menu do app e toque em ⭐ Avia Premium. Se preferir aprender vendo, tem vídeos curtos em edsavia.com.br/videos.',
-      `**Mantenha o Avia atualizado.** Os recursos novos chegam pelas atualizações. ${ATUALIZAR_COMUM} Se aparecer só Abrir, você já está com a versão mais nova. Dica: na página do Avia na Google Play, toque nos três pontinhos lá em cima e marque Ativar atualização automática.`,
-      'Alguma ideia, dúvida ou recurso que faz falta? Responda este e-mail. Eu leio pessoalmente, e muita coisa do Avia nasceu assim.',
+      'Obrigado por assinar o Avia Premium. Seu apoio ajuda o app a continuar simples e sem anúncios.',
+      'Veja tudo que a sua assinatura libera:',
+      '**🎙 Voz sem limite**\nToque no microfone e fale do seu jeito: "pagar o aluguel dia 5 todo mês". O Avia entende a data e a repetição.',
+      '**💻 Avia no computador**\nEntre em app.edsavia.com.br com a mesma conta e use pelo navegador.',
+      '**🤝 Compartilhar compromissos**\nMande a consulta, a reunião ou o churrasco de domingo para outra pessoa do Avia. Ela aceita e recebe o lembrete. Para receber, ela também precisa ser Premium.',
+      '**📅 Google Agenda**\nNo Android, seus compromissos podem ir também para a agenda do celular.',
+      '**🔄 Passar tarefas adiante**\nNo Calendário, segure um item e mova para outra conta do Avia. A tarefa passa a ser da outra pessoa.',
+      '**💙 Avia que alivia!**\nUm cantinho privado para escrever ou falar o que você está sentindo, com até 500 caracteres. Só você vê, a não ser que decida compartilhar.',
+      '**👋 Do seu jeito**\nEm Configurações, escolha como o app chama você na tela inicial.',
+      'Para começar hoje: abra o microfone e fale três coisas que você não pode esquecer esta semana.',
+      'Ficou com dúvida ou sentiu falta de algo? Responda esta mensagem. Eu leio pessoalmente.',
     ],
   },
 };
@@ -206,7 +204,7 @@ export function montarEmailCampanha(
         const itens = linhas.map((l) => `<li style="margin-bottom:6px;">${linhaParaHtml(l.slice(2))}</li>`).join('\n');
         return `<ul style="margin:0 0 16px;padding-left:22px;">\n${itens}\n</ul>`;
       }
-      return `<p style="margin:0 0 16px;">${linhaParaHtml(b)}</p>`;
+      return `<p style="margin:0 0 16px;">${linhas.map(linhaParaHtml).join('<br>')}</p>`;
     })
     .join('\n');
 
@@ -380,6 +378,7 @@ export async function tratarAdminCampanha(request: Request, env: EnvCampanhas, j
     campanha?: string;
     limite?: number;
     testePara?: string;
+    incluirContasNovas?: boolean;
   };
   const campanha = (corpo.campanha ?? CAMPANHA_PADRAO).slice(0, 60);
   const modo = corpo.modo;
@@ -427,6 +426,8 @@ export async function tratarAdminCampanha(request: Request, env: EnvCampanhas, j
     .first<{ n: number }>();
 
   const virada = viradaMs(env);
+  // Só para os assinantes, e só quando pedido: dispensa os 7 dias de conta.
+  const incluirContasNovas = corpo.incluirContasNovas === true && plano === 'premium';
   const limiteIdade = Date.now() - DIAS_MINIMOS_DE_CONTA * 24 * 60 * 60 * 1000;
   const pulados = { saiu_da_lista: 0, conta_de_teste: 0, conta_nova: 0, email_invalido: 0, outro_plano: 0 };
   const destinatarios: ContaRow[] = [];
@@ -436,7 +437,7 @@ export async function tratarAdminCampanha(request: Request, env: EnvCampanhas, j
     if (planoDaConta(c, virada) !== plano) { pulados.outro_plano++; continue; }
     if (c.emails_avisos_off === 1) { pulados.saiu_da_lista++; continue; }
     const criada = dataParaMs(c.criado_em);
-    if (criada === null || criada > limiteIdade) { pulados.conta_nova++; continue; }
+    if (!incluirContasNovas && (criada === null || criada > limiteIdade)) { pulados.conta_nova++; continue; }
     destinatarios.push(c);
   }
 
