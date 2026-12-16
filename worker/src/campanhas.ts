@@ -65,28 +65,30 @@ interface Modelo {
 const ATUALIZAR_COMUM =
   'Abra a Google Play, procure por Avia e toque em Atualizar, se o botão aparecer.';
 
+/** Os 7 recursos do Premium (texto do Evandro, 16/12/2026), nos e-mails dos assinantes e dos vitalícios. */
+const ITENS_PREMIUM = [
+  '**🎙 Voz sem limite**\nToque no microfone e fale do seu jeito: "pagar o aluguel dia 5 todo mês". O Avia entende a data e a repetição.',
+  '**💻 Avia no computador**\nEntre em app.edsavia.com.br com a mesma conta e use pelo navegador.',
+  '**🤝 Compartilhar compromissos**\nMande a consulta, a reunião ou o churrasco de domingo para outra pessoa do Avia. Ela aceita e recebe o lembrete. Para receber, ela também precisa ser Premium.',
+  '**📅 Google Agenda**\nNo Android, seus compromissos podem ir também para a agenda do celular.',
+  '**🔄 Passar tarefas adiante**\nNo Calendário, segure um item e mova para outra conta do Avia. A tarefa passa a ser da outra pessoa.',
+  '**💙 Avia que alivia!**\nUm cantinho privado para escrever ou falar o que você está sentindo, com até 500 caracteres. Só você vê, a não ser que decida compartilhar.',
+  '**👋 Do seu jeito**\nEm Configurações, escolha como o app chama você na tela inicial.',
+];
+
 export const MODELOS: Record<Plano, Modelo> = {
+  // Texto de 16/12/2026, campanha "vitalicio-2026-12-16". O de 14/12 (campanha
+  // "engajamento-2026-12") está no histórico do Git.
   vitalicio: {
-    assunto: (n) => (n ? `${n}, você estava aqui desde o começo. Obrigado!` : 'Você estava aqui desde o começo. Obrigado!'),
-    preCabecalho: 'Seu Premium é para sempre. Veja o que tem de novo para você.',
+    assunto: (n) => (n ? `${n}, você é Avia Premium para sempre. Já usou tudo?` : 'Você é Avia Premium para sempre. Já usou tudo?'),
+    preCabecalho: 'Tudo o que o seu Premium vitalício libera, sem pagar nada.',
     corpo: [
       'Oi, {nome}!',
-      'Você conheceu o Avia antes de todo mundo, quando ele ainda estava sendo testado e ajustado. Foi gente como você, usando, reclamando e dando ideia, que fez o app chegar até aqui. Por isso, quando o Avia ficou grátis, quem já estava com a gente ganhou o Premium vitalício. Sem pagar nada a mais, enquanto o Avia existir.',
-      'Você vê o selo ⭐ Premium vitalício no menu, junto do seu nome.',
-      'O Avia mudou bastante nos últimos tempos, então vale relembrar tudo o que está liberado para você:',
-      [
-        '- **Fale à vontade.** Lembretes por voz sem limite. Diga "consulta dia 20 às 14 horas" e o Avia entende a data, a hora e a categoria.',
-        '- **Avia que alivia!** Agora como bloco de notas, com as abas "Minhas notas" e "Compartilhadas". Escreva ou fale o que está sentindo, com até 500 caracteres. Só você vê, a não ser que decida compartilhar.',
-        '- **Compartilhe compromissos** com outras pessoas do Avia e receba os delas.',
-        '- **Passe a tarefa adiante.** No Calendário, segure um item e mova para outra conta do Avia.',
-        '- **Google Agenda** no Android e **o Avia no computador**, em app.edsavia.com.br, com a mesma conta.',
-        '- **Repetições sempre à vista.** A próxima vez de uma tarefa que se repete já aparece no Calendário: o aniversário deste ano já mostra o do ano que vem.',
-        '- **Do seu jeito.** Escolha como o app te chama: "Avia, {nome}!"',
-      ].join('\n'),
-      '**Um pedido, se puder:** se o Avia faz diferença no seu dia, conte para alguém. O app é grátis para baixar na Google Play, e uma avaliação na loja ajuda outras pessoas a encontrá-lo.',
-      `**Para ver as novidades, atualize o Avia.** Algumas coisas desta lista, como as abas do "Avia que alivia!", só aparecem na versão mais nova. ${ATUALIZAR_COMUM} Se aparecer só Abrir, você já está em dia. Dica: na página do Avia na Google Play, toque nos três pontinhos lá em cima e marque Ativar atualização automática.`,
-      'Tem vídeos curtos mostrando cada recurso em edsavia.com.br/videos.',
-      'E continue mandando suas ideias: é só responder este e-mail. Eu leio pessoalmente.',
+      'Um lembrete importante: você é **Avia Premium vitalício**. Como você chegou ao Avia antes de ele ficar grátis, todos os recursos do Premium estão liberados para você, sem pagar nada, enquanto o Avia existir. Abra o menu do app: o selo ⭐ Premium vitalício aparece junto do seu nome.',
+      'Veja tudo que o seu Premium libera:',
+      ...ITENS_PREMIUM,
+      'Tudo isso já é seu. Para começar hoje: abra o microfone e fale três coisas que você não pode esquecer esta semana.',
+      'Ficou com dúvida ou sentiu falta de algo? Responda esta mensagem. Eu leio pessoalmente.',
     ],
   },
 
@@ -132,13 +134,7 @@ export const MODELOS: Record<Plano, Modelo> = {
       'Oi, {nome}!',
       'Obrigado por assinar o Avia Premium. Seu apoio ajuda o app a continuar simples e sem anúncios.',
       'Veja tudo que a sua assinatura libera:',
-      '**🎙 Voz sem limite**\nToque no microfone e fale do seu jeito: "pagar o aluguel dia 5 todo mês". O Avia entende a data e a repetição.',
-      '**💻 Avia no computador**\nEntre em app.edsavia.com.br com a mesma conta e use pelo navegador.',
-      '**🤝 Compartilhar compromissos**\nMande a consulta, a reunião ou o churrasco de domingo para outra pessoa do Avia. Ela aceita e recebe o lembrete. Para receber, ela também precisa ser Premium.',
-      '**📅 Google Agenda**\nNo Android, seus compromissos podem ir também para a agenda do celular.',
-      '**🔄 Passar tarefas adiante**\nNo Calendário, segure um item e mova para outra conta do Avia. A tarefa passa a ser da outra pessoa.',
-      '**💙 Avia que alivia!**\nUm cantinho privado para escrever ou falar o que você está sentindo, com até 500 caracteres. Só você vê, a não ser que decida compartilhar.',
-      '**👋 Do seu jeito**\nEm Configurações, escolha como o app chama você na tela inicial.',
+      ...ITENS_PREMIUM,
       'Para começar hoje: abra o microfone e fale três coisas que você não pode esquecer esta semana.',
       'Ficou com dúvida ou sentiu falta de algo? Responda esta mensagem. Eu leio pessoalmente.',
     ],
