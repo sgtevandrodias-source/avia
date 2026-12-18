@@ -27,9 +27,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" />
-  <link rel="stylesheet" href="estilo.css?v=2" />
+  <link rel="stylesheet" href="estilo.css?v=3" />
   <link rel="stylesheet" href="artigos.css?v=3" />
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 
   <script type="application/ld+json">
   {
@@ -72,6 +72,22 @@
 
   <main id="conteudo">
 
+    <!-- 0. Faixa de novidades: passa devagar, para ao passar o mouse ou focar. Para pôr uma novidade, copie um <li>. -->
+    <section class="novidades" aria-label="Novidades do Avia">
+      <div class="container novidades-linha">
+        <span class="novidades-rotulo">Novidades</span>
+        <div class="novidades-janela">
+          <ul class="novidades-lista">
+            <li><a href="/artigos/por-que-avia">📰 Novo artigo: "Avia, menino!": de onde vem o nome do Avia</a></li>
+            <li><a href="/videos">🎬 Vídeos tutoriais: a parte 5 já está no ar</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.avia.app" rel="noopener">📲 Versão nova no Google Play: Calendário em ordem de horário</a></li>
+            <li><a href="#pergunta-web">💻 Avia também no computador, em app.edsavia.com.br</a></li>
+            <li><a href="/artigos/esqueci-de-novo">🧠 Artigo: Esqueci de novo. Por que a gente esquece (e como resolver)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- 1. Topo -->
     <section class="hero" id="inicio">
       <div class="container hero-grade">
@@ -87,11 +103,43 @@
           <p class="hero-nota">Grátis para Android. Sem anúncios e sem rastreamento. <a href="#planos">Conheça o Premium</a></p>
         </div>
         <div class="hero-celular revelar">
-          <figure class="celular">
-            <div class="celular-tela" data-nome="hoje-lista.jpg">
-              <img class="tela" src="telas/hoje-lista.jpg" width="738" height="1600" fetchpriority="high"
-                   alt="Tela Hoje do Avia: a saudação no topo, a barra de progresso com 4 de 5 feitos hoje e a lista de lembretes do dia, com os concluídos riscados." />
+          <!-- Demonstração animada feita em HTML, imitando a tela Hoje do app (script.js: "Celular do topo").
+               Sem animação (prefers-reduced-motion ou sem JS), fica parada como um print. -->
+          <figure class="celular" aria-label="Demonstração do Avia: a tela Hoje com a barra de progresso e um lembrete novo sendo criado">
+            <div class="celular-tela vivo" aria-hidden="true">
+              <div class="vivo-topo"><span class="vivo-menu">☰</span><strong>Avia, Ana!</strong><span class="vivo-busca">⌕</span></div>
+              <div class="vivo-progresso">
+                <span class="vivo-contagem">4 de 6 feitos hoje</span>
+                <span class="vivo-barra"><span></span></span>
+              </div>
+              <ul class="vivo-lista">
+                <li class="vivo-item vivo-novo"><span class="vivo-check"></span><span class="vivo-texto"><b>Ligar para a vó</b><small><i class="cat-pessoal">🏠 Pessoal</i> <span class="vivo-hoje">hoje</span> · 19:00</small></span></li>
+                <li class="vivo-item"><span class="vivo-check"></span><span class="vivo-texto"><b>Ler 10 páginas do livro O Jardim Secreto</b><small><i class="cat-pessoal">🏠 Pessoal</i> <span class="vivo-hoje">hoje</span> · 22:30</small></span></li>
+                <li class="vivo-item feito"><span class="vivo-check"></span><span class="vivo-texto"><b>Corrida de 5 km</b><small><i class="cat-diversos">• Diversos</i> <span class="vivo-hoje">hoje</span> · 06:00</small></span></li>
+                <li class="vivo-item feito"><span class="vivo-check"></span><span class="vivo-texto"><b>Reunião com o chefe</b><small><i class="cat-trabalho">💼 Trabalho</i> <span class="vivo-hoje">hoje</span> · 18:00</small></span></li>
+                <li class="vivo-item feito"><span class="vivo-check"></span><span class="vivo-texto"><b>Ir ao shopping com a família</b><small><i class="cat-pessoal">🏠 Pessoal</i> <span class="vivo-hoje">hoje</span> · 19:15</small></span></li>
+                <li class="vivo-item feito vivo-jantar"><span class="vivo-check"></span><span class="vivo-texto"><b>Jantar com a família</b><small><i class="cat-diversos">• Diversos</i> <span class="vivo-hoje">hoje</span> · 20:00</small></span></li>
+              </ul>
+              <div class="vivo-cartao">
+                <p class="vivo-cartao-titulo">Ligar para a vó</p>
+                <div class="demo-chips">
+                  <span class="chip">📅 <span class="vivo-data">hoje</span></span>
+                  <span class="chip">🕒 às 19:00</span>
+                  <span class="chip chip-cat">🏠 Pessoal</span>
+                </div>
+                <div class="demo-acoes">
+                  <span class="demo-b2">Cancelar</span>
+                  <span class="demo-b2">Corrigir</span>
+                  <span class="demo-b1 vivo-confirmar">Confirmar</span>
+                </div>
+              </div>
+              <div class="vivo-campo">
+                <span class="vivo-digitando"></span>
+                <span class="vivo-dica">Crie um lembrete, digitando ou falando.</span>
+                <span class="vivo-mic">🎙️</span>
+              </div>
             </div>
+            <figcaption class="sr-only">A tela Hoje do Avia mostra a barra "4 de 5 feitos hoje" e a lista de lembretes do dia. Na demonstração, uma tarefa é marcada como feita, a frase "Ligar para a vó às 19 horas" é digitada, o Avia mostra o cartão para confirmar e o lembrete entra na lista.</figcaption>
           </figure>
         </div>
       </div>
@@ -108,7 +156,6 @@
           </span>
           <span class="cartao-videos-botao">Assistir aos vídeos</span>
         </a>
-        <p class="link-artigo-inicio">Novo artigo: <a href="/artigos/por-que-avia">"Avia, menino!": de onde vem o nome do Avia</a></p>
       </div>
     </section>
 
@@ -383,6 +430,17 @@
           <details class="revelar">
             <summary>O Premium vale no celular e no computador?</summary>
             <p>Sim. A assinatura fica ligada à sua conta do Avia: vale no app Android e na versão para computador, em app.edsavia.com.br, entrando com a mesma conta.</p>
+          </details>
+          <details class="revelar" id="pergunta-web">
+            <summary>Como acessar a versão web do Avia?</summary>
+            <p>A versão web fica em <a href="https://app.edsavia.com.br">app.edsavia.com.br</a> e é do <strong>Avia Premium</strong> (assinantes e Premium vitalícios). Ela funciona no navegador do computador e mostra as mesmas tarefas do celular.</p>
+            <p>No navegador, a entrada é <strong>só com e-mail e senha</strong>: o botão "Continuar com Google" funciona apenas no app Android. Se você criou a conta com o Google, crie uma senha primeiro, no celular:</p>
+            <ol>
+              <li>Abra o Avia, toque no menu <strong>☰</strong> e vá em <strong>Configurações → Senhas e segurança</strong>.</li>
+              <li>Em <strong>Senha</strong>, deixe "Senha atual" em branco, digite a nova senha duas vezes (pelo menos 6 caracteres) e toque em <strong>Salvar senha</strong>.</li>
+              <li>No computador, abra <strong>app.edsavia.com.br</strong> e entre com o mesmo e-mail da sua conta Google e a senha que você acabou de criar.</li>
+            </ol>
+            <p>Se você criou a conta com e-mail e senha, é só entrar com eles. Se usa a criptografia, na primeira vez o navegador pede a sua <strong>frase secreta</strong> (ou o código de recuperação).</p>
           </details>
           <details class="revelar">
             <summary>Alguém que recebe um lembrete meu precisa ser Premium?</summary>

@@ -92,6 +92,107 @@ document.addEventListener('DOMContentLoaded', function () {
     if (partes.length) mostrarCapa(partes[0]);
   }
 
+  // Pergunta frequente aberta por link (#pergunta-web, usado na faixa de novidades)
+  function abrirPergunta() {
+    var alvo = location.hash && document.getElementById(location.hash.slice(1));
+    if (alvo && alvo.tagName === 'DETAILS') alvo.open = true;
+  }
+  window.addEventListener('hashchange', abrirPergunta);
+  abrirPergunta();
+
+  // Faixa de novidades: a lista é duplicada (cópia escondida dos leitores de tela
+  // e fora do Tab) para passar sem emenda. Sem animação, vira uma linha rolável.
+  var novidades = document.querySelector('.novidades');
+  var listaNov = novidades && novidades.querySelector('.novidades-lista');
+  if (listaNov && !reduzirMovimento) {
+    Array.prototype.slice.call(listaNov.children).forEach(function (li) {
+      var copia = li.cloneNode(true);
+      copia.setAttribute('aria-hidden', 'true');
+      copia.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+      listaNov.appendChild(copia);
+    });
+    // Velocidade constante (cerca de 60 px por segundo), seja qual for o tamanho do texto
+    novidades.style.setProperty('--duracao', Math.max(20, Math.round(listaNov.scrollWidth / 2 / 60)) + 's');
+    novidades.classList.add('anda');
+  }
+
+  // Celular do topo: imita a tela Hoje. Em loop: marca uma tarefa como feita,
+  // digita "Ligar para a vó às 19 horas", mostra o cartão, confirma, o lembrete
+  // entra na lista e depois também é feito. Só anda quando está visível.
+  var vivo = document.querySelector('.vivo');
+  if (vivo) {
+    var hoje = new Date();
+    var dataHoje = String(hoje.getDate()).padStart(2, '0') + '/' + String(hoje.getMonth() + 1).padStart(2, '0');
+    vivo.querySelectorAll('.vivo-hoje').forEach(function (el) { el.textContent = dataHoje; });
+    var dataCartao = vivo.querySelector('.vivo-data');
+    if (dataCartao) dataCartao.textContent = dataHoje + '/' + hoje.getFullYear();
+
+    var novo = vivo.querySelector('.vivo-novo');
+    var jantar = vivo.querySelector('.vivo-jantar');
+    var contagem = vivo.querySelector('.vivo-contagem');
+    var barra = vivo.querySelector('.vivo-barra span');
+    var campo = vivo.querySelector('.vivo-digitando');
+    var cartaoVivo = vivo.querySelector('.vivo-cartao');
+    var confirmar = vivo.querySelector('.vivo-confirmar');
+    var fraseVivo = 'Ligar para a vó às 19 horas';
+    var mostrar = function (feitos, total) {
+      contagem.textContent = feitos + ' de ' + total + ' feitos hoje';
+      barra.style.width = Math.round(feitos / total * 100) + '%';
+    };
+    var tocar = function (el, depois) {
+      el.classList.add('toque');
+      setTimeout(function () { el.classList.remove('toque'); if (depois) depois(); }, 260);
+    };
+
+    if (!reduzirMovimento && 'IntersectionObserver' in window) {
+      var timers = [];
+      var depois = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+      var visivelAgora = false;
+      var rodandoVivo = false;
+      var inicio = function () {
+        novo.classList.add('escondido');
+        novo.classList.remove('feito');
+        jantar.classList.remove('feito');
+        campo.textContent = '';
+        cartaoVivo.classList.remove('aparece');
+        mostrar(3, 5);
+      };
+      var cicloVivo = function () {
+        rodandoVivo = true;
+        inicio();
+        depois(1400, function () { tocar(jantar.querySelector('.vivo-check'), function () { jantar.classList.add('feito'); mostrar(4, 5); }); });
+        depois(2800, function () {
+          var i = 0;
+          var t = setInterval(function () {
+            i++;
+            campo.textContent = fraseVivo.slice(0, i);
+            if (i >= fraseVivo.length) clearInterval(t);
+          }, 65);
+          timers.push(t);
+        });
+        var fimDigitar = 2800 + fraseVivo.length * 65;
+        depois(fimDigitar + 400, function () { cartaoVivo.classList.add('aparece'); });
+        depois(fimDigitar + 2200, function () { tocar(confirmar); });
+        depois(fimDigitar + 2500, function () {
+          cartaoVivo.classList.remove('aparece');
+          campo.textContent = '';
+          novo.classList.remove('escondido');
+          mostrar(4, 6);
+        });
+        depois(fimDigitar + 4300, function () { tocar(novo.querySelector('.vivo-check'), function () { novo.classList.add('feito'); mostrar(5, 6); }); });
+        depois(fimDigitar + 7500, function () {
+          rodandoVivo = false;
+          if (visivelAgora) cicloVivo();
+        });
+      };
+      inicio();
+      new IntersectionObserver(function (entradas) {
+        visivelAgora = entradas[0].isIntersecting;
+        if (visivelAgora && !rodandoVivo) cicloVivo();
+      }, { threshold: 0.25 }).observe(vivo);
+    }
+  }
+
   // Demonstração "Fale e pronto": a frase é digitada e o cartão aparece,
   // como no app. A data é a de amanhã, no formato do app (dd/MM/aaaa).
   var amanha = new Date();
